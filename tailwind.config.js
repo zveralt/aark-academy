@@ -1,0 +1,68 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        crimson: {
+          DEFAULT: '#ED2947',
+          50: '#fef2f4',
+          100: '#fde6e9',
+          200: '#fbd0d8',
+          300: '#f6a9b8',
+          400: '#ef7190',
+          500: '#ED2947',
+          600: '#d91a38',
+          700: '#b41430',
+          800: '#93152e',
+          900: '#7a162c',
+        },
+        charcoal: {
+          DEFAULT: '#303B45',
+          50: '#f6f7f8',
+          100: '#eceef1',
+          200: '#d4d9df',
+          300: '#b1b9c3',
+          400: '#8b96a3',
+          500: '#68737D',
+          600: '#525c66',
+          700: '#303B45',
+          800: '#252e36',
+          900: '#101418',
+        },
+        offwhite: '#F5F5F3',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Manrope', 'system-ui', 'sans-serif'],
+      },
+      letterSpacing: {
+        tightest: '-0.04em',
+      },
+      maxWidth: {
+        '7xl': '80rem',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-in': 'fade-in 0.8s ease forwards',
+        marquee: 'marquee 32s linear infinite',
+      },
+    },
+  },
+  plugins: [],
+};
