@@ -1,134 +1,110 @@
-import { ArrowRight, GraduationCap, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+
+const meta = ['Cambridge-aligned curriculum', 'Live & flexible online classes'];
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-40 lg:pb-24"
-    >
-      {/* Ambient background accents */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute -right-32 -top-24 h-96 w-96 rounded-full bg-crimson/10 blur-3xl dark:bg-crimson/15" />
-        <div className="absolute -left-40 top-40 h-80 w-80 rounded-full bg-charcoal-200/40 blur-3xl dark:bg-charcoal-700/20" />
+    <section id="home" className="relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-40">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute right-[-10%] top-[-20%] h-[38rem] w-[38rem] rounded-full bg-crimson/[0.07] blur-[120px] dark:bg-crimson/[0.12]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        {/* Left: copy */}
-        <div className="lg:col-span-6">
-          <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-crimson/30 bg-crimson/5 px-4 py-1.5 text-xs font-semibold text-crimson">
-            <Sparkles className="h-3.5 w-3.5" />
-            Admissions open for 2026 intake
-          </div>
-
-          <h1
-            className="animate-fade-up mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tightest text-charcoal-900 text-balance dark:text-white sm:text-5xl lg:text-6xl"
-            style={{ animationDelay: '80ms' }}
+      <div className="container-x">
+        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4 border-b border-charcoal-900/10 pb-6 dark:border-white/10">
+          <span className="eyebrow">Online Academy · Pakistan</span>
+          <a
+            href="#admissions"
+            className="group inline-flex items-center gap-2.5 text-[0.8125rem] font-medium text-charcoal-700 dark:text-charcoal-200"
           >
-            Education Without{' '}
-            <span className="relative whitespace-nowrap text-crimson">
-              Boundaries
-              <svg
-                className="absolute -bottom-1.5 left-0 w-full text-crimson/40"
-                viewBox="0 0 300 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden
-              >
-                <path
-                  d="M2 9C70 3 230 3 298 9"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-crimson" />
             </span>
-            .
-          </h1>
-
-          <p
-            className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-charcoal-500 text-pretty dark:text-charcoal-300"
-            style={{ animationDelay: '160ms' }}
-          >
-            Empowering students across Pakistan with accessible, engaging and
-            high-quality{' '}
-            <span className="font-semibold text-charcoal-700 dark:text-white">
-              online education
-            </span>
-            .
-          </p>
-
-          <div
-            className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: '240ms' }}
-          >
-            <Button href="#programs" variant="primary">
-              Explore Programs
-            </Button>
-            <Button href="#portal" variant="outline" icon={null}>
-              Student Portal
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Button>
-          </div>
-
-          <div
-            className="animate-fade-up mt-10 flex items-center gap-4 text-sm text-charcoal-400 dark:text-charcoal-400"
-            style={{ animationDelay: '320ms' }}
-          >
-            <div className="flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-crimson" />
-              <span>Cambridge-aligned curriculum</span>
-            </div>
-            <span className="h-4 w-px bg-charcoal-300 dark:bg-charcoal-700" />
-            <div>Live & flexible online classes</div>
-          </div>
+            <span className="link-underline">Admissions open for the 2026 intake</span>
+          </a>
         </div>
 
-        {/* Right: image composition */}
-        <div className="lg:col-span-6">
+        <h1
+          className="animate-fade-up mt-10 font-display text-[clamp(3.1rem,9.4vw,9.25rem)] font-extrabold leading-[0.92] tracking-[-0.055em] text-charcoal-900 opacity-0 dark:text-white sm:mt-14"
+          style={{ animationDelay: '80ms' }}
+        >
+          Education
+          <br />
+          without{' '}
+          <span className="accent-serif text-[1.06em] text-crimson">boundaries.</span>
+        </h1>
+
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
           <div
-            className="animate-fade-up relative"
-            style={{ animationDelay: '200ms' }}
+            className="animate-fade-up flex flex-col opacity-0 lg:col-span-4 lg:pr-6"
+            style={{ animationDelay: '180ms' }}
           >
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-charcoal-900/20 ring-1 ring-charcoal-900/5">
+            <p className="lede max-w-md">
+              Empowering students across Pakistan with accessible, engaging and
+              high-quality{' '}
+              <span className="font-medium text-charcoal-900 dark:text-white">
+                online education
+              </span>
+              .
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href="#programs">Explore Programs</Button>
+              <Button href="#portal" variant="outline">
+                Student Portal
+              </Button>
+            </div>
+
+            <ul className="mt-12 border-t border-charcoal-900/10 dark:border-white/10 lg:mt-auto">
+              {meta.map((item, i) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-4 border-b border-charcoal-900/10 py-4 text-[0.875rem] font-medium text-charcoal-700 dark:border-white/10 dark:text-charcoal-200"
+                >
+                  <span className="text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson">
+                    0{i + 1}
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className="animate-fade-up relative opacity-0 lg:col-span-8"
+            style={{ animationDelay: '260ms' }}
+          >
+            <figure className="group relative overflow-hidden rounded-[1.25rem] bg-charcoal-200 dark:bg-charcoal-800">
               <img
-                src="https://images.pexels.com/photos/7972959/pexels-photo-7972959.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200"
-                alt="Students engaged in online learning"
-                className="aspect-[5/4] w-full object-cover"
+                src="https://images.pexels.com/photos/7972959/pexels-photo-7972959.jpeg?auto=compress&cs=tinysrgb&w=1800"
+                alt="Student attending a live online class at home"
+                className="img-zoom aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/40 via-transparent to-transparent" />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 via-charcoal-900/0 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-5 text-white sm:p-8">
+                <span className="caption max-w-[16rem] text-white/85">
+                  Live, interactive classrooms — delivered online, wherever you study.
+                </span>
+                <span className="hidden label-caps text-white/70 sm:block">
+                  O-Level · IGCSE · GCE
+                </span>
+              </figcaption>
+            </figure>
 
-            {/* Floating admissions card */}
-            <div className="absolute -bottom-6 -left-2 w-64 rounded-2xl border border-charcoal-200/70 bg-white/95 p-4 shadow-xl backdrop-blur-sm dark:border-charcoal-700/60 dark:bg-charcoal-800/95 sm:-left-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-crimson">
-                Admissions 2026
-              </p>
-              <p className="mt-1 text-sm font-medium text-charcoal-700 dark:text-charcoal-200">
+            <a
+              href="#admissions"
+              className="group absolute -top-6 right-5 hidden w-64 rounded-2xl bg-charcoal-900 p-6 text-white shadow-[0_30px_60px_-25px_rgba(16,20,24,0.55)] ring-1 ring-white/10 transition-transform duration-500 ease-premium hover:-translate-y-1 dark:bg-charcoal-800 sm:block lg:-left-10 lg:right-auto lg:top-10"
+            >
+              <span className="flex items-center justify-between">
+                <span className="label-caps text-crimson-300">Admissions 2026</span>
+                <ArrowUpRight className="h-4 w-4 text-white/60 transition-transform duration-500 ease-premium group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+              </span>
+              <span className="mt-4 block font-display text-lg font-semibold leading-snug tracking-tight">
                 Limited seats available. Early applications close soon.
-              </p>
-              <a
-                href="#admissions"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-charcoal-900 transition-colors hover:text-crimson dark:text-white dark:hover:text-crimson-300"
-              >
-                Apply now
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-
-            {/* Floating stat chip */}
-            <div className="absolute -right-2 top-6 hidden rounded-2xl border border-charcoal-200/70 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-sm dark:border-charcoal-700/60 dark:bg-charcoal-800/95 sm:block">
-              <p className="font-display text-2xl font-extrabold text-charcoal-900 dark:text-white">
-                100%
-              </p>
-              <p className="text-xs text-charcoal-500 dark:text-charcoal-300">
-                Online-first delivery
-              </p>
-            </div>
+              </span>
+            </a>
           </div>
         </div>
       </div>

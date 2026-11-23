@@ -15,6 +15,12 @@ export type Program = {
   description: string;
   image: string;
   href: string;
+  /** Short mark used as the pathway's typographic emblem. */
+  code: string;
+  /** Learning stage shown on the progression indicator (1–3, 0 = any stage). */
+  stage: 0 | 1 | 2 | 3;
+  stageLabel: string;
+  focus: string[];
 };
 
 export const programs: Program[] = [
@@ -26,6 +32,10 @@ export const programs: Program[] = [
     image:
       'https://images.pexels.com/photos/8199151/pexels-photo-8199151.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     href: '#programs',
+    code: 'O',
+    stage: 2,
+    stageLabel: 'Secondary',
+    focus: ['Conceptual clarity', 'Exam confidence', 'Core & electives'],
   },
   {
     title: 'IGCSE',
@@ -35,6 +45,10 @@ export const programs: Program[] = [
     image:
       'https://images.pexels.com/photos/5234745/pexels-photo-5234745.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     href: '#programs',
+    code: 'IG',
+    stage: 2,
+    stageLabel: 'Secondary · International',
+    focus: ['Flexible subject combinations', 'Expert online instruction'],
   },
   {
     title: 'GCE',
@@ -44,6 +58,10 @@ export const programs: Program[] = [
     image:
       'https://images.pexels.com/photos/8199761/pexels-photo-8199761.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     href: '#programs',
+    code: 'A',
+    stage: 3,
+    stageLabel: 'Advanced',
+    focus: ['AS & A-Level', 'Past-paper practice', 'University readiness'],
   },
   {
     title: 'Subject-Specific Programs',
@@ -53,11 +71,16 @@ export const programs: Program[] = [
     image:
       'https://images.pexels.com/photos/5896681/pexels-photo-5896681.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     href: '#programs',
+    code: 'S+',
+    stage: 0,
+    stageLabel: 'Every stage',
+    focus: ['Mathematics', 'Sciences', 'Languages'],
   },
 ];
 
 export type Faculty = {
   name: string;
+  department: string;
   subject: string;
   image: string;
 };
@@ -65,24 +88,28 @@ export type Faculty = {
 export const faculty: Faculty[] = [
   {
     name: 'Dr. Ayesha Khan',
+    department: 'Mathematics',
     subject: 'Mathematics · O & A Level',
     image:
       'https://images.pexels.com/photos/5212317/pexels-photo-5212317.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     name: 'Mr. Hamza Tariq',
+    department: 'Sciences',
     subject: 'Physics · IGCSE & A Level',
     image:
       'https://images.pexels.com/photos/30494342/pexels-photo-30494342.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     name: 'Ms. Sana Iqbal',
+    department: 'Languages',
     subject: 'English Language & Literature',
     image:
       'https://images.pexels.com/photos/6981004/pexels-photo-6981004.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     name: 'Mr. Bilal Ahmed',
+    department: 'Sciences',
     subject: 'Chemistry · O & A Level',
     image:
       'https://images.pexels.com/photos/33605540/pexels-photo-33605540.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',

@@ -1,30 +1,44 @@
-import { GraduationCap } from 'lucide-react';
-
 type LogoProps = {
   className?: string;
-  variant?: 'full' | 'mark';
+  /** Surfaces that stay dark in both themes, such as the footer. */
+  surface?: 'auto' | 'dark';
 };
 
-export function Logo({ className = '', variant = 'full' }: LogoProps) {
+const lightSrc = '/brand/aark-logo.png';
+const darkSrc = '/brand/aark-logo-on-dark.png';
+
+export function Logo({ className = '', surface = 'auto' }: LogoProps) {
+  const frame = `block w-auto max-w-none object-contain object-left ${
+    className || 'h-14 lg:h-16'
+  }`;
+
   return (
     <a
       href="#home"
-      className={`group flex items-center gap-2.5 ${className}`}
+      className="inline-flex shrink-0 items-center"
       aria-label="Aark Academy — home"
     >
-      <span className="relative grid h-10 w-10 place-items-center rounded-xl bg-crimson text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-        <GraduationCap className="h-5 w-5" strokeWidth={2.25} />
-        <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-crimson-300 ring-2 ring-white/80 dark:ring-charcoal-900/80" />
-      </span>
-      {variant === 'full' && (
-        <span className="flex flex-col leading-none">
-          <span className="font-display text-lg font-extrabold tracking-tight text-charcoal-900 dark:text-white">
-            Aark
-          </span>
-          <span className="font-display text-[0.625rem] font-semibold uppercase tracking-[0.28em] text-crimson">
-            Academy
-          </span>
-        </span>
+      {surface === 'dark' ? (
+        <img src={darkSrc} alt="" width={1048} height={798} className={frame} decoding="async" />
+      ) : (
+        <>
+          <img
+            src={lightSrc}
+            alt=""
+            width={1048}
+            height={798}
+            className={`${frame} dark:hidden`}
+            decoding="async"
+          />
+          <img
+            src={darkSrc}
+            alt=""
+            width={1048}
+            height={798}
+            className={`${frame} hidden dark:block`}
+            decoding="async"
+          />
+        </>
       )}
     </a>
   );

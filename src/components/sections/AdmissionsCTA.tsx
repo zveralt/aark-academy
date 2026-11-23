@@ -1,49 +1,46 @@
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function AdmissionsCTA() {
   return (
-    <section id="admissions" className="py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-charcoal-900 px-6 py-16 text-center shadow-xl sm:px-12 lg:px-20 lg:py-24">
-          {/* Decorative accents */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-          >
-            <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-crimson/20 blur-3xl" />
-            <div className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-crimson/10 blur-3xl" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(237,41,71,0.12),transparent_55%)]" />
+    <section id="admissions" className="pb-24 sm:pb-28 lg:pb-36">
+      <div className="container-x">
+        <Reveal className="grain relative isolate overflow-hidden rounded-[1.5rem] bg-crimson px-7 py-16 text-white sm:px-12 sm:py-20 lg:px-20 lg:py-28">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full border border-white/15" />
+            <div className="absolute -right-4 -top-4 h-[18rem] w-[18rem] rounded-full border border-white/10" />
+            <div className="absolute -bottom-40 -left-20 h-[26rem] w-[26rem] rounded-full bg-crimson-800/40 blur-[100px]" />
           </div>
 
-          <div className="relative">
-            <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-crimson-300">
-              Admissions 2026
-            </p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
-              Your Next Chapter Starts Here.
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-charcoal-300 text-pretty">
-              Take the first step toward a structured, flexible and engaging
-              online education. Our admissions team is ready to help.
-            </p>
-
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button href="#admissions" variant="primary">
-                Apply Now
-              </Button>
-              <Button
-                href="#contact"
-                variant="outline"
-                className="border-white/25 text-white hover:border-white hover:text-white"
-                icon={
-                  <PhoneCall className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                }
-              >
-                Contact Admissions
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Button>
+          <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center gap-3 label-caps text-white/80">
+                <span className="h-px w-8 bg-white/70" />
+                Admissions 2026
+              </span>
+              <h2 className="mt-6 font-display text-[2.5rem] font-bold leading-[1] tracking-[-0.04em] text-balance sm:text-6xl lg:text-[4.75rem]">
+                Your next chapter{' '}
+                <span className="accent-serif">starts here.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="max-w-sm text-lede text-white/85">
+                Take the first step toward a structured, flexible and engaging
+                online education. Our admissions team is ready to help.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <Button href="#admissions" variant="secondary">
+                  Apply Now
+                </Button>
+                <Button
+                  href="#contact"
+                  variant="inverse"
+                  icon={<PhoneCall className="h-4 w-4" />}
+                >
+                  Contact Admissions
+                </Button>
+              </div>
             </div>
           </div>
         </Reveal>

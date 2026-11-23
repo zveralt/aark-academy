@@ -1,71 +1,83 @@
-import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 
 const points = [
-  'Live, interactive online classrooms',
-  'Personalised mentoring for every student',
-  'Cambridge-aligned academic pathways',
+  {
+    title: 'Live, interactive online classrooms',
+    body: 'Real-time lessons where students ask, discuss and work through problems with their teacher.',
+  },
+  {
+    title: 'Personalised mentoring for every student',
+    body: 'Guidance that tracks progress and adapts to each learner’s goals and pace.',
+  },
+  {
+    title: 'Cambridge-aligned academic pathways',
+    body: 'O-Level, IGCSE and GCE programmes structured around the syllabus and its assessments.',
+  },
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-        {/* Image */}
-        <Reveal className="relative order-2 lg:order-1">
-          <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-charcoal-900/5">
-            <img
-              src="https://images.pexels.com/photos/7156144/pexels-photo-7156144.jpeg?auto=compress&cs=tinysrgb&h=850&w=1200"
-              alt="Teacher engaging with students"
-              className="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div className="absolute -right-4 -top-4 hidden h-24 w-24 rounded-2xl bg-crimson/10 sm:block" />
-          <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-charcoal-200 bg-white px-5 py-4 shadow-lg dark:border-charcoal-700 dark:bg-charcoal-800 sm:block">
-            <p className="font-display text-3xl font-extrabold text-crimson">
-              Aark
+    <section id="about" className="section-y">
+      <div className="container-x">
+        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-10">
+          <Reveal className="lg:col-span-3">
+            <span className="eyebrow">About Aark</span>
+          </Reveal>
+          <Reveal className="lg:col-span-9" delay={80}>
+            <h2 className="h-section max-w-4xl">
+              Redefining how Pakistan{' '}
+              <span className="accent-serif text-crimson">learns.</span>
+            </h2>
+            <p className="mt-8 max-w-3xl font-display text-xl font-medium leading-[1.55] tracking-[-0.01em] text-charcoal-700 text-pretty dark:text-charcoal-200 sm:text-2xl">
+              Aark Academy is an online-first educational institute built for the
+              modern student. We bring together experienced educators, a
+              thoughtfully structured curriculum and flexible digital classrooms —
+              so learning fits around life, not the other way around.
             </p>
-            <p className="text-xs font-medium uppercase tracking-widest text-charcoal-500 dark:text-charcoal-400">
-              Est. Pakistan
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        {/* Copy */}
-        <Reveal className="order-1 lg:order-2" delay={120}>
-          <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-crimson">
-            About Aark
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-charcoal-900 text-balance dark:text-white sm:text-4xl lg:text-[2.75rem]">
-            Redefining How Pakistan Learns.
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-charcoal-500 text-pretty dark:text-charcoal-300">
-            Aark Academy is an online-first educational institute built for the
-            modern student. We bring together experienced educators, a
-            thoughtfully structured curriculum and flexible digital classrooms —
-            so learning fits around life, not the other way around.
-          </p>
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="relative lg:col-span-7">
+            <figure className="group overflow-hidden rounded-[1.25rem] bg-charcoal-200 dark:bg-charcoal-800">
+              <img
+                src="https://images.pexels.com/photos/7156144/pexels-photo-7156144.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Teacher guiding a student through a lesson"
+                className="img-zoom aspect-[4/3] w-full object-cover lg:aspect-[7/6]"
+                loading="lazy"
+              />
+            </figure>
+          </Reveal>
 
-          <ul className="mt-7 space-y-3">
-            {points.map((point) => (
-              <li
-                key={point}
-                className="flex items-center gap-3 text-charcoal-700 dark:text-charcoal-200"
-              >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-crimson" />
-                <span className="font-medium">{point}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-9">
-            <Button href="#programs" variant="secondary">
-              Learn More
-            </Button>
-          </div>
-        </Reveal>
+          <Reveal className="flex flex-col lg:col-span-5 lg:pl-6 lg:pt-24" delay={120}>
+            <ol className="border-t border-charcoal-900/10 dark:border-white/10">
+              {points.map((p, i) => (
+                <li
+                  key={p.title}
+                  className="group grid grid-cols-[2.5rem_1fr] gap-x-2 border-b border-charcoal-900/10 py-7 dark:border-white/10"
+                >
+                  <span className="pt-0.5 text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-charcoal-900 transition-colors duration-300 group-hover:text-crimson dark:text-white dark:group-hover:text-crimson-300">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 body-copy text-charcoal-500 dark:text-charcoal-400">
+                      {p.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10">
+              <Button href="#programs" variant="secondary">
+                Learn More
+              </Button>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

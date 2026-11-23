@@ -28,14 +28,20 @@ export default {
           500: '#68737D',
           600: '#525c66',
           700: '#303B45',
-          800: '#252e36',
+          800: '#202830',
           900: '#101418',
+          950: '#0a0d10',
         },
         offwhite: '#F5F5F3',
+        paper: '#ECECE8',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Manrope', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+      },
+      transitionTimingFunction: {
+        premium: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       letterSpacing: {
         tightest: '-0.04em',

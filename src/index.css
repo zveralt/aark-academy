@@ -13,13 +13,17 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-offwhite text-charcoal-700 font-sans antialiased transition-colors duration-300;
+    @apply bg-offwhite font-sans text-[0.9375rem] font-normal leading-[1.7] text-charcoal-700 antialiased transition-colors duration-300;
+    font-optical-sizing: auto;
+    font-kerning: normal;
   }
 
   html.dark body {
@@ -33,7 +37,13 @@
     @apply text-crimson-300;
   }
 
-  /* Subtle custom scrollbar */
+  :focus-visible {
+    @apply outline-none ring-2 ring-crimson/60 ring-offset-2 ring-offset-offwhite;
+  }
+  html.dark :focus-visible {
+    @apply ring-offset-charcoal-900;
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -49,6 +59,196 @@
   }
 }
 
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-y {
+    @apply py-24 sm:py-28 lg:py-36;
+  }
+
+  /* ---------- Secondary type scale (DM Sans) ---------- */
+  .text-lede {
+    @apply text-[1.0625rem] font-normal leading-[1.75] tracking-[-0.006em] sm:text-[1.125rem];
+    text-wrap: pretty;
+  }
+  .body-copy {
+    @apply text-[0.9375rem] font-normal leading-[1.7] tracking-[-0.003em];
+    text-wrap: pretty;
+  }
+  .caption {
+    @apply text-[0.8125rem] font-normal leading-[1.55];
+  }
+  .label-caps {
+    @apply text-[0.6875rem] font-semibold uppercase leading-[1.45] tracking-[0.18em];
+  }
+
+  .eyebrow {
+    @apply label-caps inline-flex items-center gap-3 text-charcoal-500 dark:text-charcoal-400;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-crimson;
+  }
+
+  .h-section {
+    @apply font-display text-[2.25rem] font-bold leading-[1.04] tracking-[-0.035em] text-charcoal-900 sm:text-5xl lg:text-[3.75rem] dark:text-white;
+    text-wrap: balance;
+  }
+
+  .accent-serif {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+  }
+
+  .lede {
+    @apply text-lede text-charcoal-500 dark:text-charcoal-300;
+  }
+
+  .hairline {
+    @apply border-charcoal-900/10 dark:border-white/10;
+  }
+
+  .img-zoom {
+    @apply transition-transform duration-[1200ms] ease-premium will-change-transform;
+  }
+  .group:hover .img-zoom {
+    transform: scale(1.045);
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-premium;
+  }
+  .link-underline:hover::after,
+  .group:hover .link-underline::after {
+    @apply origin-left scale-x-100;
+  }
+}
+
+@layer components {
+  /* ---------- Grid system ---------- */
+  .grid-stage {
+    --mouse-x: 50vw;
+    --mouse-y: 35vh;
+    --grid-line: rgba(48, 59, 69, 0.075);
+    --grid-lit: rgba(237, 41, 71, 0.32);
+    --glow: rgba(237, 41, 71, 0.07);
+    --glow-core: rgba(255, 255, 255, 0.5);
+  }
+  .dark .grid-stage {
+    --grid-line: rgba(255, 255, 255, 0.045);
+    --grid-lit: rgba(255, 120, 140, 0.3);
+    --glow: rgba(237, 41, 71, 0.09);
+    --glow-core: rgba(255, 255, 255, 0.035);
+  }
+
+  .aark-grid,
+  .aark-grid-lit {
+    background-size: 80px 80px;
+    background-position: center top;
+  }
+  .aark-grid {
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  }
+  .aark-grid-lit {
+    background-image: linear-gradient(to right, var(--grid-lit) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-lit) 1px, transparent 1px);
+  }
+  .grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
+    mask-image: radial-gradient(ellipse 90% 75% at 50% 30%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
+  }
+  .grid-depth {
+    background: radial-gradient(ellipse 60% 45% at 85% 0%, rgba(237, 41, 71, 0.06), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgba(48, 59, 69, 0.06), transparent 70%);
+  }
+  .dark .grid-depth {
+    background: radial-gradient(ellipse 60% 45% at 85% 0%, rgba(237, 41, 71, 0.1), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgba(255, 255, 255, 0.025), transparent 70%);
+  }
+  .cursor-mask {
+    -webkit-mask-image: radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y), #000, transparent 75%);
+    mask-image: radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y), #000, transparent 75%);
+  }
+  .cursor-glow {
+    background: radial-gradient(circle 120px at var(--mouse-x) var(--mouse-y), var(--glow-core), transparent 80%),
+      radial-gradient(circle 320px at var(--mouse-x) var(--mouse-y), var(--glow), transparent 75%);
+  }
+  .grid-stage:not([data-active]) .cursor-mask,
+  .grid-stage:not([data-active]) .cursor-glow {
+    display: none;
+  }
+
+  /* Local grid variant for dark feature bands */
+  .band-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 85%);
+    mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 85%);
+  }
+
+  /* ---------- Cursor spotlight (driven by GridBackground) ---------- */
+  [data-spot] {
+    --mx: 50%;
+    --my: 50%;
+    --spot-o: 0;
+    position: relative;
+    isolation: isolate;
+  }
+  [data-spot]::before,
+  [data-spot]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spot-o);
+    transition: opacity 0.45s ease;
+  }
+  [data-spot]::before {
+    z-index: -1;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(237, 41, 71, 0.08), transparent 65%);
+  }
+  .dark [data-spot]::before {
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(237, 41, 71, 0.11), transparent 65%);
+  }
+  [data-spot]::after {
+    z-index: 3;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(237, 41, 71, 0.6), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  [data-spot='light']::before {
+    z-index: 2;
+    background: radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.2), transparent 60%);
+  }
+  [data-spot='light']::after,
+  [data-spot='section']::after {
+    display: none;
+  }
+  [data-spot='section']::before,
+  .dark [data-spot='section']::before {
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgba(237, 41, 71, 0.1), transparent 65%);
+  }
+
+  .flow-line {
+    animation: flow 1.6s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -5.6;
+    }
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -57,33 +257,47 @@
     text-wrap: pretty;
   }
 
-  /* Reveal-on-scroll: starts hidden, animates when .is-visible is added */
   .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
+  .grain::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   .mask-fade-x {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
