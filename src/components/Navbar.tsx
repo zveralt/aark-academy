@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
-import { navLinks } from '@/data/content';
+import { courseCategoryLinks, navLinks } from '@/data/content';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  onApply: () => void;
 };
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#home');
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -22,20 +25,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const sections = navLinks
-      .map((l) => document.querySelector(l.href))
-      .filter((el): el is Element => Boolean(el));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+    setOpen(false);
+    setCoursesOpen(false);
+  }, [pathname, hash]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -46,6 +38,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   const iconBtn =
     'grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/10 text-charcoal-700 transition-colors duration-300 hover:border-charcoal-900/30 hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-200 dark:hover:border-white/30 dark:hover:text-white';
+
+  function isActive(href: string) {
+    if (href === '/') return pathname === '/' && hash !== '#admissions';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   return (
     <header
@@ -63,13 +60,73 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const isActive = active === link.href;
+            if (link.href === '/courses') {
+              return (
+                <li
+                  key={link.href}
+                  className="relative"
+                  onMouseEnter={() => setCoursesOpen(true)}
+                  onMouseLeave={() => setCoursesOpen(false)}
+                >
+                  <Link
+                    to={link.href}
+                    className={`relative inline-flex h-10 items-center gap-1.5 px-3.5 text-[0.875rem] font-medium leading-none tracking-[-0.003em] transition-colors duration-300 ${
+                      isActive(link.href)
+                        ? 'text-charcoal-900 dark:text-white'
+                        : 'text-charcoal-500 hover:text-charcoal-900 dark:text-charcoal-400 dark:hover:text-white'
+                    }`}
+                    aria-expanded={coursesOpen}
+                    aria-haspopup="true"
+                  >
+                    <span className="inline-flex items-center leading-none">{link.label}</span>
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-300 ease-premium ${coursesOpen ? 'rotate-180' : 'rotate-0'}`}
+                        aria-hidden
+                      />
+                    </span>
+                    <span
+                      className={`absolute inset-x-3.5 bottom-1.5 h-px origin-left bg-crimson transition-transform duration-500 ease-premium ${
+                        isActive(link.href) ? 'scale-x-100' : 'scale-x-0'
+                      }`}
+                    />
+                  </Link>
+                  <div
+                    className={`absolute left-0 top-full pt-2 transition-[opacity,transform] duration-200 ${
+                      coursesOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
+                    }`}
+                  >
+                    <ul className="min-w-[17rem] rounded-2xl border border-charcoal-900/10 bg-offwhite p-2 shadow-[0_24px_60px_-40px_rgba(16,20,24,0.55)] dark:border-white/10 dark:bg-charcoal-900">
+                      <li>
+                        <Link
+                          to="/courses"
+                          className="block rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium text-charcoal-900 transition-colors hover:bg-charcoal-900/[0.04] dark:text-white dark:hover:bg-white/[0.05]"
+                        >
+                          All courses
+                        </Link>
+                      </li>
+                      {courseCategoryLinks.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            to={item.href}
+                            className="block rounded-xl px-3.5 py-2.5 text-[0.875rem] text-charcoal-600 transition-colors hover:bg-charcoal-900/[0.04] hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:bg-white/[0.05] dark:hover:text-white"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            }
+
             return (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`relative inline-flex h-10 items-center px-3.5 text-[0.875rem] font-medium tracking-[-0.003em] transition-colors duration-300 ${
-                    isActive
+                <Link
+                  to={link.href}
+                  className={`relative inline-flex h-10 items-center px-3.5 text-[0.875rem] font-medium leading-none tracking-[-0.003em] transition-colors duration-300 ${
+                    isActive(link.href)
                       ? 'text-charcoal-900 dark:text-white'
                       : 'text-charcoal-500 hover:text-charcoal-900 dark:text-charcoal-400 dark:hover:text-white'
                   }`}
@@ -77,10 +134,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   {link.label}
                   <span
                     className={`absolute inset-x-3.5 bottom-1.5 h-px origin-left bg-crimson transition-transform duration-500 ease-premium ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
+                      isActive(link.href) ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -96,14 +153,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <a
-            href="#portal"
-            className="link-underline hidden px-2 text-[0.875rem] font-medium tracking-[-0.003em] text-charcoal-700 transition-colors hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:text-white md:inline"
-          >
-            Student Portal
-          </a>
-
-          <Button href="#admissions" className="hidden !h-10 sm:inline-flex">
+          <Button type="button" onClick={onApply} className="hidden !h-10 sm:inline-flex">
             Apply Now
           </Button>
 
@@ -128,23 +178,42 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-8 pt-4 dark:border-white/[0.06]">
             {navLinks.map((link, i) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <Link
+                  to={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-charcoal-900/[0.07] py-4 font-display text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
+                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-4 font-display text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
                 >
-                  <span className="w-6 text-xs font-medium tabular-nums text-charcoal-400">
+                  <span className="inline-flex w-6 shrink-0 items-center text-xs font-medium tabular-nums leading-none text-charcoal-400">
                     0{i + 1}
                   </span>
-                  {link.label}
-                </a>
+                  <span className="leading-none">{link.label}</span>
+                </Link>
+                {link.href === '/courses' && (
+                  <ul className="mb-2 space-y-1 border-b border-charcoal-900/[0.07] pb-4 dark:border-white/[0.06]">
+                    {courseCategoryLinks.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          to={item.href}
+                          onClick={() => setOpen(false)}
+                          className="block py-2 pl-10 text-[0.9375rem] leading-none text-charcoal-500 transition-colors hover:text-crimson dark:text-charcoal-400"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
-            <li className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button href="#portal" variant="outline" className="w-full sm:w-auto">
-                Student Portal
-              </Button>
-              <Button href="#admissions" className="w-full sm:w-auto">
+            <li className="mt-6">
+              <Button
+                type="button"
+                className="w-full sm:w-auto"
+                onClick={() => {
+                  setOpen(false);
+                  onApply();
+                }}
+              >
                 Apply Now
               </Button>
             </li>

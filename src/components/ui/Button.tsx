@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'inverse';
 
@@ -46,6 +47,17 @@ export function Button({
   const classes = `${base} ${variants[variant]} ${className}`;
 
   if (href) {
+    if (href.startsWith('/')) {
+      const hashIndex = href.indexOf('#');
+      const to = hashIndex === -1
+        ? href
+        : { pathname: href.slice(0, hashIndex) || '/', hash: href.slice(hashIndex) };
+      return (
+        <Link to={to} className={classes}>
+          {content}
+        </Link>
+      );
+    }
     return (
       <a href={href} className={classes}>
         {content}

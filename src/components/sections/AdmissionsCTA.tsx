@@ -30,11 +30,11 @@ export function AdmissionsCTA() {
                 online education. Our admissions team is ready to help.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                <Button href="#admissions" variant="secondary">
+                <Button href="/contact?topic=admissions" variant="secondary">
                   Apply Now
                 </Button>
                 <Button
-                  href="#contact"
+                  href="/contact?topic=admissions"
                   variant="inverse"
                   icon={<PhoneCall className="h-4 w-4" />}
                 >

@@ -116,6 +116,58 @@
     transform: scale(1.045);
   }
 
+  .tutor-copy > :first-child {
+    margin-top: 0;
+  }
+  .tutor-copy > :last-child {
+    margin-bottom: 0;
+  }
+  .tutor-copy p,
+  .tutor-copy ul,
+  .tutor-copy ol,
+  .tutor-copy blockquote,
+  .tutor-copy pre {
+    margin: 0.75rem 0;
+  }
+  .tutor-copy h1,
+  .tutor-copy h2,
+  .tutor-copy h3 {
+    margin: 1rem 0 0.4rem;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+  .tutor-copy ul,
+  .tutor-copy ol {
+    padding-left: 1.25rem;
+  }
+  .tutor-copy li + li {
+    margin-top: 0.35rem;
+  }
+  .tutor-copy blockquote {
+    border-left: 2px solid #ed2947;
+    padding-left: 0.85rem;
+    color: inherit;
+  }
+  .tutor-copy code {
+    font-size: 0.9em;
+  }
+  .tutor-copy pre {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background: rgba(16, 20, 24, 0.06);
+    padding: 0.75rem 0.9rem;
+  }
+  .dark .tutor-copy pre {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .tutor-copy .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.15rem 0;
+  }
+
   .link-underline {
     @apply relative;
   }
@@ -255,6 +307,26 @@
   }
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   .reveal {

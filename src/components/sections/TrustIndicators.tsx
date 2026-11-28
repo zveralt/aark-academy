@@ -1,7 +1,7 @@
 import { Reveal } from '@/components/ui/Reveal';
 
 const indicators = [
-  { title: 'Academic Programs', sub: 'O-Level, IGCSE & GCE pathways' },
+  { title: 'Academic Programs', sub: 'O Level, IGCSE & AS & A Level' },
   { title: 'Experienced Educators', sub: 'Subject-specialist faculty' },
   { title: 'Online Learning', sub: 'Accessible from anywhere in Pakistan' },
   { title: 'Structured Curriculum', sub: 'Clear progression for every learner' },

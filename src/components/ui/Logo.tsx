@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 type LogoProps = {
   className?: string;
   /** Surfaces that stay dark in both themes, such as the footer. */
@@ -13,8 +15,8 @@ export function Logo({ className = '', surface = 'auto' }: LogoProps) {
   }`;
 
   return (
-    <a
-      href="#home"
+    <Link
+      to="/"
       className="inline-flex shrink-0 items-center"
       aria-label="Aark Academy — home"
     >
@@ -40,6 +42,6 @@ export function Logo({ className = '', surface = 'auto' }: LogoProps) {
           />
         </>
       )}
-    </a>
+    </Link>
   );
 }

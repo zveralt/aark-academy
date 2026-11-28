@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
-const meta = ['Cambridge-aligned curriculum', 'Live & flexible online classes'];
+const meta = ['O Level · IGCSE · AS & A Level', 'Live & flexible online classes'];
 
 export function Hero() {
   return (
@@ -41,17 +41,14 @@ export function Hero() {
             style={{ animationDelay: '180ms' }}
           >
             <p className="lede max-w-md">
-              Empowering students across Pakistan with accessible, engaging and
-              high-quality{' '}
-              <span className="font-medium text-charcoal-900 dark:text-white">
-                online education
-              </span>
-              .
+              Structured online education for Cambridge O Level, IGCSE and AS & A Level
+              students — academic programmes designed to build strong foundations and
+              prepare learners confidently for their examinations.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href="#programs">Explore Programs</Button>
-              <Button href="#portal" variant="outline">
+              <Button href="/courses">Explore Programs</Button>
+              <Button href="/student-portal" variant="outline">
                 Student Portal
               </Button>
             </div>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { navLinks, programs } from '@/data/content';
@@ -44,15 +45,15 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end">
-            <a
-              href="#admissions"
+            <Link
+              to="/contact?topic=admissions"
               className="group inline-flex items-center gap-4 font-display text-xl font-semibold tracking-tight text-white"
             >
               <span className="link-underline">Begin your application</span>
               <span className="grid h-12 w-12 place-items-center rounded-full bg-crimson text-white transition-transform duration-500 ease-premium group-hover:rotate-45">
                 <ArrowUpRight className="h-5 w-5" />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -62,9 +63,9 @@ export function Footer() {
             <ul className="mt-6 space-y-3.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={linkCls}>
+                  <Link to={link.href} className={linkCls}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -75,9 +76,9 @@ export function Footer() {
             <ul className="mt-6 space-y-3.5">
               {programs.map((p) => (
                 <li key={p.title}>
-                  <a href={p.href} className={linkCls}>
+                  <Link to={p.href} className={linkCls}>
                     {p.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -109,9 +110,12 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <a href="#portal" className={`${linkCls} mt-7 inline-block font-semibold text-white`}>
+            <Link to="/student-portal" className={`${linkCls} mt-7 inline-block font-semibold text-white`}>
               Student Portal
-            </a>
+            </Link>
+            <Link to="/ai-tutor" className={`${linkCls} mt-3 inline-block font-semibold text-white`}>
+              AI Tutor
+            </Link>
           </div>
         </div>
       </div>
@@ -126,13 +130,14 @@ export function Footer() {
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 caption text-charcoal-400 sm:flex-row sm:items-center">
         <p>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
-        <a
-          href="#home"
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="group inline-flex items-center gap-2 font-semibold text-charcoal-300 transition-colors hover:text-white"
         >
           Back to top
           <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-        </a>
+        </button>
       </div>
     </footer>
   );

@@ -4,16 +4,16 @@ import { useReveal } from '@/hooks/useReveal';
 
 const steps = [
   {
-    title: 'Discover Your Program',
-    body: 'Browse our academic pathways and find the one that matches your goals and grade level.',
+    title: 'Discover Your Course',
+    body: 'Browse the live Learn360 catalogue, choose your Cambridge qualification and subject, and open the course that fits your exam session.',
   },
   {
-    title: 'Join Aark',
-    body: 'Submit your application online and complete a simple, guided enrollment process.',
+    title: 'Register & Enrol',
+    body: 'Create your student account, request enrolment for your selected batch, and keep your course selection through sign-in.',
   },
   {
-    title: 'Begin Your Learning Journey',
-    body: 'Join live classes, access your dashboard and learn alongside expert educators.',
+    title: 'Learn in the Student Portal',
+    body: 'Once Learn360 confirms enrolment, continue classes in the learning portal and use the AI Tutor for syllabus-bound practice.',
   },
 ];
 
@@ -31,8 +31,8 @@ export function StudentJourney() {
               <span className="accent-serif text-crimson">to enrolled.</span>
             </h2>
           </div>
-          <Button href="#admissions" variant="outline">
-            Start your journey
+          <Button href="/courses" variant="outline">
+            Explore courses
           </Button>
         </Reveal>
 

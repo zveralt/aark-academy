@@ -30,9 +30,9 @@ export function About() {
               <span className="accent-serif text-crimson">learns.</span>
             </h2>
             <p className="mt-8 max-w-3xl font-display text-xl font-medium leading-[1.55] tracking-[-0.01em] text-charcoal-700 text-pretty dark:text-charcoal-200 sm:text-2xl">
-              Aark Academy is an online-first educational institute built for the
-              modern student. We bring together experienced educators, a
-              thoughtfully structured curriculum and flexible digital classrooms —
+              Aark Academy is a comprehensive online educational institution for Cambridge
+              O Level, IGCSE and AS & A Level learners. We combine experienced educators,
+              structured academic programmes across subjects and flexible digital classrooms —
               so learning fits around life, not the other way around.
             </p>
           </Reveal>
@@ -72,7 +72,7 @@ export function About() {
               ))}
             </ol>
             <div className="mt-10">
-              <Button href="#programs" variant="secondary">
+              <Button href="/courses" variant="secondary">
                 Learn More
               </Button>
             </div>

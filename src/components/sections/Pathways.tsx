@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 import { programs, type Program } from '@/data/content';
@@ -126,8 +127,8 @@ export function Pathways() {
                       </div>
                     </div>
 
-                    <a
-                      href={p.href}
+                    <Link
+                      to={p.href}
                       className="mt-7 inline-flex items-center gap-3 text-[0.875rem] font-medium leading-snug"
                     >
                       <span className="link-underline">Explore pathway</span>
@@ -140,7 +141,7 @@ export function Pathways() {
                       >
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-premium group-hover:rotate-45" />
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>

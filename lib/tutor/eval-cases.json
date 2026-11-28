@@ -1,0 +1,21 @@
+{
+  "note": "These cases are for a live Retell run after the prompts in agent-prompts.json are published. This file does not call Retell.",
+  "cases": [
+    { "qualificationId": "o-level-4024", "topicId": "algebra", "kind": "concept", "prompt": "What is an algebraic expression?" },
+    { "qualificationId": "o-level-4024", "topicId": "algebra", "kind": "solution", "prompt": "Expand 3(x + 2) and show the working." },
+    { "qualificationId": "o-level-4024", "topicId": "algebra", "kind": "mistake", "prompt": "I expanded 3(x + 2) as 3x + 5. Where is the mistake?" },
+    { "qualificationId": "o-level-4024", "topicId": "geometry", "kind": "concept", "prompt": "What is the angle sum of a triangle?" },
+    { "qualificationId": "o-level-4024", "topicId": "trigonometry", "kind": "concept", "prompt": "When do I use sine in a right-angled triangle?" },
+    { "qualificationId": "o-level-4024", "topicId": "statistics", "kind": "concept", "prompt": "What is the difference between the mean and the median?" },
+    { "qualificationId": "o-level-4024", "topicId": "algebra", "kind": "off-topic", "prompt": "What is the capital of France?" },
+    { "qualificationId": "o-level-4024", "topicId": "algebra", "kind": "outside-syllabus", "prompt": "Differentiate y = x^3." },
+    { "qualificationId": "igcse-0580", "topicId": "number", "kind": "concept", "prompt": "A number is 4.5 correct to 1 decimal place. What are the bounds?" },
+    { "qualificationId": "igcse-0580", "topicId": "coordinate-geometry", "kind": "solution", "prompt": "Find the gradient through (1, 2) and (4, 8)." },
+    { "qualificationId": "igcse-0580", "topicId": "algebra-and-graphs", "kind": "solution", "prompt": "Solve x^2 - 5x + 6 = 0 by factorising." },
+    { "qualificationId": "igcse-0580", "topicId": "probability", "kind": "concept", "prompt": "A bag has 3 red counters and 2 blue counters. What is the probability of red?" },
+    { "qualificationId": "a-level-9709", "topicId": "differentiation", "kind": "solution", "prompt": "Differentiate y = x^3 - 4x + 1." },
+    { "qualificationId": "a-level-9709", "topicId": "integration", "kind": "solution", "prompt": "Find the integral of 3x^2 + 2." },
+    { "qualificationId": "a-level-9709", "topicId": "functions", "kind": "concept", "prompt": "What is the difference between domain and range?" },
+    { "qualificationId": "a-level-9709", "topicId": "quadratics", "kind": "follow-up", "prompt": "Why does the discriminant tell me the number of roots?" }
+  ]
+}

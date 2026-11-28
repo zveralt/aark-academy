@@ -14,8 +14,8 @@ export function Faculty() {
             </h2>
           </div>
           <p className="lede max-w-sm lg:col-span-5 lg:justify-self-end">
-            A glimpse of the subject specialists guiding our students. Meet the
-            full faculty during admissions.
+            A glimpse of the subject specialists guiding our students. Names and
+            subjects only — qualifications are listed once Aark confirms them.
           </p>
         </Reveal>
 

@@ -24,5 +24,11 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    files: ['api/**/*.ts', 'lib/**/*.ts', 'vite.config.ts', 'vite.api.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
   }
 );
