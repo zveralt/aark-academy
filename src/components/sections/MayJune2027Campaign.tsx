@@ -41,7 +41,7 @@ export function MayJune2027Campaign() {
               </Button>
               <Link
                 to="/courses"
-                className="group inline-flex items-center gap-2 text-[0.875rem] font-medium text-white/70 transition-colors hover:text-white"
+                className="group inline-flex items-center justify-center gap-2 self-center text-[0.875rem] font-medium text-white/70 transition-colors hover:text-white"
               >
                 Browse all programmes
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-premium group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

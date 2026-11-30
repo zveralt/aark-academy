@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 type LogoProps = {
   className?: string;
-  /** Surfaces that stay dark in both themes, such as the footer. */
+  /** Force the on-dark logo asset regardless of theme. */
   surface?: 'auto' | 'dark';
 };
 

@@ -3,6 +3,7 @@ export type NavLink = { label: string; href: string };
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Courses', href: '/courses' },
+  { label: 'Faculty', href: '/faculty' },
   { label: 'AI Tutor', href: '/ai-tutor' },
   { label: 'Student Portal', href: '/student-portal' },
   { label: 'Contact', href: '/contact' },
@@ -90,47 +91,9 @@ export const programs: Program[] = [
   },
 ];
 
-export type Faculty = {
-  name: string;
-  department: string;
-  subject: string;
-  image: string;
-};
-
 export function getProgram(slug: string | undefined) {
   return programs.find((program) => program.slug === slug);
 }
-
-export const faculty: Faculty[] = [
-  {
-    name: 'Dr. Ayesha Khan',
-    department: 'Mathematics',
-    subject: 'Mathematics · O & A Level',
-    image:
-      'https://images.pexels.com/photos/5212317/pexels-photo-5212317.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    name: 'Mr. Hamza Tariq',
-    department: 'Sciences',
-    subject: 'Physics · IGCSE & A Level',
-    image:
-      'https://images.pexels.com/photos/30494342/pexels-photo-30494342.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    name: 'Ms. Sana Iqbal',
-    department: 'Languages',
-    subject: 'English Language & Literature',
-    image:
-      'https://images.pexels.com/photos/6981004/pexels-photo-6981004.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-  {
-    name: 'Mr. Bilal Ahmed',
-    department: 'Sciences',
-    subject: 'Chemistry · O & A Level',
-    image:
-      'https://images.pexels.com/photos/33605540/pexels-photo-33605540.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
-];
 
 export type Testimonial = {
   quote: string;

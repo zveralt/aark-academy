@@ -17,11 +17,11 @@ const contact = [
 ];
 
 const linkCls =
-  'link-underline text-[0.9375rem] text-charcoal-300 transition-colors duration-300 hover:text-white';
+  'link-underline text-[0.9375rem] text-charcoal-600 transition-colors duration-300 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white';
 
 function ColumnTitle({ children }: { children: string }) {
   return (
-    <h4 className="label-caps text-charcoal-400">
+    <h4 className="label-caps text-charcoal-500 dark:text-charcoal-400">
       {children}
     </h4>
   );
@@ -31,23 +31,23 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-charcoal-900 text-charcoal-300 dark:bg-charcoal-950"
+      className="relative overflow-hidden bg-white text-charcoal-600 dark:bg-charcoal-950 dark:text-charcoal-300"
     >
       <div aria-hidden className="h-[2px] bg-crimson" />
       <div className="container-x pt-20 lg:pt-28">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 lg:grid-cols-12 lg:gap-10 lg:pb-20">
+        <div className="grid grid-cols-1 gap-12 border-b border-charcoal-900/10 pb-16 dark:border-white/10 lg:grid-cols-12 lg:gap-10 lg:pb-20">
           <div className="lg:col-span-7">
-            <Logo surface="dark" className="h-16 sm:h-20" />
-            <p className="mt-10 max-w-2xl font-display text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-white text-balance sm:text-[2.75rem]">
+            <Logo className="h-16 sm:h-20" />
+            <p className="mt-10 max-w-2xl font-display text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-charcoal-900 text-balance dark:text-white sm:text-[2.75rem]">
               Accessible, engaging and high-quality education —{' '}
-              <span className="accent-serif text-crimson-400">for every student</span>{' '}
+              <span className="accent-serif text-crimson dark:text-crimson-400">for every student</span>{' '}
               in Pakistan.
             </p>
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end">
             <Link
               to="/contact?topic=admissions"
-              className="group inline-flex items-center gap-4 font-display text-xl font-semibold tracking-tight text-white"
+              className="group inline-flex items-center gap-4 font-display text-xl font-semibold tracking-tight text-charcoal-900 dark:text-white"
             >
               <span className="link-underline">Begin your application</span>
               <span className="grid h-12 w-12 place-items-center rounded-full bg-crimson text-white transition-transform duration-500 ease-premium group-hover:rotate-45">
@@ -88,8 +88,8 @@ export function Footer() {
             <ColumnTitle>Contact</ColumnTitle>
             <ul className="mt-6 space-y-3.5">
               {contact.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3 text-[0.9375rem] text-charcoal-300">
-                  <Icon className="h-4 w-4 shrink-0 text-crimson-400" strokeWidth={1.75} />
+                <li key={label} className="flex items-center gap-3 text-[0.9375rem] text-charcoal-600 dark:text-charcoal-300">
+                  <Icon className="h-4 w-4 shrink-0 text-crimson dark:text-crimson-400" strokeWidth={1.75} />
                   {label}
                 </li>
               ))}
@@ -104,16 +104,16 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-charcoal-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-300"
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </a>
               ))}
             </div>
-            <Link to="/student-portal" className={`${linkCls} mt-7 inline-block font-semibold text-white`}>
+            <Link to="/student-portal" className={`${linkCls} mt-7 inline-block font-semibold text-charcoal-900 dark:text-white`}>
               Student Portal
             </Link>
-            <Link to="/ai-tutor" className={`${linkCls} mt-3 inline-block font-semibold text-white`}>
+            <Link to="/ai-tutor" className={`${linkCls} mt-3 inline-block font-semibold text-charcoal-900 dark:text-white`}>
               AI Tutor
             </Link>
           </div>
@@ -122,18 +122,18 @@ export function Footer() {
 
       <div
         aria-hidden
-        className="pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-white/[0.04]"
+        className="pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-charcoal-900/[0.04] dark:text-white/[0.04]"
       >
         Aark
       </div>
 
-      <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 caption text-charcoal-400 sm:flex-row sm:items-center">
+      <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 py-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
         <p>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="group inline-flex items-center gap-2 font-semibold text-charcoal-300 transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 font-semibold text-charcoal-600 transition-colors hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white"
         >
           Back to top
           <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

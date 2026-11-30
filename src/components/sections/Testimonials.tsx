@@ -55,7 +55,7 @@ export function Testimonials() {
               <blockquote
                 key={index}
                 aria-live="polite"
-                className="relative mt-4 max-w-[34rem] animate-fade-in font-display text-[1.375rem] font-medium leading-[1.5] tracking-[-0.012em] text-charcoal-900 [text-wrap:balance] dark:text-white/95 sm:mt-6 sm:text-[1.625rem] sm:leading-[1.48]"
+                className="relative mt-4 w-full max-w-none animate-fade-in accent-serif text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.3] text-charcoal-900 antialiased [text-wrap:pretty] dark:text-[#EDEDF0] sm:mt-6"
               >
                 {t.quote}
               </blockquote>
