@@ -1,0 +1,17 @@
+# Keep CLI uploads small — site serves framed portraits only
+node_modules
+dist
+.vercel
+.git
+logs
+*.log
+*.tar.gz
+.env
+.env.*
+!.env.example
+public/faculty/*.png
+public/faculty/mirrored
+public/faculty/_debug*
+scripts/__pycache__
+scripts/*.py
+scripts/*.mjs
