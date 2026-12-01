@@ -44,7 +44,7 @@ export function Testimonials() {
           <Reveal className="lg:col-span-8" delay={100}>
             <figure
               data-spot
-              className="relative rounded-[1.25rem] border border-charcoal-900/10 bg-white p-8 dark:border-white/[0.08] dark:bg-charcoal-800/50 sm:p-12 lg:p-16"
+              className="relative rounded-[1.15rem] border border-charcoal-900/10 bg-white p-5 dark:border-white/[0.08] dark:bg-charcoal-800/50 sm:rounded-[1.25rem] sm:p-12 lg:p-16"
             >
               <span
                 aria-hidden
@@ -55,7 +55,7 @@ export function Testimonials() {
               <blockquote
                 key={index}
                 aria-live="polite"
-                className="relative mt-4 w-full max-w-none animate-fade-in accent-serif text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.3] text-charcoal-900 antialiased [text-wrap:pretty] dark:text-[#EDEDF0] sm:mt-6"
+                className="relative mt-4 w-full max-w-none animate-fade-in accent-serif text-[clamp(1.375rem,5.2vw,2.5rem)] leading-[1.3] text-charcoal-900 antialiased [text-wrap:pretty] dark:text-[#EDEDF0] sm:mt-6"
               >
                 {t.quote}
               </blockquote>

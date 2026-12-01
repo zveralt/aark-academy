@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { PageHero } from '@/components/pages/PageHero';
+import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
 import {
   fetchCatalogueBatches,
   groupCourses,
@@ -87,24 +88,24 @@ export function CoursesPage() {
         lede="Browse live Learn360 courses for O Level, IGCSE and AS & A Level. Subject filters update from published batches — the catalogue grows as Aark adds programmes."
       />
 
-      <div className="container-x pb-28">
-        <div className="flex flex-col gap-6 border-y border-charcoal-900/10 py-6 dark:border-white/10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative max-w-md flex-1">
+      <div className="container-x pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-28">
+        <div className="flex flex-col gap-4 border-y border-charcoal-900/10 py-5 dark:border-white/10 sm:gap-5 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full max-w-md flex-1">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" aria-hidden />
             <input
               type="search"
               value={query}
               onChange={(event) => updateParam('q', event.target.value)}
               placeholder="Search courses and batches"
-              className="h-12 w-full rounded-full border border-charcoal-900/10 bg-white pl-11 pr-4 text-[0.9375rem] text-charcoal-900 outline-none transition-[border-color,box-shadow] focus-visible:border-crimson/40 focus-visible:ring-2 focus-visible:ring-crimson/15 dark:border-white/10 dark:bg-charcoal-900 dark:text-white"
+              className="h-11 w-full rounded-full border border-charcoal-900/10 bg-white pl-11 pr-4 text-[0.9375rem] text-charcoal-900 outline-none transition-[border-color,box-shadow] focus-visible:border-crimson/40 focus-visible:ring-2 focus-visible:ring-crimson/15 dark:border-white/10 dark:bg-charcoal-900 dark:text-white sm:h-12"
               aria-label="Search courses"
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <FilterChipRow aria-label="Filter by session and qualification" className="lg:max-w-none">
             <button
               type="button"
               onClick={() => updateParam('session', sessionFilter ? '' : 'mj2027')}
-              className={`inline-flex h-10 items-center rounded-full px-4 text-[0.8125rem] font-medium transition-colors ${
+              className={`${filterChipBase} px-4 ${
                 sessionFilter
                   ? 'bg-crimson text-white'
                   : 'border border-charcoal-900/10 text-charcoal-700 hover:border-crimson/40 dark:border-white/10 dark:text-charcoal-200'
@@ -115,7 +116,7 @@ export function CoursesPage() {
             <button
               type="button"
               onClick={() => updateParam('level', '')}
-              className={`inline-flex h-10 items-center rounded-full px-4 text-[0.8125rem] font-medium transition-colors ${
+              className={`${filterChipBase} px-4 ${
                 !levelFilter
                   ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900'
                   : 'border border-charcoal-900/10 text-charcoal-700 dark:border-white/10 dark:text-charcoal-200'
@@ -128,7 +129,7 @@ export function CoursesPage() {
                 key={item.id}
                 type="button"
                 onClick={() => updateParam('level', item.id)}
-                className={`inline-flex h-10 items-center rounded-full px-4 text-[0.8125rem] font-medium transition-colors ${
+                className={`${filterChipBase} px-4 ${
                   levelFilter === item.id
                     ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900'
                     : 'border border-charcoal-900/10 text-charcoal-700 dark:border-white/10 dark:text-charcoal-200'
@@ -137,15 +138,15 @@ export function CoursesPage() {
                 {item.shortLabel}
               </button>
             ))}
-          </div>
+          </FilterChipRow>
         </div>
 
         {subjects.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
+          <FilterChipRow aria-label="Filter by subject" className="mt-4 sm:mt-6">
             <button
               type="button"
               onClick={() => updateParam('subject', '')}
-              className={`inline-flex h-9 items-center rounded-full px-3.5 text-[0.8125rem] font-medium transition-colors ${
+              className={`${filterChipBase} ${
                 !subjectFilter
                   ? 'border border-crimson/30 bg-crimson/5 text-crimson'
                   : 'border border-charcoal-900/10 text-charcoal-600 dark:border-white/10 dark:text-charcoal-300'
@@ -158,7 +159,7 @@ export function CoursesPage() {
                 key={subject}
                 type="button"
                 onClick={() => updateParam('subject', subject)}
-                className={`inline-flex h-9 items-center rounded-full px-3.5 text-[0.8125rem] font-medium transition-colors ${
+                className={`${filterChipBase} ${
                   subjectFilter.toLowerCase() === subject.toLowerCase()
                     ? 'border border-crimson/30 bg-crimson/5 text-crimson'
                     : 'border border-charcoal-900/10 text-charcoal-600 dark:border-white/10 dark:text-charcoal-300'
@@ -167,7 +168,7 @@ export function CoursesPage() {
                 {subject}
               </button>
             ))}
-          </div>
+          </FilterChipRow>
         )}
 
         {sessionFilter && (

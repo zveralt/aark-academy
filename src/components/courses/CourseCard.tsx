@@ -7,6 +7,13 @@ function levelLabel(id: QualificationLevelId) {
   return qualificationLevels.find((item) => item.id === id)?.label || 'Programme';
 }
 
+function formatScheduleDate(value?: string | null) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
 type CourseCardProps = {
   course: CatalogueCourse;
   highlight?: boolean;
@@ -80,8 +87,10 @@ export function CourseCard({ course, highlight = false }: CourseCardProps) {
           {(lead?.starts || lead?.ends) && (
             <div className="flex items-center justify-between gap-4 py-3">
               <span className="text-white/45">Schedule</span>
-              <span className="max-w-[58%] text-right font-medium text-white/90">
-                {[lead.starts, lead.ends].filter(Boolean).join(' → ')}
+              <span className="max-w-[62%] break-words text-right font-medium leading-snug text-white/90">
+                {[formatScheduleDate(lead.starts), formatScheduleDate(lead.ends)]
+                  .filter(Boolean)
+                  .join(' → ')}
               </span>
             </div>
           )}

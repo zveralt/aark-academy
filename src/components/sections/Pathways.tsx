@@ -61,7 +61,8 @@ export function Pathways() {
                 data-spot
                 onMouseEnter={() => setActive(i)}
                 onFocusCapture={() => setActive(i)}
-                className={`group relative h-[30rem] overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/75 backdrop-blur-[2px] transition-[flex-grow,border-color] duration-700 ease-premium dark:border-white/[0.08] dark:bg-charcoal-800/60 lg:h-auto lg:min-w-0 lg:basis-0 ${
+                onClick={() => setActive(i)}
+                className={`group relative h-[22rem] overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/75 backdrop-blur-[2px] transition-[flex-grow,border-color] duration-700 ease-premium dark:border-white/[0.08] dark:bg-charcoal-800/60 sm:h-[26rem] lg:h-auto lg:min-w-0 lg:basis-0 ${
                   open ? 'lg:grow-[2.7]' : 'lg:grow hover:border-charcoal-900/25 dark:hover:border-white/20'
                 }`}
               >
@@ -91,7 +92,9 @@ export function Pathways() {
                     <span
                       aria-hidden
                       className={`font-display font-extrabold leading-[0.8] tracking-[-0.06em] transition-all duration-700 ease-premium [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.25px_currentColor] ${
-                        open ? 'text-[5rem] opacity-60' : 'text-[5rem] opacity-60 lg:text-[6.5rem] lg:opacity-30 lg:group-hover:opacity-60'
+                        open
+                          ? 'text-[3.5rem] opacity-60 sm:text-[5rem]'
+                          : 'text-[3.5rem] opacity-60 sm:text-[5rem] lg:text-[6.5rem] lg:opacity-30 lg:group-hover:opacity-60'
                       }`}
                     >
                       {p.code}

@@ -1,15 +1,49 @@
+/**
+ * Shared faculty roster + portrait art-direction.
+ *
+ * Display assets are transparent PNG cutouts under /public/faculty.
+ * The navy stage is CSS on .faculty-portrait-stage — never baked into the photo.
+ * Mirrored subjects use /public/faculty/mirrored/* cutouts (Kamran stays original).
+ * frame { scale, x, y } keeps heads aligned; regenerate via scripts/measure-faculty.mjs.
+ */
+
+export type PortraitCrop = {
+  /** Cover scale multiplier used when framing (>1 zooms in). */
+  scale: number;
+  /** Horizontal shift in frame-generation pixels (positive = right). */
+  offsetX: number;
+  /** Vertical shift in frame-generation pixels (positive = down). */
+  offsetY: number;
+  /** True when the source was mirrored/flipped before framing. */
+  mirrored: boolean;
+};
+
+/** CSS display-frame tweaks — bottom-anchored via --img-scale / --img-x. */
+export type PortraitFrame = {
+  /** Cover zoom — baseline×0.95; never raised to hide edges. */
+  scale: number;
+  /** Horizontal nudge, e.g. '0%' or '2%'. */
+  x: string;
+  /** Vertical nudge after scale so eyes sit on the shared eye line. */
+  y: string;
+};
+
 export type FacultyMember = {
   id: string;
   slug: string;
   name: string;
+  /** Display asset — transparent cutout; stage navy is CSS behind it. */
   image: string;
   sourceImage?: string;
   /** Verified subject only; omitted when not confidently identified. */
   subject: string | null;
   /** Verified level labels only; omitted where not confirmed. */
   levels?: string[];
-  /** Art direction hint for portrait framing. */
+  /** object-position for the framed asset (usually 50% 50% — crop is baked in). */
   objectPosition?: string;
+  portrait: PortraitCrop;
+  /** Per-teacher CSS framing so heads/shoulders align across the roster. */
+  frame: PortraitFrame;
   /** Optional profile introduction where explicitly provided. */
   introduction?: string;
   /** Optional teaching approach where explicitly provided. */
@@ -18,91 +52,359 @@ export type FacultyMember = {
   featured?: boolean;
 };
 
-/**
- * Faculty data mapped from IT-provided filenames in /public/faculty.
- * Subject fields are filled only where we have a confident match.
- */
+const ASSET_V = '30';
+
+/** Transparent subject cutout — stage navy is CSS, not baked into the PNG. */
+function cutout(file: string) {
+  return `/faculty/${file}?v=${ASSET_V}`;
+}
+
+function framed(file: string) {
+  return `/faculty/framed/${file}?v=${ASSET_V}`;
+}
+
 export const facultyMembers: FacultyMember[] = [
-  // Framed 3:4 display copies keep eye-lines consistent. Originals remain in /public/faculty.
-  { id: 'abid-ali-umang', slug: 'abid-ali-umang', name: 'Abid Ali Umang', image: '/faculty/framed/Abid-Ali-Umang-framed.png?v=15', sourceImage: '/faculty/Abid-Ali-Umang.png', subject: 'Urdu', objectPosition: '50% 50%', featured: true },
-  { id: 'adeel-jatoi', slug: 'adeel-jatoi', name: 'Adeel Jatoi', image: '/faculty/framed/Adeel-Jatoi-framed.png?v=15', sourceImage: '/faculty/Adeel Jatoi.png', subject: 'Mathematics', objectPosition: '50% 50%', featured: true },
-  { id: 'adeel-paperwala', slug: 'adeel-paperwala', name: 'Adeel Paperwala', image: '/faculty/framed/Adeel-Paperwala-framed.png?v=15', sourceImage: '/faculty/Adeel Paperwala.png', subject: 'Accounting', objectPosition: '50% 50%', featured: true },
-  { id: 'ahmed-bawany', slug: 'ahmed-bawany', name: 'Ahmed Bawany', image: '/faculty/framed/Ahmed-Bawany-framed.png?v=15', sourceImage: '/faculty/Ahmed Bawany.png', subject: 'Accounting', objectPosition: '50% 50%' },
-  { id: 'ali-hassan', slug: 'ali-hassan', name: 'Ali Hassan', image: '/faculty/framed/Ali-Hassan-framed.png?v=15', sourceImage: '/faculty/Ali Hassan.png', subject: 'Business Studies', objectPosition: '50% 50%', featured: true },
-  { id: 'anees-masood', slug: 'anees-masood', name: 'Anees Masood', image: '/faculty/framed/Anees-Masood-framed.png?v=15', sourceImage: '/faculty/Anees-Masood.png', subject: 'English', objectPosition: '50% 50%', featured: true },
-  { id: 'asif-farooq', slug: 'asif-farooq', name: 'Asif Farooq', image: '/faculty/framed/Asif-Farooq-framed.png?v=15', sourceImage: '/faculty/Asif Farooq.png', subject: 'Economics', objectPosition: '50% 50%' },
-  { id: 'babar-hussain', slug: 'babar-hussain', name: 'Babar Hussain', image: '/faculty/framed/Babar-Hussain-framed.png?v=15', sourceImage: '/faculty/Babar Hussain.png', subject: 'Physics', objectPosition: '50% 50%', featured: true },
-  { id: 'fahad-asif', slug: 'fahad-asif', name: 'Fahad Asif', image: '/faculty/framed/Fahad-Asif-framed.png?v=15', sourceImage: '/faculty/Fahad Asif.png', subject: 'Urdu', objectPosition: '50% 50%' },
+  {
+    id: 'abid-ali-umang',
+    slug: 'abid-ali-umang',
+    name: 'Abid Ali Umang',
+    image: cutout('Abid-Ali-Umang.png'),
+    sourceImage: '/faculty/Abid-Ali-Umang.png',
+    subject: 'Urdu',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: 28, mirrored: false },
+    frame: { scale: 1.25, x: '-3%', y: '27.3%' },
+    featured: true,
+  },
+  {
+    id: 'adeel-jatoi',
+    slug: 'adeel-jatoi',
+    name: 'Adeel Jatoi',
+    image: cutout('Adeel Jatoi.png'),
+    sourceImage: '/faculty/Adeel Jatoi.png',
+    subject: 'Mathematics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.94, offsetX: 0, offsetY: 55, mirrored: false },
+    frame: { scale: 1.25, x: '-2.7%', y: '28.7%' },
+    featured: true,
+  },
+  {
+    id: 'adeel-paperwala',
+    slug: 'adeel-paperwala',
+    name: 'Adeel Paperwala',
+    image: cutout('Adeel Paperwala.png'),
+    sourceImage: '/faculty/Adeel Paperwala.png',
+    subject: 'Accounting',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.92, offsetX: 0, offsetY: 78, mirrored: false },
+    frame: { scale: 1.25, x: '-3%', y: '22.7%' },
+    featured: true,
+  },
+  {
+    id: 'ahmed-bawany',
+    slug: 'ahmed-bawany',
+    name: 'Ahmed Bawany',
+    image: cutout('Ahmed Bawany.png'),
+    sourceImage: '/faculty/Ahmed Bawany.png',
+    subject: 'Accounting',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.96, offsetX: 0, offsetY: 48, mirrored: false },
+    frame: { scale: 1.25, x: '-0.6%', y: '29.1%' },
+  },
+  {
+    id: 'ali-hassan',
+    slug: 'ali-hassan',
+    name: 'Ali Hassan',
+    image: cutout('Ali Hassan - BS.png'),
+    sourceImage: '/faculty/Ali Hassan - BS.png',
+    subject: 'Business Studies',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.94, offsetX: 4, offsetY: 68, mirrored: false },
+    frame: { scale: 1.25, x: '3.3%', y: '28.8%' },
+    featured: true,
+  },
+  {
+    id: 'anees-masood',
+    slug: 'anees-masood',
+    name: 'Anees Masood',
+    image: cutout('Anees-Masood.png'),
+    sourceImage: '/faculty/Anees-Masood.png',
+    subject: 'English',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.0, offsetX: 0, offsetY: 22, mirrored: false },
+    frame: { scale: 1.283, x: '0.7%', y: '26%' },
+    featured: true,
+  },
+  {
+    id: 'asif-farooq',
+    slug: 'asif-farooq',
+    name: 'Asif Farooq',
+    image: cutout('Asif Farooq.png'),
+    sourceImage: '/faculty/Asif Farooq.png',
+    subject: 'Economics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
+    frame: { scale: 1.207, x: '-1.7%', y: '18%' },
+  },
+  {
+    id: 'babar-hussain',
+    slug: 'babar-hussain',
+    name: 'Babar Hussain',
+    image: cutout('Babar Hussain.png'),
+    sourceImage: '/faculty/Babar Hussain.png',
+    subject: 'Physics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.98, offsetX: 0, offsetY: 38, mirrored: false },
+    frame: { scale: 1.366, x: '-5.3%', y: '36%' },
+    featured: true,
+  },
+  {
+    id: 'fahad-asif',
+    slug: 'fahad-asif',
+    name: 'Fahad Asif',
+    image: cutout('Fahad Asif.png'),
+    sourceImage: '/faculty/Fahad Asif.png',
+    subject: 'Urdu',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
+    frame: { scale: 1.32, x: '-2.7%', y: '35.8%' },
+  },
   {
     id: 'faizan-ahmed-faiz',
     slug: 'faizan-ahmed-faiz',
     name: 'Faizan Ahmed Faiz',
-    image: '/faculty/framed/Faizan-Ahmed-Faiz-mirrored-framed.png?v=15',
+    image: cutout('mirrored/Faizan Ahmed Faiz-mirrored.png'),
     sourceImage: '/faculty/Faizan Ahmed Faiz.png',
     subject: null,
     objectPosition: '50% 50%',
+    portrait: { scale: 1.06, offsetX: 0, offsetY: -25, mirrored: true },
+    frame: { scale: 1.160, x: '2.5%', y: '22.1%' },
   },
-  { id: 'faizan-fazal', slug: 'faizan-fazal', name: 'Faizan Fazal', image: '/faculty/framed/Faizan-Fazal-framed.png?v=15', sourceImage: '/faculty/Faizan-Fazal.png', subject: 'Pakistan Studies', objectPosition: '50% 50%' },
-  { id: 'ghazi-hassan', slug: 'ghazi-hassan', name: 'Ghazi Hassan', image: '/faculty/framed/Ghazi-Hassan-framed.png?v=15', sourceImage: '/faculty/Ghazi Hassan.png', subject: 'Chemistry', objectPosition: '50% 50%', featured: true },
+  {
+    id: 'faizan-fazal',
+    slug: 'faizan-fazal',
+    name: 'Faizan Fazal',
+    image: cutout('Faizan-Fazal.png'),
+    sourceImage: '/faculty/Faizan-Fazal.png',
+    subject: 'Pakistan Studies',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.95, offsetX: 0, offsetY: 20, mirrored: false },
+    frame: { scale: 1.12, x: '-1.7%', y: '12.2%' },
+  },
+  {
+    id: 'ghazi-hassan',
+    slug: 'ghazi-hassan',
+    name: 'Ghazi Hassan',
+    image: cutout('Ghazi Hassan-34.png'),
+    sourceImage: '/faculty/Ghazi Hassan.png',
+    subject: 'Chemistry',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.9, offsetX: 0, offsetY: 135, mirrored: false },
+    frame: { scale: 1.25, x: '-1.9%', y: '30.7%' },
+    featured: true,
+  },
   {
     id: 'haisam-javed',
     slug: 'haisam-javed',
     name: 'Haisam Javed',
-    image: '/faculty/framed/Haisam-Javed-mirrored-framed.png?v=15',
+    image: cutout('mirrored/Haisam Javed-mirrored.png'),
     sourceImage: '/faculty/Haisam Javed.png',
     subject: null,
     objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -10, mirrored: true },
+    frame: { scale: 1.374, x: '-2.8%', y: '40.4%' },
   },
   {
     id: 'jalal-azam',
     slug: 'jalal-azam',
     name: 'Jalal Azam',
-    image: '/faculty/framed/Jalal-Azam-mirrored-framed.png?v=15',
+    image: cutout('mirrored/Jalal Azam-mirrored.png'),
     sourceImage: '/faculty/Jalal Azam.png',
     subject: 'English',
     objectPosition: '50% 50%',
+    portrait: { scale: 1.0, offsetX: -6, offsetY: -15, mirrored: true },
+    frame: { scale: 1.343, x: '-2.7%', y: '25.7%' },
     featured: true,
   },
   {
     id: 'kamran-ghulam',
     slug: 'kamran-ghulam',
     name: 'Kamran Ghulam',
-    image: '/faculty/framed/Kamran-Ghulam-framed.png?v=15',
+    image: cutout('Kamran Ghulam.png'),
     sourceImage: '/faculty/Kamran Ghulam.png',
     subject: null,
     objectPosition: '50% 50%',
+    portrait: { scale: 1.08, offsetX: 0, offsetY: -35, mirrored: false },
+    frame: { scale: 1.253, x: '2%', y: '24.3%' },
   },
-  { id: 'kashif-ismail', slug: 'kashif-ismail', name: 'Kashif Ismail', image: '/faculty/framed/Kashif-Ismail-framed.png?v=15', sourceImage: '/faculty/Kashif Ismail.png', subject: 'Chemistry', objectPosition: '50% 50%' },
-  { id: 'khurram-ghazali', slug: 'khurram-ghazali', name: 'Khurram Ghazali', image: '/faculty/framed/Khurram-Ghazali-framed.png?v=15', sourceImage: '/faculty/Khurram Ghazali.png', subject: null, objectPosition: '50% 50%' },
+  {
+    id: 'kashif-ismail',
+    slug: 'kashif-ismail',
+    name: 'Kashif Ismail',
+    image: cutout('Kashif Ismail.png'),
+    sourceImage: '/faculty/Kashif Ismail.png',
+    subject: 'Chemistry',
+    objectPosition: '50% 50%',
+    portrait: { scale: 0.96, offsetX: 0, offsetY: 10, mirrored: false },
+    frame: { scale: 1.134, x: '-2.6%', y: '21.1%' },
+  },
+  {
+    id: 'khurram-ghazali',
+    slug: 'khurram-ghazali',
+    name: 'Khurram Ghazali',
+    image: cutout('Khurram Ghazali.png'),
+    sourceImage: '/faculty/Khurram Ghazali.png',
+    subject: null,
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.02, offsetX: 0, offsetY: 10, mirrored: false },
+    frame: { scale: 1.298, x: '-3.1%', y: '28.6%' },
+  },
   {
     id: 'm-ali-khan',
     slug: 'm-ali-khan',
     name: 'M. Ali Khan',
-    image: '/faculty/framed/M-Ali-Khan-mirrored-framed.png?v=15',
+    image: cutout('mirrored/M Ali Khan-mirrored.png'),
     sourceImage: '/faculty/M Ali Khan.png',
     subject: 'Mathematics',
     objectPosition: '50% 50%',
+    portrait: { scale: 1.1, offsetX: 0, offsetY: -25, mirrored: true },
+    frame: { scale: 1.196, x: '-3.4%', y: '23.4%' },
   },
   {
     id: 'rehan-rehman',
     slug: 'rehan-rehman',
     name: 'Rehan Rehman',
-    image: '/faculty/framed/Rehan-Rehman-mirrored-framed.png?v=15',
+    image: cutout('mirrored/Rehan Rehman-mirrored.png'),
     sourceImage: '/faculty/Rehan Rehman.png',
     subject: null,
     objectPosition: '50% 50%',
+    portrait: { scale: 1.08, offsetX: 0, offsetY: -20, mirrored: true },
+    frame: { scale: 1.064, x: '4.8%', y: '10.4%' },
   },
-  { id: 'rohail-ahmed', slug: 'rohail-ahmed', name: 'Rohail Ahmed', image: '/faculty/framed/Rohail-Ahmed-framed.png?v=15', sourceImage: '/faculty/Rohail Ahmed.png', subject: null, objectPosition: '50% 50%' },
-  { id: 'saad-pancha', slug: 'saad-pancha', name: 'Saad Pancha', image: '/faculty/framed/Saad-Pancha-framed.png?v=15', sourceImage: '/faculty/Saad Pancha.png', subject: 'Additional Mathematics', objectPosition: '50% 50%' },
-  { id: 'saeed-surti', slug: 'saeed-surti', name: 'Saeed Surti', image: '/faculty/framed/Saeed-Surti-framed.png?v=15', sourceImage: '/faculty/Saeed Surti.png', subject: 'Business Studies', objectPosition: '50% 50%' },
-  { id: 'sami-khatri', slug: 'sami-khatri', name: 'Sami Khatri', image: '/faculty/framed/Sami-Khatri-framed.png?v=15', sourceImage: '/faculty/Sami Khatri.png', subject: 'Computer Science', objectPosition: '50% 50%', featured: true },
-  { id: 'samiullah-pathan', slug: 'samiullah-pathan', name: 'Samiullah Pathan', image: '/faculty/framed/Samiullah-Pathan-framed.png?v=15', sourceImage: '/faculty/Samiullah Pathan.png', subject: 'Sociology', objectPosition: '50% 50%' },
-  { id: 'umer-soni', slug: 'umer-soni', name: 'Umer Soni', image: '/faculty/framed/Umer-Soni-framed.png?v=15', sourceImage: '/faculty/Umer Soni.png', subject: 'Biology', objectPosition: '50% 50%', featured: true },
-  { id: 'usama-rasheed', slug: 'usama-rasheed', name: 'Usama Rasheed', image: '/faculty/framed/Usama-Rasheed-framed.png?v=15', sourceImage: '/faculty/Usama Rasheed.png', subject: 'Economics', objectPosition: '50% 50%' },
-  { id: 'yahya-khan', slug: 'yahya-khan', name: 'Yahya Khan', image: '/faculty/framed/Yahya-Khan-framed.png?v=15', sourceImage: '/faculty/Yahya Khan.png', subject: 'Biology', objectPosition: '50% 50%' },
-  { id: 'yousuf-panwala', slug: 'yousuf-panwala', name: 'Yousuf Panwala', image: '/faculty/framed/Yousuf-Panwala-framed.png?v=15', sourceImage: '/faculty/Yousuf Panwala.png', subject: 'Mathematics', objectPosition: '50% 50%', featured: true },
-  { id: 'zafar-ali-khan', slug: 'zafar-ali-khan', name: 'Zafar Ali Khan', image: '/faculty/framed/Zafar-Ali-Khan-framed.png?v=15', sourceImage: '/faculty/Zafar Ali Khan.png', subject: 'Computer Science', objectPosition: '50% 50%' },
-  { id: 'zain-merchant', slug: 'zain-merchant', name: 'Zain Merchant', image: '/faculty/framed/Zain-Merchant-framed.png?v=15', sourceImage: '/faculty/Zain Merchant.png', subject: 'Computer Science', objectPosition: '50% 50%' },
+  {
+    id: 'rohail-ahmed',
+    slug: 'rohail-ahmed',
+    name: 'Rohail Ahmed',
+    image: cutout('Rohail Ahmed.png'),
+    sourceImage: '/faculty/Rohail Ahmed.png',
+    subject: null,
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.1, offsetX: 0, offsetY: -30, mirrored: false },
+    frame: { scale: 1.230, x: '-4.7%', y: '31.8%' },
+  },
+  {
+    id: 'saad-pancha',
+    slug: 'saad-pancha',
+    name: 'Saad Pancha',
+    image: cutout('Saad Pancha.png'),
+    sourceImage: '/faculty/Saad Pancha.png',
+    subject: 'Additional Mathematics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.0, offsetX: 0, offsetY: 0, mirrored: false },
+    frame: { scale: 1.258, x: '0.7%', y: '23.7%' },
+  },
+  {
+    id: 'saeed-surti',
+    slug: 'saeed-surti',
+    name: 'Saeed Surti',
+    image: cutout('Saeed Surti.png'),
+    sourceImage: '/faculty/Saeed Surti.png',
+    subject: 'Business Studies',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
+    frame: { scale: 1.268, x: '1.6%', y: '26.4%' },
+  },
+  {
+    id: 'sami-khatri',
+    slug: 'sami-khatri',
+    name: 'Sami Khatri',
+    image: cutout('Sami Khatri.png'),
+    sourceImage: '/faculty/Sami Khatri.png',
+    subject: 'Computer Science',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.06, offsetX: 0, offsetY: -20, mirrored: false },
+    frame: { scale: 1.288, x: '0.7%', y: '30.6%' },
+    featured: true,
+  },
+  {
+    id: 'samiullah-pathan',
+    slug: 'samiullah-pathan',
+    name: 'Samiullah Pathan',
+    image: cutout('Samiullah Pathan.png'),
+    sourceImage: '/faculty/Samiullah Pathan.png',
+    subject: 'Sociology',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.08, offsetX: 0, offsetY: -30, mirrored: false },
+    frame: { scale: 1.275, x: '-4.9%', y: '28.7%' },
+  },
+  {
+    id: 'umer-soni',
+    slug: 'umer-soni',
+    name: 'Umer Soni',
+    image: cutout('Umer Soni.png'),
+    sourceImage: '/faculty/Umer Soni.png',
+    subject: 'Biology',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
+    frame: { scale: 1.265, x: '-2.1%', y: '27.4%' },
+    featured: true,
+  },
+  {
+    id: 'usama-rasheed',
+    slug: 'usama-rasheed',
+    name: 'Usama Rasheed',
+    image: cutout('Usama Rasheed.png'),
+    sourceImage: '/faculty/Usama Rasheed.png',
+    subject: 'Economics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
+    frame: { scale: 1.269, x: '-1.3%', y: '25.8%' },
+  },
+  {
+    id: 'yahya-khan',
+    slug: 'yahya-khan',
+    name: 'Yahya Khan',
+    image: cutout('Yahya Khan.png'),
+    sourceImage: '/faculty/Yahya Khan.png',
+    subject: 'Biology',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
+    frame: { scale: 1.223, x: '-2%', y: '25%' },
+  },
+  {
+    id: 'yousuf-panwala',
+    slug: 'yousuf-panwala',
+    name: 'Yousuf Panwala',
+    image: cutout('Yousuf Panwala.png'),
+    sourceImage: '/faculty/Yousuf Panwala.png',
+    subject: 'Mathematics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.08, offsetX: 0, offsetY: -25, mirrored: false },
+    frame: { scale: 1.153, x: '-0.8%', y: '13.8%' },
+    featured: true,
+  },
+  {
+    id: 'zafar-ali-khan',
+    slug: 'zafar-ali-khan',
+    name: 'Zafar Ali Khan',
+    image: cutout('Zafar Ali Khan.png'),
+    sourceImage: '/faculty/Zafar Ali Khan.png',
+    subject: 'Computer Science',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
+    frame: { scale: 1.309, x: '-2.3%', y: '33%' },
+  },
+  {
+    id: 'zain-merchant',
+    slug: 'zain-merchant',
+    name: 'Zain Merchant',
+    image: cutout('Zain Merchant.png'),
+    sourceImage: '/faculty/Zain Merchant.png',
+    subject: 'Computer Science',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.06, offsetX: 0, offsetY: -20, mirrored: false },
+    frame: { scale: 1.264, x: '-1.9%', y: '25.9%' },
+  },
 ];
 
 export const FACULTY_PREVIEW_COUNT = 8;
@@ -170,6 +472,7 @@ export const ambiguousFacultyImages = [
   'Yousuf-Panwala.png',
 ];
 
+/** Source filenames that use a mirrored/flipped orientation in framed assets. */
 export const mirroredFacultyImages = [
   'Jalal Azam.png',
   'Faizan Ahmed Faiz.png',

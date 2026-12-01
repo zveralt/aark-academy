@@ -13,7 +13,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(5rem + env(safe-area-inset-top));
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -24,6 +24,8 @@
     @apply bg-offwhite font-sans text-[0.9375rem] font-normal leading-[1.7] text-charcoal-700 antialiased transition-colors duration-300;
     font-optical-sizing: auto;
     font-kerning: normal;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
   html.dark body {
@@ -61,11 +63,11 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[84rem] px-4 sm:px-8 lg:px-12;
   }
 
   .section-y {
-    @apply py-24 sm:py-28 lg:py-36;
+    @apply py-16 sm:py-24 lg:py-36;
   }
 
   /* ---------- Secondary type scale (DM Sans) ---------- */
@@ -93,7 +95,7 @@
   }
 
   .h-section {
-    @apply font-display text-[2.25rem] font-bold leading-[1.04] tracking-[-0.035em] text-charcoal-900 sm:text-5xl lg:text-[3.75rem] dark:text-white;
+    @apply font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.035em] text-charcoal-900 sm:text-[2.25rem] sm:leading-[1.04] md:text-5xl lg:text-[3.75rem] dark:text-white;
     text-wrap: balance;
   }
 
@@ -114,6 +116,39 @@
   }
   .group:hover .img-zoom {
     transform: scale(1.045);
+  }
+
+  /* Faculty portraits — CSS stage behind transparent cutouts (no baked PNG bg) */
+  .faculty-portrait-stage {
+    @apply relative aspect-[3/4] w-full overflow-hidden;
+    background-color: #0a1528 !important;
+    background-image: radial-gradient(
+      ellipse 72% 58% at 50% 38%,
+      #163a6b 0%,
+      #0a1528 72%
+    );
+  }
+
+  .faculty-portrait-img {
+    position: absolute;
+    inset: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center bottom;
+    transform: translate(var(--img-x, 0%), var(--img-y, 0%))
+      scale(var(--img-scale, 1.12));
+    transform-origin: center bottom;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .faculty-portrait-img {
+      transform: translate(var(--img-x, 0%), var(--img-y, 0%))
+        scale(calc(var(--img-scale, 1.12) * 1.03));
+    }
   }
 
   .tutor-copy > :first-child {

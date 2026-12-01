@@ -171,11 +171,11 @@ export function LearningEcosystem() {
                     >
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
                     </span>
-                    <span className="whitespace-nowrap text-center">
-                      <span className={`block font-display text-xs font-semibold sm:text-sm ${on ? 'text-white' : 'text-charcoal-300'}`}>
+                    <span className="max-w-[5.75rem] text-center text-balance sm:max-w-none sm:whitespace-nowrap">
+                      <span className={`block font-display text-[0.6875rem] font-semibold leading-tight sm:text-sm ${on ? 'text-white' : 'text-charcoal-300'}`}>
                         {title}
                       </span>
-                      <span className="mt-1.5 block label-caps !text-[0.625rem] text-charcoal-400">{short}</span>
+                      <span className="mt-1 block label-caps !text-[0.5625rem] text-charcoal-400 sm:mt-1.5 sm:!text-[0.625rem]">{short}</span>
                     </span>
                   </button>
                 );

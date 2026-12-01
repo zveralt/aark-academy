@@ -37,7 +37,7 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
   }, [open]);
 
   const iconBtn =
-    'grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/10 text-charcoal-700 transition-colors duration-300 hover:border-charcoal-900/30 hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-200 dark:hover:border-white/30 dark:hover:text-white';
+    'grid h-11 w-11 place-items-center rounded-full border border-charcoal-900/10 text-charcoal-700 transition-colors duration-300 hover:border-charcoal-900/30 hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-200 dark:hover:border-white/30 dark:hover:text-white sm:h-10 sm:w-10';
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/' && hash !== '#admissions';
@@ -46,7 +46,7 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
         open
           ? 'border-b border-charcoal-900/[0.07] bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900'
           : scrolled
@@ -55,8 +55,8 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
       }`}
     >
       <div aria-hidden className="h-[2px] bg-crimson" />
-      <nav className="container-x flex h-[5.25rem] items-center justify-between gap-6 lg:h-[5.75rem]">
-        <Logo />
+      <nav className="container-x flex h-[4.75rem] items-center justify-between gap-3 sm:h-[5.25rem] sm:gap-6 lg:h-[5.75rem]">
+        <Logo className="h-12 sm:h-14 lg:h-16" />
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
@@ -174,8 +174,8 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
           open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
         }`}
       >
-        <div className="overflow-hidden">
-          <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-8 pt-4 dark:border-white/[0.06]">
+        <div className="max-h-[min(32rem,calc(100dvh-5.5rem-env(safe-area-inset-top)))] overflow-y-auto overscroll-contain">
+          <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/[0.06]">
             {navLinks.map((link, i) => (
               <li key={link.href}>
                 <Link
@@ -195,7 +195,7 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
                         <Link
                           to={item.href}
                           onClick={() => setOpen(false)}
-                          className="block py-2 pl-10 text-[0.9375rem] leading-none text-charcoal-500 transition-colors hover:text-crimson dark:text-charcoal-400"
+                          className="block min-h-11 py-2.5 pl-10 text-[0.9375rem] leading-none text-charcoal-500 transition-colors hover:text-crimson dark:text-charcoal-400"
                         >
                           {item.label}
                         </Link>
