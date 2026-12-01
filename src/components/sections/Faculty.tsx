@@ -1,12 +1,32 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
+import { FacultyProfileOverlay } from '@/components/faculty/FacultyProfilePanel';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
-import { featuredFaculty } from '@/data/faculty';
+import { featuredFaculty, type FacultyMember } from '@/data/faculty';
+import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
 
 export function Faculty() {
   const members = featuredFaculty();
+  const [active, setActive] = useState<FacultyMember | null>(null);
+  const closeProfile = useCallback(() => setActive(null), []);
+  const requestClose = useHistoryOverlay(active?.id ?? null, closeProfile);
+
+  useEffect(() => {
+    if (!active) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') requestClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [active, requestClose]);
 
   return (
     <section id="faculty" className="section-y">
@@ -30,10 +50,21 @@ export function Faculty() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 items-stretch gap-2.5 sm:mt-14 sm:gap-5 lg:mt-20 lg:grid-cols-4 lg:gap-6 [perspective:1200px]">
+        <div
+          className="mt-10 grid grid-cols-2 items-stretch gap-2.5 transition-[opacity] duration-300 sm:mt-14 sm:gap-5 lg:mt-20 lg:grid-cols-4 lg:gap-6 [perspective:1200px]"
+          style={{
+            opacity: active ? 0.28 : 1,
+            pointerEvents: active ? 'none' : 'auto',
+          }}
+        >
           {members.map((member, i) => (
             <Reveal key={member.id} delay={i * 70} className="h-full min-w-0">
-              <FacultyCard member={member} headingLevel="h3" priority={i < 4} />
+              <FacultyCard
+                member={member}
+                headingLevel="h3"
+                priority={i < 4}
+                onOpen={() => setActive(member)}
+              />
             </Reveal>
           ))}
         </div>
@@ -48,6 +79,8 @@ export function Faculty() {
           </Link>
         </Reveal>
       </div>
+
+      <FacultyProfileOverlay member={active} onClose={requestClose} />
     </section>
   );
 }

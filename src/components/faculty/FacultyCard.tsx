@@ -8,6 +8,8 @@ type FacultyCardProps = {
   headingLevel?: 'h2' | 'h3';
   /** Eager-load above-the-fold portraits (homepage preview / first grid row). */
   priority?: boolean;
+  /** Opens the faculty profile panel. */
+  onOpen?: () => void;
 };
 
 type PortraitFrameVars = CSSProperties & {
@@ -22,13 +24,18 @@ type GlowVars = CSSProperties & {
   '--glow-o': string;
 };
 
-export function FacultyCard({ member, headingLevel = 'h2', priority = false }: FacultyCardProps) {
+export function FacultyCard({
+  member,
+  headingLevel = 'h2',
+  priority = false,
+  onOpen,
+}: FacultyCardProps) {
   const Heading = headingLevel;
   const subjectLabel = member.subject || 'Subject to be published';
   const frame = member.frame;
   const fine = useFinePointer();
   const reduce = usePrefersReducedMotion();
-  const cardRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLButtonElement>(null);
 
   const portraitStyle: PortraitFrameVars = {
     '--img-scale': frame?.scale ?? 1.12,
@@ -36,7 +43,7 @@ export function FacultyCard({ member, headingLevel = 'h2', priority = false }: F
     '--img-y': frame?.y ?? '0%',
   };
 
-  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+  const onPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
     if (reduce || !fine) return;
     const el = cardRef.current;
     if (!el) return;
@@ -65,13 +72,16 @@ export function FacultyCard({ member, headingLevel = 'h2', priority = false }: F
   };
 
   return (
-    <article
+    <button
       ref={cardRef}
+      type="button"
+      onClick={onOpen}
+      aria-haspopup={onOpen ? 'dialog' : undefined}
       onPointerMove={fine ? onPointerMove : undefined}
       onPointerLeave={fine ? onPointerLeave : undefined}
       onPointerCancel={fine ? onPointerLeave : undefined}
       style={glowStyle}
-      className="faculty-card group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/90 p-2 touch-manipulation dark:border-white/10 dark:bg-charcoal-900/90 sm:rounded-[1.1rem] sm:p-3"
+      className="faculty-card group relative flex h-full min-w-0 w-full flex-col overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/90 p-2 text-left touch-manipulation dark:border-white/10 dark:bg-charcoal-900/90 sm:rounded-[1.1rem] sm:p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
     >
       <div className="faculty-card-glow pointer-events-none absolute inset-0" aria-hidden />
       <div className="faculty-card-border pointer-events-none absolute inset-0 rounded-[inherit]" aria-hidden />
@@ -90,6 +100,9 @@ export function FacultyCard({ member, headingLevel = 'h2', priority = false }: F
           decoding="async"
           draggable={false}
         />
+        <div className="absolute left-2 top-2 z-[2] rounded-md bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-crimson shadow-sm opacity-100 transition-opacity duration-300 dark:bg-charcoal-900/90 sm:opacity-0 sm:[@media(hover:hover)]:group-hover:opacity-100">
+          View →
+        </div>
         <span className="faculty-card-accent absolute inset-x-0 bottom-0 z-[2] h-[2px] origin-left scale-x-0 bg-crimson" />
       </div>
 
@@ -112,6 +125,6 @@ export function FacultyCard({ member, headingLevel = 'h2', priority = false }: F
           </p>
         ) : null}
       </div>
-    </article>
+    </button>
   );
 }

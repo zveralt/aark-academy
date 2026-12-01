@@ -1,17 +1,41 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
+import { FacultyProfileOverlay } from '@/components/faculty/FacultyProfilePanel';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
-import { facultyMembers, facultySubjects, matchesFacultyQuery } from '@/data/faculty';
+import {
+  facultyMembers,
+  facultySubjects,
+  matchesFacultyQuery,
+  type FacultyMember,
+} from '@/data/faculty';
+import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
 
 export function FacultyPage() {
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('');
+  const [active, setActive] = useState<FacultyMember | null>(null);
   const subjects = useMemo(() => facultySubjects(), []);
+  const closeProfile = useCallback(() => setActive(null), []);
+  const requestClose = useHistoryOverlay(active?.id ?? null, closeProfile);
 
   useEffect(() => {
     document.title = 'Faculty — Aark Academy';
   }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') requestClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [active, requestClose]);
 
   const filtered = useMemo(() => {
     return facultyMembers.filter((member) => {
@@ -83,18 +107,27 @@ export function FacultyPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-stretch gap-2.5 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px]">
+          <div
+            className="mt-6 grid grid-cols-2 items-stretch gap-2.5 transition-[opacity] duration-300 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px]"
+            style={{
+              opacity: active ? 0.28 : 1,
+              pointerEvents: active ? 'none' : 'auto',
+            }}
+          >
             {filtered.map((member, i) => (
               <FacultyCard
                 key={member.id}
                 member={member}
                 headingLevel="h2"
                 priority={i < 4}
+                onOpen={() => setActive(member)}
               />
             ))}
           </div>
         )}
       </section>
+
+      <FacultyProfileOverlay member={active} onClose={requestClose} />
     </div>
   );
 }
