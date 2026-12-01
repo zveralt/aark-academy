@@ -1,4 +1,4 @@
-# Keep CLI uploads small — site serves framed portraits only
+# Upload cutouts + mirrored; skip unused framed/debug bulk
 node_modules
 dist
 .vercel
@@ -9,8 +9,7 @@ logs
 .env
 .env.*
 !.env.example
-public/faculty/*.png
-public/faculty/mirrored
+public/faculty/framed
 public/faculty/_debug*
 scripts/__pycache__
 scripts/*.py

@@ -52,7 +52,7 @@ export type FacultyMember = {
   featured?: boolean;
 };
 
-const ASSET_V = '30';
+const ASSET_V = '31';
 
 /** Transparent subject cutout — stage navy is CSS, not baked into the PNG. */
 function cutout(file: string) {
