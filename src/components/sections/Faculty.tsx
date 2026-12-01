@@ -30,10 +30,10 @@ export function Faculty() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 items-stretch gap-3 sm:mt-14 sm:gap-5 lg:mt-20 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-10 grid grid-cols-2 items-stretch gap-2.5 sm:mt-14 sm:gap-5 lg:mt-20 lg:grid-cols-4 lg:gap-6 [perspective:1200px]">
           {members.map((member, i) => (
-            <Reveal key={member.id} delay={i * 70} className="h-full">
-              <FacultyCard member={member} headingLevel="h3" />
+            <Reveal key={member.id} delay={i * 70} className="h-full min-w-0">
+              <FacultyCard member={member} headingLevel="h3" priority={i < 4} />
             </Reveal>
           ))}
         </div>

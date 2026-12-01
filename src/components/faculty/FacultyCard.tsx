@@ -1,9 +1,13 @@
-import type { CSSProperties } from 'react';
+import { useRef, type CSSProperties, type PointerEvent } from 'react';
 import type { FacultyMember } from '@/data/faculty';
+import { useFinePointer } from '@/hooks/useFinePointer';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 type FacultyCardProps = {
   member: FacultyMember;
   headingLevel?: 'h2' | 'h3';
+  /** Eager-load above-the-fold portraits (homepage preview / first grid row). */
+  priority?: boolean;
 };
 
 type PortraitFrameVars = CSSProperties & {
@@ -12,35 +16,89 @@ type PortraitFrameVars = CSSProperties & {
   '--img-y': string;
 };
 
-export function FacultyCard({ member, headingLevel = 'h2' }: FacultyCardProps) {
+type GlowVars = CSSProperties & {
+  '--mx': string;
+  '--my': string;
+  '--glow-o': string;
+};
+
+export function FacultyCard({ member, headingLevel = 'h2', priority = false }: FacultyCardProps) {
   const Heading = headingLevel;
-  const subjectLabel = member.subject || 'Subject specialisation to be published';
+  const subjectLabel = member.subject || 'Subject to be published';
   const frame = member.frame;
+  const fine = useFinePointer();
+  const reduce = usePrefersReducedMotion();
+  const cardRef = useRef<HTMLElement>(null);
+
   const portraitStyle: PortraitFrameVars = {
     '--img-scale': frame?.scale ?? 1.12,
     '--img-x': frame?.x ?? '0%',
     '--img-y': frame?.y ?? '0%',
   };
 
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (reduce || !fine) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.willChange = 'transform';
+    el.style.transform = `perspective(1100px) rotateX(${(-y * 1.5).toFixed(2)}deg) rotateY(${(x * 2).toFixed(2)}deg) translateY(-1px)`;
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    el.style.setProperty('--glow-o', '1');
+  };
+
+  const onPointerLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.transform = '';
+    el.style.willChange = '';
+    el.style.setProperty('--glow-o', '0');
+  };
+
+  const glowStyle: GlowVars = {
+    '--mx': '50%',
+    '--my': '40%',
+    '--glow-o': '0',
+  };
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/80 p-2.5 shadow-[0_20px_50px_-42px_rgba(16,20,24,0.45)] transition-[transform,border-color,box-shadow] duration-500 ease-premium motion-safe:hover:-translate-y-1.5 motion-safe:hover:border-crimson/35 motion-safe:hover:shadow-[0_24px_70px_-42px_rgba(237,41,71,0.28)] dark:border-white/10 dark:bg-charcoal-900/85 sm:rounded-[1.1rem] sm:p-3">
-      <div className="faculty-portrait-stage">
+    <article
+      ref={cardRef}
+      onPointerMove={fine ? onPointerMove : undefined}
+      onPointerLeave={fine ? onPointerLeave : undefined}
+      onPointerCancel={fine ? onPointerLeave : undefined}
+      style={glowStyle}
+      className="faculty-card group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-charcoal-900/10 bg-white/90 p-2 touch-manipulation dark:border-white/10 dark:bg-charcoal-900/90 sm:rounded-[1.1rem] sm:p-3"
+    >
+      <div className="faculty-card-glow pointer-events-none absolute inset-0" aria-hidden />
+      <div className="faculty-card-border pointer-events-none absolute inset-0 rounded-[inherit]" aria-hidden />
+
+      <div className="faculty-portrait-stage relative z-[1] overflow-hidden rounded-[0.7rem] sm:rounded-[0.85rem]">
         <img
           src={member.image}
           alt={`Portrait of ${member.name}`}
           className="faculty-portrait-img"
           style={portraitStyle}
-          loading="lazy"
+          width={900}
+          height={1200}
+          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 46vw"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
+          draggable={false}
         />
-        <span className="absolute inset-x-0 bottom-0 z-[2] h-[2px] origin-left scale-x-0 bg-crimson transition-transform duration-500 ease-premium group-hover:scale-x-100" />
+        <span className="faculty-card-accent absolute inset-x-0 bottom-0 z-[2] h-[2px] origin-left scale-x-0 bg-crimson" />
       </div>
-      <div className="flex min-h-[4.75rem] flex-1 flex-col px-0.5 pb-1.5 pt-3 sm:min-h-[5.25rem] sm:px-1 sm:pb-2 sm:pt-4">
-        <Heading className="font-display text-[0.95rem] font-semibold leading-snug tracking-[-0.02em] text-charcoal-900 dark:text-white sm:text-[1.05rem] lg:text-[1.2rem]">
+
+      <div className="relative z-[1] flex min-h-[4.25rem] flex-1 flex-col px-0.5 pb-1 pt-2.5 sm:min-h-[5rem] sm:px-1 sm:pb-1.5 sm:pt-3.5">
+        <Heading className="font-display text-[0.88rem] font-semibold leading-snug tracking-[-0.02em] text-charcoal-900 dark:text-white sm:text-[1.05rem] lg:text-[1.15rem]">
           {member.name}
         </Heading>
         <p
-          className={`mt-1 line-clamp-2 text-[0.75rem] leading-snug sm:text-[0.82rem] ${
+          className={`mt-1 line-clamp-2 text-[0.7rem] leading-snug sm:text-[0.82rem] ${
             member.subject
               ? 'text-charcoal-500 dark:text-charcoal-300'
               : 'text-charcoal-400 dark:text-charcoal-400'
@@ -49,7 +107,7 @@ export function FacultyCard({ member, headingLevel = 'h2' }: FacultyCardProps) {
           {subjectLabel}
         </p>
         {member.levels?.length ? (
-          <p className="mt-auto pt-2 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-charcoal-400 dark:text-charcoal-400">
+          <p className="mt-auto pt-1.5 text-[0.625rem] font-medium uppercase tracking-[0.08em] text-charcoal-400 dark:text-charcoal-400 sm:pt-2 sm:text-[0.6875rem]">
             {member.levels.join(' · ')}
           </p>
         ) : null}

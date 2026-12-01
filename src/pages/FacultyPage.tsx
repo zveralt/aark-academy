@@ -22,7 +22,7 @@ export function FacultyPage() {
   }, [query, subject]);
 
   const chipInactive =
-    'border border-charcoal-900/10 text-charcoal-600 hover:border-crimson/45 hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,250,255,0.94))] hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-300 dark:hover:border-crimson/45 dark:hover:bg-[linear-gradient(180deg,rgba(25,31,42,0.96),rgba(17,24,39,0.96))] dark:hover:text-white motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_14px_30px_-20px_rgba(237,41,71,0.38)]';
+    'border border-charcoal-900/10 text-charcoal-600 [@media(hover:hover)]:hover:border-crimson/45 [@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,250,255,0.94))] [@media(hover:hover)]:hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-300 dark:[@media(hover:hover)]:hover:border-crimson/45 dark:[@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(25,31,42,0.96),rgba(17,24,39,0.96))] dark:[@media(hover:hover)]:hover:text-white [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:motion-safe:hover:shadow-[0_14px_30px_-20px_rgba(237,41,71,0.38)]';
   const chipActive = 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900';
 
   return (
@@ -83,9 +83,14 @@ export function FacultyPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-stretch gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-            {filtered.map((member) => (
-              <FacultyCard key={member.id} member={member} headingLevel="h2" />
+          <div className="mt-6 grid grid-cols-2 items-stretch gap-2.5 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px]">
+            {filtered.map((member, i) => (
+              <FacultyCard
+                key={member.id}
+                member={member}
+                headingLevel="h2"
+                priority={i < 4}
+              />
             ))}
           </div>
         )}

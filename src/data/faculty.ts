@@ -1,7 +1,8 @@
 /**
  * Shared faculty roster + portrait art-direction.
  *
- * Display assets are transparent PNG cutouts under /public/faculty.
+ * Display assets are transparent WebP cutouts under /public/faculty (masters remain PNG).
+ * Regenerate with: npm run optimize:faculty
  * The navy stage is CSS on .faculty-portrait-stage — never baked into the photo.
  * Mirrored subjects use /public/faculty/mirrored/* cutouts (Kamran stays original).
  * frame { scale, x, y } keeps heads aligned; regenerate via scripts/measure-faculty.mjs.
@@ -52,11 +53,12 @@ export type FacultyMember = {
   featured?: boolean;
 };
 
-const ASSET_V = '31';
+const ASSET_V = '33';
 
-/** Transparent subject cutout — stage navy is CSS, not baked into the PNG. */
+/** Transparent subject cutout (WebP) — stage navy is CSS, not baked into the photo. */
 function cutout(file: string) {
-  return `/faculty/${file}?v=${ASSET_V}`;
+  const webp = file.replace(/\.png$/i, '.webp');
+  return `/faculty/${webp}?v=${ASSET_V}`;
 }
 
 function framed(file: string) {
@@ -260,6 +262,17 @@ export const facultyMembers: FacultyMember[] = [
     frame: { scale: 1.298, x: '-3.1%', y: '28.6%' },
   },
   {
+    id: 'khurram-hussain',
+    slug: 'khurram-hussain',
+    name: 'Khurram Hussain',
+    image: cutout('SKH.png'),
+    sourceImage: '/faculty/SKH.png',
+    subject: 'Islamiyat',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1.05, offsetX: 0, offsetY: -10, mirrored: false },
+    frame: { scale: 1.33, x: '-1.4%', y: '24%' },
+  },
+  {
     id: 'm-ali-khan',
     slug: 'm-ali-khan',
     name: 'M. Ali Khan',
@@ -440,6 +453,8 @@ const QUERY_ALIASES: Record<string, string[]> = {
   eco: ['economics'],
   pak: ['pakistan studies'],
   eng: ['english'],
+  islam: ['islamiyat'],
+  islamiyat: ['islam'],
 };
 
 function tokenizeSearch(value: string) {
@@ -463,7 +478,7 @@ export function matchesFacultyQuery(member: FacultyMember, query: string) {
 }
 
 /** Files in the provided folder that were not used as confident faculty profiles. */
-export const unmatchedFacultyImages = ['SKH.png'];
+export const unmatchedFacultyImages: string[] = [];
 
 /** Filenames that appear to represent alternate versions of the same person. */
 export const ambiguousFacultyImages = [
