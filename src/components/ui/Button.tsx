@@ -17,7 +17,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-crimson text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)] hover:bg-crimson-600 hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_40px_-14px_rgba(237,41,71,0.75)]',
+    'bg-crimson-600 text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)] hover:bg-crimson-700 hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_40px_-14px_rgba(237,41,71,0.75)]',
   secondary:
     'bg-charcoal-900 text-white hover:bg-charcoal-700 dark:bg-white dark:text-charcoal-900 dark:hover:bg-charcoal-100',
   outline:
@@ -49,9 +49,15 @@ export function Button({
   if (href) {
     if (href.startsWith('/')) {
       const hashIndex = href.indexOf('#');
+      const beforeHash = hashIndex === -1 ? href : href.slice(0, hashIndex);
+      const searchIndex = beforeHash.indexOf('?');
       const to = hashIndex === -1
         ? href
-        : { pathname: href.slice(0, hashIndex) || '/', hash: href.slice(hashIndex) };
+        : {
+            pathname: (searchIndex === -1 ? beforeHash : beforeHash.slice(0, searchIndex)) || '/',
+            search: searchIndex === -1 ? '' : beforeHash.slice(searchIndex),
+            hash: href.slice(hashIndex),
+          };
       return (
         <Link to={to} className={classes}>
           {content}

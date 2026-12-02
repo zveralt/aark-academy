@@ -176,7 +176,7 @@ export function AdmissionsEnquiryModal({ open, onClose }: AdmissionsEnquiryModal
 
         <div className="relative flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
           <div>
-            <p className="label-caps text-crimson">Admissions</p>
+            <p className="label-caps text-crimson-400">Admissions</p>
             <h2 id={titleId} className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">
               Start your enquiry
             </h2>
@@ -198,7 +198,7 @@ export function AdmissionsEnquiryModal({ open, onClose }: AdmissionsEnquiryModal
         <div className="relative overflow-y-auto px-5 py-6 sm:px-7 sm:py-7">
           {status === 'success' ? (
             <div role="status">
-              <p className="label-caps text-crimson">Enquiry received</p>
+              <p className="label-caps text-crimson-400">Enquiry received</p>
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em]">Thank you. Your message is with admissions.</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/65">
                 Aark will reply at {email}. This enquiry does not create a student account or confirm enrolment.

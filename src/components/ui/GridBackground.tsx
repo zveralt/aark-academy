@@ -13,7 +13,13 @@ export function GridBackground() {
     if (!el) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduce) return;
+    // `lite` = low-end device / reduced motion (inline script in index.html): keep the static grid only.
+    if (!fine || reduce || document.documentElement.classList.contains('lite')) return;
+
+    // The lit-grid spotlight is a small moving layer; it needs the stage width to keep its lines on the page grid.
+    const setWidth = () => el.style.setProperty('--stage-w', `${el.clientWidth}px`);
+    setWidth();
+    window.addEventListener('resize', setWidth, { passive: true });
 
     let raf = 0;
     let tx = window.innerWidth / 2;
@@ -63,6 +69,7 @@ export function GridBackground() {
     el.dataset.active = 'true';
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('resize', setWidth);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       cancelAnimationFrame(raf);
     };
@@ -72,8 +79,8 @@ export function GridBackground() {
     <div ref={ref} aria-hidden className="grid-stage pointer-events-none fixed inset-0 z-0">
       <div className="grid-depth absolute inset-0" />
       <div className="aark-grid grid-fade absolute inset-0" />
-      <div className="aark-grid-lit cursor-mask absolute inset-0" />
-      <div className="cursor-glow absolute inset-0" />
+      <div className="aark-grid-lit cursor-mask absolute left-0 top-0" />
+      <div className="cursor-glow absolute left-0 top-0" />
     </div>
   );
 }

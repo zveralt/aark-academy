@@ -48,14 +48,14 @@ export function CourseCard({ course, highlight = false }: CourseCardProps) {
 
       <div className="relative flex h-full flex-col p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
-            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/70">
+          <span className="inline-flex max-w-full items-start gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-1 sm:rounded-full">
+            <span className="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
+            <span className="text-[0.75rem] font-semibold uppercase leading-[1.5] tracking-[0.12em] text-white/70 [text-wrap:balance]">
               {badgeParts.join(' · ')}
             </span>
           </span>
           {sessionBatches.length > 0 && (
-            <span className="inline-flex items-center rounded-full border border-azure-400/30 bg-azure-500/15 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-100">
+            <span className="inline-flex items-center rounded-full border border-azure-400/30 bg-azure-500/15 px-2.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-azure-100">
               May/June 2027
             </span>
           )}

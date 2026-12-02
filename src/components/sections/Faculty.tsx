@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
-import { FacultyProfileOverlay } from '@/components/faculty/FacultyProfilePanel';
+import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { featuredFaculty, type FacultyMember } from '@/data/faculty';
@@ -62,7 +62,7 @@ export function Faculty() {
               <FacultyCard
                 member={member}
                 headingLevel="h3"
-                priority={i < 4}
+                priority={false}
                 onOpen={() => setActive(member)}
               />
             </Reveal>
@@ -80,7 +80,7 @@ export function Faculty() {
         </Reveal>
       </div>
 
-      <FacultyProfileOverlay member={active} onClose={requestClose} />
+      <LazyFacultyOverlay member={active} onClose={requestClose} />
     </section>
   );
 }

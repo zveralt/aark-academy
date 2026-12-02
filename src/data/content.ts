@@ -4,6 +4,7 @@ export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Courses', href: '/courses' },
   { label: 'Faculty', href: '/faculty' },
+  { label: 'Past Papers', href: '/past-papers' },
   { label: 'AI Tutor', href: '/ai-tutor' },
   { label: 'Student Portal', href: '/student-portal' },
   { label: 'Contact', href: '/contact' },
@@ -15,6 +16,8 @@ export const courseCategoryLinks: NavLink[] = [
   { label: 'IGCSE', href: '/courses?level=igcse' },
   { label: 'AS & A Level', href: '/courses?level=a-level' },
   { label: 'May/June 2027', href: '/courses?session=mj2027' },
+  { label: 'Past Papers', href: '/past-papers' },
+  { label: 'Find your pathway', href: '/#find-your-pathway' },
 ];
 
 export type Program = {
@@ -40,7 +43,7 @@ export const programs: Program[] = [
     description:
       'A structured Cambridge O-Level programme built for conceptual clarity and exam confidence across core and elective subjects.',
     image:
-      'https://images.pexels.com/photos/8199151/pexels-photo-8199151.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/img/program-o-level-800.jpg',
     href: '/courses/o-level',
     code: 'O',
     stage: 2,
@@ -54,7 +57,7 @@ export const programs: Program[] = [
     description:
       'Globally recognised IGCSE qualifications with flexible subject combinations and engaging online instruction from expert educators.',
     image:
-      'https://images.pexels.com/photos/5234745/pexels-photo-5234745.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/img/program-igcse-800.jpg',
     href: '/courses/igcse',
     code: 'IG',
     stage: 2,
@@ -63,17 +66,17 @@ export const programs: Program[] = [
   },
   {
     slug: 'gce',
-    title: 'GCE',
+    title: 'AS & A Level',
     tag: 'Advanced Level',
     description:
-      'Comprehensive GCE AS & A-Level preparation with focused mentoring, past-paper practice and university readiness support.',
+      'Comprehensive AS & A Level preparation with focused mentoring, past-paper practice and university readiness support.',
     image:
-      'https://images.pexels.com/photos/8199761/pexels-photo-8199761.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/img/program-gce-800.jpg',
     href: '/courses/gce',
     code: 'A',
     stage: 3,
     stageLabel: 'Advanced',
-    focus: ['AS & A-Level', 'Past-paper practice', 'University readiness'],
+    focus: ['AS & A Level', 'Past-paper practice', 'University readiness'],
   },
   {
     slug: 'subject-specific',
@@ -82,7 +85,7 @@ export const programs: Program[] = [
     description:
       'Targeted support in individual subjects — Mathematics, Sciences, Languages and more — designed around each student’s goals.',
     image:
-      'https://images.pexels.com/photos/5896681/pexels-photo-5896681.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/img/program-subject-800.jpg',
     href: '/courses/subject-specific',
     code: 'S+',
     stage: 0,
@@ -95,29 +98,3 @@ export function getProgram(slug: string | undefined) {
   return programs.find((program) => program.slug === slug);
 }
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-};
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      'The online classes felt just as engaging as being in a classroom. My teachers always made time for questions, and my grades in Physics improved more than I expected.',
-    name: 'Sample Student',
-    role: 'A-Level Candidate · Islamabad',
-  },
-  {
-    quote:
-      'Aark gave me structure and confidence. The flexible schedule let me balance studies with everything else at home without falling behind.',
-    name: 'Placeholder Feedback',
-    role: 'O-Level Student · Lahore',
-  },
-  {
-    quote:
-      'The faculty genuinely care. My mentor tracked my progress weekly and helped me build a real study plan for my Cambridge exams.',
-    name: 'Illustrative Quote',
-    role: 'IGCSE Student · Karachi',
-  },
-];

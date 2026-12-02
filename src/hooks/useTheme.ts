@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { isHydrating } from '@/lib/hydration';
 
 type Theme = 'light' | 'dark';
 
@@ -14,9 +15,20 @@ function getInitialTheme(): Theme {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  // While hydrating the prerendered HTML, start from the server value ('dark'), then switch to the stored/OS theme.
+  // The <html> class is already correct before paint (inline script in index.html), so only the toggle icon updates.
+  const [theme, setTheme] = useState<Theme>(() => (isHydrating() ? 'dark' : getInitialTheme()));
+  const synced = useRef(!isHydrating());
 
   useEffect(() => {
+    if (!synced.current) {
+      synced.current = true;
+      const actual = getInitialTheme();
+      if (actual !== theme) {
+        setTheme(actual);
+        return;
+      }
+    }
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     window.localStorage.setItem(STORAGE_KEY, theme);

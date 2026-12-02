@@ -103,11 +103,11 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               {profile.years ? (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
                   {profile.years} yrs · Aark
                 </div>
               ) : (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
                   Aark Faculty
                 </div>
               )}
@@ -121,7 +121,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               transition={{ delay: 0.12, duration: 0.4 }}
               className="w-full"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-crimson">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.28em] text-crimson">
                 Lead Faculty · {subjectLabel}
               </p>
               <h3
@@ -170,7 +170,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
                 {profile.credentials.map((c) => (
                   <li
                     key={c}
-                    className="inline-flex items-center gap-2 rounded-full border border-crimson/15 bg-crimson/[0.04] px-3 py-1.5 text-[11px] font-medium text-charcoal-700 dark:bg-crimson/10 dark:text-charcoal-200"
+                    className="inline-flex items-center gap-2 rounded-full border border-crimson/15 bg-crimson/[0.04] px-3 py-1.5 text-[0.75rem] font-medium text-charcoal-700 dark:bg-crimson/10 dark:text-charcoal-200"
                   >
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
                     {c}
@@ -210,7 +210,7 @@ function StatTile({
       transition={{ delay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="min-w-0 overflow-hidden rounded-2xl border border-charcoal-900/8 bg-offwhite/80 px-2.5 py-3 text-center dark:border-white/10 dark:bg-charcoal-950/60 sm:px-3.5 sm:py-4 md:text-left"
     >
-      <div className="text-[9px] font-semibold uppercase tracking-[0.22em] text-crimson">{label}</div>
+      <div className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-crimson">{label}</div>
       <div className="mt-1.5 flex min-w-0 items-baseline justify-center gap-0.5 md:justify-start">
         {display ? (
           <span className="font-display block truncate text-xl font-bold leading-none tracking-tight text-charcoal-900 sm:text-2xl dark:text-white">
@@ -235,7 +235,7 @@ function StatTile({
           />
         </div>
       )}
-      <p className="mt-1.5 truncate text-[10px] leading-snug text-charcoal-400 sm:text-[11px] dark:text-charcoal-400">
+      <p className="mt-1.5 truncate text-[0.75rem] leading-snug text-charcoal-400 sm:text-[0.75rem] dark:text-charcoal-400">
         {caption}
       </p>
     </motion.div>

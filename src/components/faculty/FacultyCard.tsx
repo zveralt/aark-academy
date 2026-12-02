@@ -24,6 +24,14 @@ type GlowVars = CSSProperties & {
   '--glow-o': string;
 };
 
+/** "/faculty/A B.webp?v=1" -> 360w / 560w variants + the original (≈720w). Spaces must be encoded inside srcset. */
+function facultySrcSet(src: string) {
+  const m = src.match(/^(.*)\.webp(\?.*)?$/);
+  if (!m) return undefined;
+  const [, base, q = ''] = m;
+  return `${encodeURI(base)}-360.webp${q} 360w, ${encodeURI(base)}-560.webp${q} 560w, ${encodeURI(src)} 720w`;
+}
+
 export function FacultyCard({
   member,
   headingLevel = 'h2',
@@ -51,7 +59,8 @@ export function FacultyCard({
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
     el.style.willChange = 'transform';
-    el.style.transform = `perspective(1100px) rotateX(${(-y * 1.5).toFixed(2)}deg) rotateY(${(x * 2).toFixed(2)}deg) translateY(-1px)`;
+    // Same tilt as skh-demo FacultyGrid: ±3.5° X, ±4° Y, 2px lift.
+    el.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-2px)`;
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
     el.style.setProperty('--glow-o', '1');
@@ -89,6 +98,7 @@ export function FacultyCard({
       <div className="faculty-portrait-stage relative z-[1] overflow-hidden rounded-[0.7rem] sm:rounded-[0.85rem]">
         <img
           src={member.image}
+          srcSet={facultySrcSet(member.image)}
           alt={`Portrait of ${member.name}`}
           className="faculty-portrait-img"
           style={portraitStyle}
@@ -96,11 +106,11 @@ export function FacultyCard({
           height={1200}
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 46vw"
           loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
+          {...({ fetchpriority: priority ? 'high' : 'auto' } as Record<string, string>)}
           decoding="async"
           draggable={false}
         />
-        <div className="absolute left-2 top-2 z-[2] rounded-md bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-crimson shadow-sm opacity-100 transition-opacity duration-300 dark:bg-charcoal-900/90 sm:opacity-0 sm:[@media(hover:hover)]:group-hover:opacity-100">
+        <div className="absolute left-2 top-2 z-[2] rounded-md bg-white/95 px-2 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-crimson shadow-sm opacity-100 transition-opacity duration-300 dark:bg-charcoal-900/90 sm:opacity-0 sm:[@media(hover:hover)]:group-hover:opacity-100">
           View →
         </div>
         <span className="faculty-card-accent absolute inset-x-0 bottom-0 z-[2] h-[2px] origin-left scale-x-0 bg-crimson" />
@@ -111,16 +121,16 @@ export function FacultyCard({
           {member.name}
         </Heading>
         <p
-          className={`mt-1 line-clamp-2 text-[0.7rem] leading-snug sm:text-[0.82rem] ${
+          className={`mt-1 line-clamp-2 text-[0.75rem] leading-snug sm:text-[0.82rem] ${
             member.subject
-              ? 'text-charcoal-500 dark:text-charcoal-300'
-              : 'text-charcoal-400 dark:text-charcoal-400'
+              ? 'text-charcoal-600 dark:text-charcoal-300'
+              : 'text-charcoal-600 dark:text-charcoal-400'
           }`}
         >
           {subjectLabel}
         </p>
         {member.levels?.length ? (
-          <p className="mt-auto pt-1.5 text-[0.625rem] font-medium uppercase tracking-[0.08em] text-charcoal-400 dark:text-charcoal-400 sm:pt-2 sm:text-[0.6875rem]">
+          <p className="mt-auto pt-1.5 text-[0.75rem] font-medium uppercase tracking-[0.08em] text-charcoal-400 dark:text-charcoal-400 sm:pt-2 sm:text-[0.75rem]">
             {member.levels.join(' · ')}
           </p>
         ) : null}

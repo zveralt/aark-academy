@@ -6,8 +6,9 @@ type LogoProps = {
   surface?: 'auto' | 'dark';
 };
 
-const lightSrc = '/brand/aark-logo.png';
-const darkSrc = '/brand/aark-logo-on-dark.png';
+/** 240px-wide copies (2x the largest displayed size) — see scripts/optimize-perf-images.mjs. */
+const lightSrc = '/brand/aark-logo-240.png';
+const darkSrc = '/brand/aark-logo-on-dark-240.png';
 
 export function Logo({ className = '', surface = 'auto' }: LogoProps) {
   const frame = `block w-auto max-w-none object-contain object-left ${
@@ -21,22 +22,22 @@ export function Logo({ className = '', surface = 'auto' }: LogoProps) {
       aria-label="Aark Academy — home"
     >
       {surface === 'dark' ? (
-        <img src={darkSrc} alt="" width={1048} height={798} className={frame} decoding="async" />
+        <img src={darkSrc} alt="" width={240} height={183} className={frame} decoding="async" />
       ) : (
         <>
           <img
             src={lightSrc}
             alt=""
-            width={1048}
-            height={798}
+            width={240}
+            height={183}
             className={`${frame} dark:hidden`}
             decoding="async"
           />
           <img
             src={darkSrc}
             alt=""
-            width={1048}
-            height={798}
+            width={240}
+            height={183}
             className={`${frame} hidden dark:block`}
             decoding="async"
           />

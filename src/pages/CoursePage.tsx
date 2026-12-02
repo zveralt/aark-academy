@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { PRICE_TO_BE_LISTED, courseDetailCopy } from '@/data/courseDescriptions';
@@ -24,7 +25,7 @@ function StaticProgramPage({ slug }: { slug: string }) {
 
   return (
     <article className="container-x pb-28 pt-36 sm:pt-40 lg:pt-44">
-      <Link to="/courses" className="label-caps text-charcoal-500 transition-colors hover:text-crimson">
+      <Link to="/courses" className="label-caps text-charcoal-600 transition-colors hover:text-crimson-600 dark:text-charcoal-400 dark:hover:text-crimson-400">
         All courses
       </Link>
       <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -36,13 +37,13 @@ function StaticProgramPage({ slug }: { slug: string }) {
           </p>
           <dl className="mt-10 grid grid-cols-2 gap-8 border-y border-charcoal-900/10 py-6 dark:border-white/10">
             <div>
-              <dt className="label-caps text-charcoal-400">Level</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Level</dt>
               <dd className="mt-2 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
                 {program.stageLabel}
               </dd>
             </div>
             <div>
-              <dt className="label-caps text-charcoal-400">Subject</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Subject</dt>
               <dd className="mt-2 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
                 {program.tag}
               </dd>
@@ -57,7 +58,20 @@ function StaticProgramPage({ slug }: { slug: string }) {
         </div>
         <div className="lg:col-span-5 lg:pt-16">
           <figure className="overflow-hidden rounded-[1.25rem] bg-charcoal-200 dark:bg-charcoal-800">
-            <img src={program.image} alt="" className="aspect-[4/5] w-full object-cover" />
+            {/^\/img\/(.+)-800\.jpg$/.test(program.image) ? (
+              <ResponsiveImage
+                name={program.image.replace(/^\/img\/(.+)-800\.jpg$/, '$1')}
+                widths={[480, 800]}
+                fallback={800}
+                sizes="(min-width: 1024px) 40vw, calc(100vw - 2.5rem)"
+                width={800}
+                height={1000}
+                priority
+                className="aspect-[4/5] w-full object-cover"
+              />
+            ) : (
+              <img src={program.image} alt="" width={800} height={1000} decoding="async" className="aspect-[4/5] w-full object-cover" />
+            )}
           </figure>
         </div>
       </div>
@@ -67,7 +81,7 @@ function StaticProgramPage({ slug }: { slug: string }) {
           <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">
             Learning objectives
           </h2>
-          <p className="mt-4 body-copy text-charcoal-500 dark:text-charcoal-400">
+          <p className="mt-4 body-copy text-charcoal-600 dark:text-charcoal-400">
             Objectives for {program.title} will be published with the approved syllabus.
             They are not listed here until Aark confirms them.
           </p>
@@ -105,7 +119,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
 
   return (
     <article className="container-x pb-28 pt-36 sm:pt-40 lg:pt-44">
-      <Link to="/courses" className="label-caps text-charcoal-500 transition-colors hover:text-crimson">
+      <Link to="/courses" className="label-caps text-charcoal-600 transition-colors hover:text-crimson-600 dark:text-charcoal-400 dark:hover:text-crimson-400">
         All courses
       </Link>
 
@@ -116,7 +130,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
               {[qualification?.label, course.subject, course.syllabusCode].filter(Boolean).join(' · ') || 'Learn360 course'}
             </span>
             {batches.some(isMayJune2027) && (
-              <span className="rounded-full border border-azure-500/30 bg-azure-500/10 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-700 dark:text-azure-200">
+              <span className="rounded-full border border-azure-500/30 bg-azure-500/10 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-azure-700 dark:text-azure-200">
                 May/June 2027
               </span>
             )}
@@ -127,7 +141,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
               {overview}
             </p>
           ) : (
-            <p className="mt-8 max-w-2xl body-copy text-charcoal-500 dark:text-charcoal-400">
+            <p className="mt-8 max-w-2xl body-copy text-charcoal-600 dark:text-charcoal-400">
               Course overview text has not been published for this programme yet. Batch availability below reflects the live Learn360 catalogue.
             </p>
           )}
@@ -142,19 +156,19 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
 
           <dl className="mt-10 grid grid-cols-2 gap-8 border-y border-charcoal-900/10 py-6 dark:border-white/10">
             <div>
-              <dt className="label-caps text-charcoal-400">Qualification</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Qualification</dt>
               <dd className="mt-2 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
                 {qualification?.label || 'Programme'}
               </dd>
             </div>
             <div>
-              <dt className="label-caps text-charcoal-400">Subject</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Subject</dt>
               <dd className="mt-2 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
                 {course.subject}
               </dd>
             </div>
             <div>
-              <dt className="label-caps text-charcoal-400">Price</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Price</dt>
               <dd className="mt-2">
                 <span className="inline-flex items-center rounded-full border border-charcoal-900/10 bg-charcoal-900/[0.03] px-3 py-1 text-[0.8125rem] font-semibold tracking-[0.04em] text-charcoal-800 dark:border-white/15 dark:bg-white/[0.04] dark:text-white">
                   {PRICE_TO_BE_LISTED}
@@ -162,7 +176,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
               </dd>
             </div>
             <div>
-              <dt className="label-caps text-charcoal-400">Live batches</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Live batches</dt>
               <dd className="mt-2 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
                 {batches.length}
               </dd>
@@ -172,7 +186,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
 
         <aside className="lg:col-span-5">
           <div className="rounded-[1.5rem] border border-charcoal-900/10 bg-charcoal-900 p-7 text-white dark:border-white/10 sm:p-8">
-            <p className="label-caps text-crimson">Enrolment</p>
+            <p className="label-caps text-crimson-600 dark:text-crimson-400">Enrolment</p>
             <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em]">
               Register, then continue in Learn360
             </h2>
@@ -208,7 +222,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
         <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">
           Available batches
         </h2>
-        <p className="mt-3 max-w-2xl body-copy text-charcoal-500 dark:text-charcoal-400">
+        <p className="mt-3 max-w-2xl body-copy text-charcoal-600 dark:text-charcoal-400">
           Schedules and availability come from Learn360. Pricing is shown as To Be Listed until Aark publishes fees.
         </p>
         <ul className="mt-10 divide-y divide-charcoal-900/10 border-y border-charcoal-900/10 dark:divide-white/10 dark:border-white/10">
@@ -218,13 +232,13 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-display text-xl font-semibold text-charcoal-900 dark:text-white">{batch.title}</h3>
                   {isMayJune2027(batch) && (
-                    <span className="rounded-full border border-azure-500/30 bg-azure-500/10 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-700 dark:text-azure-200">
+                    <span className="rounded-full border border-azure-500/30 bg-azure-500/10 px-2.5 py-0.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-azure-700 dark:text-azure-200">
                       May/June 2027
                     </span>
                   )}
                 </div>
                 {batch.summary ? (
-                  <p className="mt-3 body-copy text-charcoal-500 dark:text-charcoal-400">{batch.summary}</p>
+                  <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">{batch.summary}</p>
                 ) : null}
               </div>
               <dl className="grid grid-cols-2 gap-4 text-[0.875rem] lg:col-span-4">
@@ -283,7 +297,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
           <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">
             Syllabus support
           </h2>
-          <p className="mt-4 body-copy text-charcoal-500 dark:text-charcoal-400">
+          <p className="mt-4 body-copy text-charcoal-600 dark:text-charcoal-400">
             Detailed topic lists appear only when Learn360 publishes them for a batch. Students studying Cambridge mathematics can also use Aark’s separate AI Mathematics Tutor for syllabus-bound practice.
           </p>
           {/math/i.test(course.subject) && (
@@ -350,7 +364,7 @@ export function CoursePage() {
   if (error) {
     return (
       <div className="container-x pb-28 pt-36 sm:pt-40 lg:pt-44">
-        <Link to="/courses" className="label-caps text-charcoal-500 transition-colors hover:text-crimson">
+        <Link to="/courses" className="label-caps text-charcoal-600 transition-colors hover:text-crimson-600 dark:text-charcoal-400 dark:hover:text-crimson-400">
           All courses
         </Link>
         <div className="mt-10 rounded-[1.25rem] border border-crimson/20 bg-crimson/5 px-6 py-8" role="alert">

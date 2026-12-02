@@ -46,7 +46,7 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
+      className={`fixed inset-x-0 top-0 z-[60] pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
         open
           ? 'border-b border-charcoal-900/[0.07] bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900'
           : scrolled
@@ -169,19 +169,28 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
         </div>
       </nav>
 
+      {/* Dim the page behind the open mobile menu; tapping it closes the menu. */}
+      <div
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 -z-10 bg-charcoal-950/50 backdrop-blur-[2px] transition-opacity duration-500 ease-premium lg:hidden ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
       <div
         className={`grid transition-[grid-template-rows,opacity] duration-500 ease-premium lg:hidden ${
           open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
         }`}
       >
-        <div className="max-h-[min(32rem,calc(100dvh-5.5rem-env(safe-area-inset-top)))] overflow-y-auto overscroll-contain">
+        <div className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain">
           <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/[0.06]">
             {navLinks.map((link, i) => (
               <li key={link.href}>
                 <Link
                   to={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-4 font-display text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
+                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-3.5 font-display text-[1.375rem] sm:py-4 sm:text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
                 >
                   <span className="inline-flex w-6 shrink-0 items-center text-xs font-medium tabular-nums leading-none text-charcoal-400">
                     0{i + 1}

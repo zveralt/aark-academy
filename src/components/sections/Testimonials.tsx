@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
-import { testimonials } from '@/data/content';
+import { testimonials } from '@/data/testimonials';
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
   const t = testimonials[index];
   const go = (dir: number) =>
     setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
+
+  // Hidden until real, consented testimonials are added to src/data/testimonials.ts.
+  if (testimonials.length === 0) return null;
 
   const navBtn =
     'grid h-12 w-12 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-700 transition-colors duration-300 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-200 dark:hover:border-crimson dark:hover:text-white';
@@ -22,10 +25,6 @@ export function Testimonials() {
               Experiences from our{' '}
               <span className="accent-serif text-crimson">learners.</span>
             </h2>
-            <p className="caption mt-6 max-w-xs text-charcoal-500 dark:text-charcoal-400">
-              The testimonials below are illustrative placeholders and are not
-              attributed to real individuals.
-            </p>
 
             <div className="mt-10 flex items-center gap-3 lg:mt-auto">
               <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className={navBtn}>
@@ -34,7 +33,7 @@ export function Testimonials() {
               <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className={navBtn}>
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <span className="ml-3 text-[0.8125rem] font-medium tabular-nums tracking-[0.04em] text-charcoal-500 dark:text-charcoal-400">
+              <span className="ml-3 text-[0.8125rem] font-medium tabular-nums tracking-[0.04em] text-charcoal-600 dark:text-charcoal-400">
                 <span className="text-charcoal-900 dark:text-white">0{index + 1}</span> / 0
                 {testimonials.length}
               </span>
@@ -70,21 +69,21 @@ export function Testimonials() {
                   <span className="block text-[0.9375rem] font-medium text-charcoal-900 dark:text-white">
                     {t.name}
                   </span>
-                  <span className="caption block text-charcoal-500 dark:text-charcoal-400">
+                  <span className="caption block text-charcoal-600 dark:text-charcoal-400">
                     {t.role}
                   </span>
                 </span>
               </figcaption>
             </figure>
 
-            <div className="mt-6 flex gap-2">
+            <div className="mt-3 flex gap-2">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setIndex(i)}
                   aria-label={`Show testimonial ${i + 1}`}
-                  className="h-6 flex-1"
+                  className="flex h-11 flex-1 items-center"
                 >
                   <span
                     className={`block h-px w-full transition-colors duration-500 ${

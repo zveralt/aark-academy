@@ -57,7 +57,7 @@ export function LightSelectField({
       <span className="inline-flex items-center gap-1">
         {label}
         {requiredMark ? <span className="text-crimson" aria-hidden>*</span> : null}
-        {hint ? <span className="font-normal text-charcoal-400">({hint})</span> : null}
+        {hint ? <span className="font-normal text-charcoal-600 dark:text-charcoal-400">({hint})</span> : null}
       </span>
       <span className="relative mt-2 block">
         <select

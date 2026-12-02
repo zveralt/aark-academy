@@ -14,3 +14,5 @@ public/faculty/_debug*
 scripts/__pycache__
 scripts/*.py
 scripts/*.mjs
+# The build runs this (package.json "build") — it must be uploaded.
+!scripts/prerender.mjs

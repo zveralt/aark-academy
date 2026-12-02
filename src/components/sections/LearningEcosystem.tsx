@@ -68,11 +68,11 @@ export function LearningEcosystem() {
                       className="group relative grid w-full grid-cols-[2.5rem_1fr] gap-x-2 py-5 text-left"
                     >
                       <span
-                        className={`absolute left-0 top-[-1px] h-px bg-crimson transition-all duration-700 ease-premium ${
-                          on ? 'w-full' : 'w-0'
+                        className={`absolute left-0 top-[-1px] h-px w-full origin-left bg-crimson transition-transform duration-700 ease-premium ${
+                          on ? 'scale-x-100' : 'scale-x-0'
                         }`}
                       />
-                      <span className={`pt-1 text-xs font-semibold tabular-nums tracking-[0.04em] ${on ? 'text-crimson-400' : 'text-charcoal-500'}`}>
+                      <span className={`pt-1 text-xs font-semibold tabular-nums tracking-[0.04em] ${on ? 'text-crimson-400' : 'text-charcoal-400'}`}>
                         0{i + 1}
                       </span>
                       <span>
@@ -143,7 +143,7 @@ export function LearningEcosystem() {
               >
                 <span>
                   <span className="block font-display text-xl font-extrabold tracking-[-0.03em] sm:text-3xl">Aark</span>
-                  <span className="mt-1 block label-caps !text-[0.5625rem] text-crimson-300 sm:!text-[0.6875rem]">
+                  <span className="mt-1 block label-caps !text-[0.75rem] text-crimson-300 sm:!text-[0.75rem]">
                     Learning
                   </span>
                 </span>
@@ -163,7 +163,7 @@ export function LearningEcosystem() {
                     style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                   >
                     <span
-                      className={`relative grid h-14 w-14 place-items-center rounded-full border transition-all duration-500 ease-premium sm:h-[4.5rem] sm:w-[4.5rem] ${
+                      className={`relative grid h-14 w-14 place-items-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-500 ease-premium sm:h-[4.5rem] sm:w-[4.5rem] ${
                         on
                           ? 'border-crimson bg-crimson text-white shadow-[0_0_0_8px_rgba(237,41,71,0.12)]'
                           : 'border-white/20 bg-charcoal-900 text-charcoal-200 group-hover:border-white/50'
@@ -172,10 +172,10 @@ export function LearningEcosystem() {
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
                     </span>
                     <span className="max-w-[5.75rem] text-center text-balance sm:max-w-none sm:whitespace-nowrap">
-                      <span className={`block font-display text-[0.6875rem] font-semibold leading-tight sm:text-sm ${on ? 'text-white' : 'text-charcoal-300'}`}>
+                      <span className={`block font-display text-[0.75rem] font-semibold leading-tight sm:text-sm ${on ? 'text-white' : 'text-charcoal-300'}`}>
                         {title}
                       </span>
-                      <span className="mt-1 block label-caps !text-[0.5625rem] text-charcoal-400 sm:mt-1.5 sm:!text-[0.625rem]">{short}</span>
+                      <span className="mt-1 block label-caps !text-[0.75rem] text-charcoal-400 sm:mt-1.5 sm:!text-[0.75rem]">{short}</span>
                     </span>
                   </button>
                 );

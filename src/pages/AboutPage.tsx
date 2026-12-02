@@ -7,8 +7,8 @@ export function AboutPage() {
   }, []);
 
   return (
-    <div className="pt-8">
-      <About />
+    <div className="pt-16 lg:pt-8">
+      <About headingLevel="h1" />
     </div>
   );
 }

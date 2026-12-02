@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
-import { FacultyProfileOverlay } from '@/components/faculty/FacultyProfilePanel';
+import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
 import {
   facultyMembers,
@@ -102,7 +102,7 @@ export function FacultyPage() {
         {filtered.length === 0 ? (
           <div className="mt-8 rounded-[1.25rem] border border-charcoal-900/10 px-6 py-10 dark:border-white/10">
             <h2 className="font-display text-2xl font-semibold text-charcoal-900 dark:text-white">No matching faculty</h2>
-            <p className="mt-3 body-copy text-charcoal-500 dark:text-charcoal-400">
+            <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">
               Try another name or subject filter.
             </p>
           </div>
@@ -127,7 +127,7 @@ export function FacultyPage() {
         )}
       </section>
 
-      <FacultyProfileOverlay member={active} onClose={requestClose} />
+      <LazyFacultyOverlay member={active} onClose={requestClose} />
     </div>
   );
 }

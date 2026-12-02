@@ -3,30 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Aark Academy — structured online education for Cambridge O Level, IGCSE and AS & A Level students across academic subjects."
+      content="Online Cambridge O Level, IGCSE and AS &amp; A Level programmes across subjects for students in Pakistan."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Apply the saved / OS theme before first paint (mirrors getInitialTheme in src/hooks/useTheme.ts).
+      (function () {
+        try {
+          var t = localStorage.getItem('aark-theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', t === 'dark');
+        } catch (e) {}
+        // Low-end device or reduced motion: static fallback for blur/backdrop/cursor effects (see .lite in index.css).
+        try {
+          var c = navigator.connection;
+          if ((navigator.hardwareConcurrency || 8) <= 4 || (c && c.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+            document.documentElement.classList.add('lite');
+        } catch (e) {}
+      })();
+    </script>
     <title>Aark Academy — Education Without Boundaries</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Aark Academy" />
     <meta property="og:title" content="Aark Academy — Education Without Boundaries" />
-    <meta property="og:description" content="Online Cambridge O Level, IGCSE and AS & A Level programmes across subjects for students in Pakistan." />
+    <meta property="og:description" content="Online Cambridge O Level, IGCSE and AS &amp; A Level programmes across subjects for students in Pakistan." />
     <meta property="og:url" content="https://project-livid-five-85.vercel.app/" />
     <meta property="og:image" content="https://project-livid-five-85.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aark Academy — Education Without Boundaries" />
-    <meta name="twitter:description" content="Online Cambridge O Level, IGCSE and AS & A Level programmes across subjects for students in Pakistan." />
+    <meta name="twitter:description" content="Online Cambridge O Level, IGCSE and AS &amp; A Level programmes across subjects for students in Pakistan." />
     <meta name="twitter:image" content="https://project-livid-five-85.vercel.app/og-image.png" />
+    <!-- TODO: switch to the production domain once it is live (also og:url / og:image). -->
+    <link rel="canonical" href="https://project-livid-five-85.vercel.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Aark Academy",
+        "url": "https://project-livid-five-85.vercel.app/",
+        "logo": "https://project-livid-five-85.vercel.app/favicon.png",
+        "description": "Online Cambridge O Level, IGCSE and AS & A Level programmes across subjects for students in Pakistan.",
+        "email": "info@aarkacademy.edu.pk",
+        "areaServed": { "@type": "Country", "name": "Pakistan" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

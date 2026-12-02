@@ -291,7 +291,7 @@ export function StudentPortalPage() {
         <div className="container-x relative grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <aside className="flex flex-col lg:col-span-5">
             <div>
-              <p className="label-caps text-crimson">Student portal</p>
+              <p className="label-caps text-crimson-600 dark:text-crimson-400">Student portal</p>
               <h1 className="mt-4 font-display text-[2.35rem] font-bold leading-[1.05] tracking-[-0.04em] text-charcoal-900 sm:text-5xl dark:text-white">
                 Your learning home{' '}
                 <span className="accent-serif text-crimson">at Aark.</span>
@@ -301,7 +301,7 @@ export function StudentPortalPage() {
               </p>
             </div>
             <div className="mt-10 hidden rounded-[1.5rem] border border-white/10 bg-charcoal-900 p-7 text-white lg:block">
-              <p className="label-caps text-crimson">Also available</p>
+              <p className="label-caps text-crimson-600 dark:text-crimson-400">Also available</p>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em]">AI Mathematics Tutor</h2>
               <p className="mt-3 body-copy text-white/80">
                 Syllabus-bound tutoring for O Level 4024, IGCSE 0580, and AS & A Level 9709.
@@ -322,14 +322,14 @@ export function StudentPortalPage() {
                 <button
                   type="button"
                   onClick={() => { setMode('login'); setError(''); setNotice(''); }}
-                  className={`h-10 flex-1 rounded-full text-[0.8125rem] font-medium transition-colors ${mode === 'login' ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-500 hover:text-charcoal-900 dark:hover:text-white'}`}
+                  className={`h-11 flex-1 rounded-full text-[0.8125rem] font-medium transition-colors ${mode === 'login' ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-600 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white'}`}
                 >
                   Sign in
                 </button>
                 <button
                   type="button"
                   onClick={() => { setMode('register'); setError(''); setNotice(''); }}
-                  className={`h-10 flex-1 rounded-full text-[0.8125rem] font-medium transition-colors ${mode === 'register' ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-500 hover:text-charcoal-900 dark:hover:text-white'}`}
+                  className={`h-11 flex-1 rounded-full text-[0.8125rem] font-medium transition-colors ${mode === 'register' ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-600 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white'}`}
                 >
                   Create account
                 </button>
@@ -379,7 +379,7 @@ export function StudentPortalPage() {
                       />
                       <button
                         type="button"
-                        className="absolute inset-y-0 right-3 inline-flex items-center text-charcoal-400 hover:text-charcoal-700 dark:hover:text-white"
+                        className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-charcoal-400 hover:text-charcoal-700 dark:hover:text-white"
                         onClick={() => setShowPassword((value) => !value)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
@@ -392,7 +392,7 @@ export function StudentPortalPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="inline-flex h-12 w-full items-center justify-center rounded-full bg-crimson px-6 text-[0.875rem] font-medium text-white shadow-[0_12px_30px_-14px_rgba(237,41,71,0.7)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-crimson-600 disabled:opacity-50"
+                    className="inline-flex h-12 w-full items-center justify-center rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white shadow-[0_12px_30px_-14px_rgba(237,41,71,0.7)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-crimson-600 disabled:opacity-50"
                   >
                     {pending ? 'Signing in…' : 'Sign in to Aark'}
                   </button>
@@ -444,7 +444,7 @@ export function StudentPortalPage() {
                       />
                       <button
                         type="button"
-                        className="absolute inset-y-0 right-3 inline-flex items-center text-charcoal-400 hover:text-charcoal-700 dark:hover:text-white"
+                        className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-charcoal-400 hover:text-charcoal-700 dark:hover:text-white"
                         onClick={() => setShowRegisterPassword((value) => !value)}
                         aria-label={showRegisterPassword ? 'Hide password' : 'Show password'}
                       >
@@ -457,7 +457,7 @@ export function StudentPortalPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="inline-flex h-12 w-full items-center justify-center rounded-full bg-crimson px-6 text-[0.875rem] font-medium text-white disabled:opacity-50"
+                    className="inline-flex h-12 w-full items-center justify-center rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white disabled:opacity-50"
                   >
                     {pending ? 'Creating…' : 'Create student account'}
                   </button>
@@ -465,7 +465,7 @@ export function StudentPortalPage() {
               )}
             </Surface>
             <div className="mt-6 lg:hidden">
-              <Link to="/ai-tutor" className="inline-flex items-center gap-2 text-[0.9375rem] font-medium text-azure-700 dark:text-azure-300">
+              <Link to="/ai-tutor" className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-azure-700 dark:text-azure-300">
                 <Sparkles className="h-4 w-4" aria-hidden />
                 Open the AI Mathematics Tutor
               </Link>
@@ -482,7 +482,7 @@ export function StudentPortalPage() {
       <div className="container-x relative">
         <div className="mb-6 flex items-center justify-between gap-4 lg:hidden">
           <div>
-            <p className="label-caps text-crimson">Student portal</p>
+            <p className="label-caps text-crimson-600 dark:text-crimson-400">Student portal</p>
             <p className="mt-1 font-display text-xl font-semibold text-charcoal-900 dark:text-white">{name || 'Learn360 account'}</p>
           </div>
           <button
@@ -500,7 +500,7 @@ export function StudentPortalPage() {
           <aside className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block`}>
             <div className="sticky top-28 space-y-4 rounded-[1.5rem] border border-charcoal-900/10 bg-white p-4 shadow-[0_18px_50px_-36px_rgba(16,20,24,0.45)] dark:border-white/10 dark:bg-charcoal-900">
               <div className="hidden px-2 pb-2 pt-1 lg:block">
-                <p className="label-caps text-crimson">Aark Academy</p>
+                <p className="label-caps text-crimson-600 dark:text-crimson-400">Aark Academy</p>
                 <p className="mt-2 truncate font-display text-lg font-semibold text-charcoal-900 dark:text-white">{name || 'Student'}</p>
                 {profile.email && <p className="mt-1 truncate caption text-charcoal-500">{profile.email}</p>}
               </div>
@@ -565,7 +565,7 @@ export function StudentPortalPage() {
             {section === 'dashboard' && (
               <>
                 <Surface>
-                  <p className="label-caps text-crimson">Dashboard</p>
+                  <p className="label-caps text-crimson-600 dark:text-crimson-400">Dashboard</p>
                   <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal-900 sm:text-4xl dark:text-white">
                     {greeting}
                   </h1>
@@ -641,7 +641,7 @@ export function StudentPortalPage() {
 
             {section === 'qualifications' && (
               <Surface>
-                <p className="label-caps text-crimson">Qualifications</p>
+                <p className="label-caps text-crimson-600 dark:text-crimson-400">Qualifications</p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">Live from Learn360</h2>
                 <p className="mt-2 body-copy text-charcoal-500">Filter courses by the qualification categories returned by the LMS.</p>
                 {catalogError && <p className="mt-4 text-[0.875rem] text-crimson">{catalogError}</p>}
@@ -676,7 +676,7 @@ export function StudentPortalPage() {
               <Surface>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="label-caps text-crimson">Courses and batches</p>
+                    <p className="label-caps text-crimson-600 dark:text-crimson-400">Courses and batches</p>
                     <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">Course discovery</h2>
                     <p className="mt-2 body-copy text-charcoal-500">Titles, status, and dates come from Learn360. Nothing here is invented.</p>
                   </div>
@@ -759,7 +759,7 @@ export function StudentPortalPage() {
 
             {section === 'enrol' && (
               <Surface>
-                <p className="label-caps text-crimson">Enrolment</p>
+                <p className="label-caps text-crimson-600 dark:text-crimson-400">Enrolment</p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">Request a batch place</h2>
                 <p className="mt-2 max-w-2xl body-copy text-charcoal-500">
                   Enrolment uses Learn360’s documented admin endpoint. This site only confirms success when Learn360 accepts the request.
@@ -818,7 +818,7 @@ export function StudentPortalPage() {
                     <button
                       type="submit"
                       disabled={pending || !selectedBatch}
-                      className="inline-flex h-12 items-center justify-center rounded-full bg-crimson px-6 text-[0.875rem] font-medium text-white disabled:opacity-50"
+                      className="inline-flex h-12 items-center justify-center rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white disabled:opacity-50"
                     >
                       {pending ? 'Submitting…' : 'Request enrolment'}
                     </button>

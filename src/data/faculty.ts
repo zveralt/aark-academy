@@ -61,10 +61,6 @@ function cutout(file: string) {
   return `/faculty/${webp}?v=${ASSET_V}`;
 }
 
-function framed(file: string) {
-  return `/faculty/framed/${file}?v=${ASSET_V}`;
-}
-
 export const facultyMembers: FacultyMember[] = [
   {
     id: 'abid-ali-umang',

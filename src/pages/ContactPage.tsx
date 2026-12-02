@@ -33,7 +33,7 @@ export function ContactPage() {
               <li key={label} className="flex gap-4 border-b border-charcoal-900/10 py-5 dark:border-white/10">
                 <Icon className="mt-0.5 h-4 w-4 text-crimson" strokeWidth={1.75} />
                 <span>
-                  <span className="label-caps text-charcoal-400">{label}</span>
+                  <span className="label-caps text-charcoal-600 dark:text-charcoal-400">{label}</span>
                   <span className="mt-1 block text-[0.9375rem] text-charcoal-800 dark:text-charcoal-100">{value}</span>
                 </span>
               </li>
