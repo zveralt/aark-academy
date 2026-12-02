@@ -11,12 +11,10 @@ import { hasAnyFee } from '@/lib/fees';
 export function FeesTimetable() {
   const uid = useId();
   const dev = import.meta.env.DEV;
-  // Client review link: `?demo=1` shows the sample fees/timetable on the live site too (always under the banner below).
-  // Normal visitors never see invented figures. This section renders client-side only, so reading the URL is safe.
-  const demo = dev || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1');
-  // Real data always wins; samples only fill gaps, under a banner.
-  const sampleFeesShown = demo && !hasAnyFee(fees);
-  const sampleBatchesShown = demo && batches.length === 0;
+  // Until real fees / batches are added, the sample figures are shown (always under the "Sample figures" banner).
+  // Real data in src/data/fees.ts and src/data/timetable.ts replaces them automatically.
+  const sampleFeesShown = !hasAnyFee(fees);
+  const sampleBatchesShown = batches.length === 0;
   const table = sampleFeesShown ? sampleFees : fees;
   const facts = sampleFeesShown ? sampleLevelFacts : levelFacts;
   const allBatches = sampleBatchesShown ? sampleBatches : batches;
@@ -31,7 +29,7 @@ export function FeesTimetable() {
   const level = levels[levelIndex];
   // "On campus" only appears when the level has campus fee data (and, outside dev, campus is confirmed).
   const levelModes = (['online', 'campus'] as ModeId[]).filter(
-    (m) => table[level.id]?.[m] && (m === 'online' || demo || !campusUnconfirmed),
+    (m) => table[level.id]?.[m] && (m === 'online' || sampleFeesShown || !campusUnconfirmed),
   );
   const activeMode: ModeId = levelModes.includes(mode) ? mode : levelModes[0] ?? 'online';
 
@@ -75,7 +73,7 @@ export function FeesTimetable() {
             ]
               .filter(Boolean)
               .join('; ')}
-            . On the live site this only appears with <code>?demo=1</code>; everyone else sees “{copy.feeTba}” until <code>src/data/fees.ts</code> and{' '}
+            . The live site shows these samples under a “Sample figures” banner until <code>src/data/fees.ts</code> and{' '}
             <code>src/data/timetable.ts</code> are filled in.
           </p>
         )}
