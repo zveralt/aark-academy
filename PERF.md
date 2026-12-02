@@ -113,3 +113,9 @@ Remaining gap / next steps if LCP must drop further:
 3. Only the above-the-fold homepage is prerendered; other routes are still client-rendered (Google renders JS, but no-JS crawlers see the shell).
 
 Checks (final build): no console errors or hydration warnings on `/` (dark and light), `/#register`, `/past-papers`, `/faculty`, `/ai-tutor`, `/courses`, 404; 57/57 unit tests pass; screenshot diffs vs baseline at 375 / 1280 px max 0.16 % (image resampling + font hinting only). Note: full-page screenshot tools capture `content-visibility` sections unpainted unless scrolled; the comparison forces them visible.
+
+## Production check (Vercel, 2026-12-02)
+
+`https://project-livid-five-85.vercel.app/` after deploy, one Lighthouse 12 mobile run:
+Performance **98**, Accessibility **100**, SEO **100**; FCP 1.6 s, LCP **2.2 s** (hero `h1`), TBT **0 ms**, CLS 0, 253 KiB.
+Verified live: `/` serves the prerendered HTML, deep links get the shell, Brotli on, cache headers as configured, no console errors on `/`, `/#register`, `/past-papers`, `/faculty`, `/ai-tutor`, `/courses`, 404.
