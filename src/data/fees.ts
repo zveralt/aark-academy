@@ -6,8 +6,8 @@
  * - Full-session total = monthly × sessionMonths × (1 − sessionDiscountPercent / 100), computed in lib/fees.
  *   The "save X%" chip is computed from that total — never typed in as text.
  * - A level with no `campus` entry hides the "On campus" toggle for that level.
- * - `sampleFees` is used ONLY in development (npm run dev) while real fees are missing,
- *   under a visible "Sample figures" banner, so the design can be reviewed. It never ships.
+ * - `sampleFees` is shown while real fees are missing in development (npm run dev) and on the live site
+ *   only with `?demo=1` (client review link), always under a visible "Sample figures" banner.
  */
 import type { LevelId, ModeId } from './registration';
 

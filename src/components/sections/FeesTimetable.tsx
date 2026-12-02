@@ -11,9 +11,12 @@ import { hasAnyFee } from '@/lib/fees';
 export function FeesTimetable() {
   const uid = useId();
   const dev = import.meta.env.DEV;
-  // Real data always wins; samples only fill gaps in development, under a banner.
-  const sampleFeesShown = dev && !hasAnyFee(fees);
-  const sampleBatchesShown = dev && batches.length === 0;
+  // Client review link: `?demo=1` shows the sample fees/timetable on the live site too (always under the banner below).
+  // Normal visitors never see invented figures. This section renders client-side only, so reading the URL is safe.
+  const demo = dev || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1');
+  // Real data always wins; samples only fill gaps, under a banner.
+  const sampleFeesShown = demo && !hasAnyFee(fees);
+  const sampleBatchesShown = demo && batches.length === 0;
   const table = sampleFeesShown ? sampleFees : fees;
   const facts = sampleFeesShown ? sampleLevelFacts : levelFacts;
   const allBatches = sampleBatchesShown ? sampleBatches : batches;
@@ -28,7 +31,7 @@ export function FeesTimetable() {
   const level = levels[levelIndex];
   // "On campus" only appears when the level has campus fee data (and, outside dev, campus is confirmed).
   const levelModes = (['online', 'campus'] as ModeId[]).filter(
-    (m) => table[level.id]?.[m] && (m === 'online' || dev || !campusUnconfirmed),
+    (m) => table[level.id]?.[m] && (m === 'online' || demo || !campusUnconfirmed),
   );
   const activeMode: ModeId = levelModes.includes(mode) ? mode : levelModes[0] ?? 'online';
 
@@ -56,17 +59,23 @@ export function FeesTimetable() {
   return (
     <section id="fees" aria-labelledby={`${uid}-heading`} className="section-y border-y border-charcoal-900/10 bg-white/55 dark:border-white/[0.06] dark:bg-charcoal-800/25">
       <div className="container-x">
-        {(sampleFeesShown || sampleBatchesShown || (dev && campusUnconfirmed)) && (
+        {!dev && (sampleFeesShown || sampleBatchesShown) && (
+          <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
+            <strong>Sample figures for review:</strong> the fees, class details and timetable below are illustrative
+            placeholders to show the layout, not final prices or timings.
+          </p>
+        )}
+        {dev && (sampleFeesShown || sampleBatchesShown || campusUnconfirmed) && (
           <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
             <strong>Development preview:</strong>{' '}
             {[
               sampleFeesShown && 'fees and level facts are sample figures',
               sampleBatchesShown && 'batches are a sample timetable',
-              dev && campusUnconfirmed && 'on-campus mode is unconfirmed',
+              campusUnconfirmed && 'on-campus mode is unconfirmed',
             ]
               .filter(Boolean)
               .join('; ')}
-            . None of this ships — the live site shows “{copy.feeTba}” until <code>src/data/fees.ts</code> and{' '}
+            . On the live site this only appears with <code>?demo=1</code>; everyone else sees “{copy.feeTba}” until <code>src/data/fees.ts</code> and{' '}
             <code>src/data/timetable.ts</code> are filled in.
           </p>
         )}
