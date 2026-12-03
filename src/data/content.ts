@@ -6,7 +6,6 @@ export const navLinks: NavLink[] = [
   { label: 'Faculty', href: '/faculty' },
   { label: 'Past Papers', href: '/past-papers' },
   { label: 'AI Tutor', href: '/ai-tutor' },
-  { label: 'Student Portal', href: '/student-portal' },
   { label: 'Contact', href: '/contact' },
 ];
 

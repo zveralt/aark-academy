@@ -5,7 +5,7 @@ import {
   groupCourses,
   isMayJune2027,
   normalizeLevelParam,
-  portalRegisterHref,
+  signupHref,
   slugifyCourse,
   type LmsBatch,
 } from './lmsCourses';
@@ -70,9 +70,10 @@ describe('lmsCourses helpers', () => {
     expect(normalizeLevelParam('igcse')).toBe('igcse');
   });
 
-  it('preserves course and batch selection in portal registration links', () => {
-    expect(portalRegisterHref({ courseId: '17222', batchId: '25620', mode: 'register' })).toBe(
-      '/student-portal?intent=enrol&mode=register&courseId=17222&batchId=25620',
+  it('pre-fills the homepage signup with level and batch', () => {
+    expect(signupHref({ qualification: 'a-level', courseTitle: 'Mathematics 9709', batchTitle: 'MJ27 Evening' })).toBe(
+      '/?level=a-level&batch=Mathematics+9709+%C2%B7+MJ27+Evening#register',
     );
+    expect(signupHref({ qualification: 'other' })).toBe('/#register');
   });
 });

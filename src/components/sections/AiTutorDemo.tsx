@@ -207,10 +207,10 @@ export function AiTutorDemo() {
                 <div className="mt-5 rounded-2xl bg-charcoal-900 p-6 text-white dark:bg-charcoal-800">
                   <p className="font-display text-xl font-semibold">Want to keep going?</p>
                   <p className="mt-2 text-[0.9375rem] text-white/85">
-                    Create a student account to continue — the full AI Tutor is linked from the Student Portal.
+                    Create a student account to keep learning with Aark — or open the full AI Tutor.
                   </p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                    <Button href="/student-portal">Create an account</Button>
+                    <Button href="/#register">Create an account</Button>
                     <Link
                       to="/contact?topic=admissions"
                       className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-[0.875rem] font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white"

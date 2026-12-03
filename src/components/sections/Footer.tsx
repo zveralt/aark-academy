@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { navLinks, programs } from '@/data/content';
+import { LMS_LOGIN } from '@/data/lms';
 
 const socials = [
   // TODO: add real profile URLs; icons with an empty href are not rendered.
@@ -112,9 +113,9 @@ export function Footer() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-4">
-              <Link to="/student-portal" className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
-                Student Portal
-              </Link>
+              <a href={LMS_LOGIN} className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
+                Log in to Learn360
+              </a>
               <Link to="/ai-tutor" className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
                 AI Tutor
               </Link>

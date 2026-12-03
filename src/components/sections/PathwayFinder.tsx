@@ -202,7 +202,7 @@ export function PathwayFinder() {
                     </dl>
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                      <Button href={applyHref}>Enrol / Apply Now</Button>
+                      <Button href={applyHref}>Create account</Button>
                       <Button href={PATHWAYS[result.pathway].href} variant="outline">
                         {result.pathway === 'subject-specific' ? 'Browse all courses' : `See ${PATHWAYS[result.pathway].title} courses`}
                       </Button>

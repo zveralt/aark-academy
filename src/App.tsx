@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { AiTutorFab } from '@/components/AiTutorFab';
 import { Navbar } from '@/components/Navbar';
@@ -19,9 +19,6 @@ const AiTutorPage = lazy(() => import('@/pages/AiTutorPage').then((m) => ({ defa
 const StudentPortalPage = lazy(() => import('@/pages/StudentPortalPage').then((m) => ({ default: m.StudentPortalPage })));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const PastPapersPage = lazy(() => import('@/pages/PastPapersPage'));
-const AdmissionsEnquiryModal = lazy(() =>
-  import('@/components/admissions/AdmissionsEnquiryModal').then((m) => ({ default: m.AdmissionsEnquiryModal })),
-);
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -55,8 +52,6 @@ function ScrollManager() {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const [admissionsOpen, setAdmissionsOpen] = useState(false);
-  const [admissionsLoaded, setAdmissionsLoaded] = useState(false);
 
   useEffect(() => setHydrating(false), []);
 
@@ -70,10 +65,7 @@ export default function App() {
       </a>
       <GridBackground />
       <ScrollManager />
-      <Navbar theme={theme} onToggleTheme={toggleTheme} onApply={() => {
-          setAdmissionsLoaded(true);
-          setAdmissionsOpen(true);
-        }} />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1} className="relative z-10 outline-none">
         <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes>
@@ -94,11 +86,6 @@ export default function App() {
         <Footer />
       </div>
       <AiTutorFab />
-      {admissionsLoaded && (
-        <Suspense fallback={null}>
-          <AdmissionsEnquiryModal open={admissionsOpen} onClose={() => setAdmissionsOpen(false)} />
-        </Suspense>
-      )}
     </div>
   );
 }

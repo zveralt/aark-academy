@@ -1,6 +1,7 @@
 import { PhoneCall } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
+import { SIGNUP_HREF } from '@/data/lms';
 
 export function AdmissionsCTA() {
   return (
@@ -30,8 +31,8 @@ export function AdmissionsCTA() {
                 online education. Our admissions team is ready to help.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                <Button href="/contact?topic=admissions" variant="secondary">
-                  Apply Now
+                <Button href={SIGNUP_HREF} variant="secondary">
+                  Create account
                 </Button>
                 <Button
                   href="/contact?topic=admissions"

@@ -4,14 +4,16 @@ import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { courseCategoryLinks, navLinks } from '@/data/content';
+import { LMS_LOGIN, SIGNUP_HREF } from '@/data/lms';
+import { useRegisterJump } from '@/components/fees/useRegisterJump';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onApply: () => void;
 };
 
-export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const jumpToSignup = useRegisterJump();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
@@ -153,8 +155,15 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <Button type="button" onClick={onApply} className="hidden !h-10 sm:inline-flex">
-            Apply Now
+          <a
+            href={LMS_LOGIN}
+            className="hidden h-10 items-center px-2 text-[0.875rem] font-medium text-charcoal-700 transition-colors hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:text-white sm:inline-flex"
+          >
+            Log in
+          </a>
+
+          <Button type="button" onClick={() => jumpToSignup(SIGNUP_HREF)} className="hidden !h-10 sm:inline-flex">
+            Create account
           </Button>
 
           <button
@@ -214,16 +223,19 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
                 )}
               </li>
             ))}
-            <li className="mt-6">
+            <li className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button
                 type="button"
                 className="w-full sm:w-auto"
                 onClick={() => {
                   setOpen(false);
-                  onApply();
+                  jumpToSignup(SIGNUP_HREF);
                 }}
               >
-                Apply Now
+                Create account
+              </Button>
+              <Button href={LMS_LOGIN} variant="outline" className="w-full sm:w-auto">
+                Log in
               </Button>
             </li>
           </ul>

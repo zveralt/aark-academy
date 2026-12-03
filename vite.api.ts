@@ -3,8 +3,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { handleInquiry } from './lib/inquiries/store';
 import { handlePortal } from './lib/lms/portal';
-import { handleBatches, handleCategories, handleEnrol, handleRegister } from './lib/lms/catalog';
-import { handleLmsCollection, handleLmsSession } from './lib/lms/session';
+import { handleBatches, handleCategories, handleRegister } from './lib/lms/catalog';
 import { handleTutor } from './lib/integrations/retell/handler';
 import { handleReadiness } from './lib/readiness';
 
@@ -42,20 +41,12 @@ export function apiDevPlugin(): Plugin {
                 ? handleReadiness(request)
               : url === '/api/lms/portal'
                 ? handlePortal()
-                : url === '/api/lms/session'
-                  ? await handleLmsSession(request)
-                  : url === '/api/lms/dashboard'
-                    ? await handleLmsCollection(request, '/user/dashboard')
-                    : url === '/api/lms/progress'
-                      ? await handleLmsCollection(request, '/productvariant/progress')
                       : url === '/api/lms/categories'
                         ? await handleCategories(request)
                         : url === '/api/lms/batches'
                           ? await handleBatches(request)
                           : url === '/api/lms/register'
                             ? await handleRegister(request)
-                            : url === '/api/lms/enrol'
-                              ? await handleEnrol(request)
                 : new Response(JSON.stringify({ error: 'Not found.' }), {
                     status: 404,
                     headers: { 'content-type': 'application/json' },

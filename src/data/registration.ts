@@ -1,6 +1,7 @@
 /**
  * Registration form + admission pass copy and options (homepage #register).
- * Submissions go to the existing /api/inquiries endpoint as an "admissions" enquiry.
+ * Sending it creates the student's Learn360 account (/api/lms/register), then sends the course
+ * details to admissions (/api/inquiries) so staff can confirm fees and enrol the student.
  */
 
 export type Choice<T extends string = string> = { id: T; label: string };
@@ -13,12 +14,12 @@ export type PlanId = 'monthly' | 'session';
 
 export const registration = {
   eyebrow: 'Register',
-  title: 'Claim your',
-  titleAccent: 'admission pass.',
-  lede: 'Tell us who’s joining and what you want to study. Your pass fills in as you go — send it and our admissions team takes it from there.',
+  title: 'Create your',
+  titleAccent: 'student account.',
+  lede: 'Set up your Learn360 login and tell us what you want to study. Once your account is ready, our admissions team confirms fees and adds you to your batch.',
   privacyNote: 'We only use your number to arrange classes.',
-  successTitle: 'Your pass is with our admissions team.',
-  successBody: 'Thank you — we’ll be in touch on the WhatsApp number you shared to arrange your first class.',
+  successTitle: 'Your account is ready.',
+  successBody: 'Our admissions team will contact you on WhatsApp to confirm fees and add you to your batch. Your classes will appear in Learn360 once you’re enrolled.',
 
   who: [
     { id: 'student', label: 'I’m the student' },

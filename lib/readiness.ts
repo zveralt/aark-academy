@@ -1,5 +1,6 @@
 import { readEnv } from './env';
 import { agentsFor, hasRetellApiKey } from './integrations/retell/config';
+import { hasAdminAccess } from './lms/admin';
 import { getLmsConfig } from './lms/client';
 import { publicPortalUrl } from './lms/portal';
 import { qualifications } from './tutor/syllabus';
@@ -34,6 +35,7 @@ export function readinessReport() {
     ['LEARN360_API_BASE_URL', Boolean(readEnv('LEARN360_API_BASE_URL'))],
     ['LEARN360_AUTH_TOKEN', Boolean(readEnv('LEARN360_AUTH_TOKEN'))],
     ['LEARN360_PORTAL_URL', Boolean(publicPortalUrl())],
+    ['LEARN360_ADMIN_USERNAME + LEARN360_ADMIN_PASSWORD', hasAdminAccess()],
     ['SUPABASE_URL', Boolean(readEnv('SUPABASE_URL'))],
     ['SUPABASE_SERVICE_ROLE_KEY', Boolean(readEnv('SUPABASE_SERVICE_ROLE_KEY'))],
   ].filter(([, present]) => !present).map(([name]) => name);
@@ -43,6 +45,7 @@ export function readinessReport() {
     agents,
     learn360: Boolean(getLmsConfig()),
     learn360Portal: Boolean(publicPortalUrl()),
+    learn360Admin: hasAdminAccess(),
     supabase: Boolean(readEnv('SUPABASE_URL') && readEnv('SUPABASE_SERVICE_ROLE_KEY')),
     missing,
   };

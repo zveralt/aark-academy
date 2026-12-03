@@ -4,6 +4,10 @@ export type RegisterDraft = {
   who: string;
   name: string;
   email: string;
+  /** Learn360 login. */
+  username: string;
+  /** Learn360 password. Never persisted. */
+  password: string;
   /** Local part after +92, as typed. */
   whatsapp: string;
   level: LevelId | '';
@@ -26,6 +30,8 @@ export const emptyDraft = (): RegisterDraft => ({
   who: '',
   name: '',
   email: '',
+  username: '',
+  password: '',
   whatsapp: '',
   level: '',
   subjects: [],
@@ -48,10 +54,31 @@ export function normalizeWhatsApp(raw: string) {
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME = /^[A-Za-z0-9._-]{3,40}$/;
+export const PASSWORD_MIN = 8;
+
+/** Splits the full name for Learn360, which wants first and last name separately. */
+export function splitName(full: string) {
+  const parts = full.trim().split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return { firstName: parts[0] ?? '', lastName: parts[0] ?? '' };
+  return { firstName: parts.slice(0, -1).join(' '), lastName: parts[parts.length - 1] };
+}
+
+/** Body for /api/lms/register. */
+export function toLmsAccount(draft: RegisterDraft) {
+  return {
+    ...splitName(draft.name),
+    username: draft.username.trim(),
+    email: draft.email.trim(),
+    mobile: `0${normalizeWhatsApp(draft.whatsapp)}`,
+    password: draft.password,
+    city: 'Karachi',
+  };
+}
 
 /** Fields validated on each step (index 0–2). Step 3 is review. */
 export const STEP_FIELDS: FieldKey[][] = [
-  ['who', 'name', 'email', 'whatsapp'],
+  ['who', 'name', 'email', 'whatsapp', 'username', 'password'],
   ['level', 'subjects', 'session'],
   ['timing', 'mode'],
 ];
@@ -62,6 +89,10 @@ export function validate(draft: RegisterDraft, fields: FieldKey[]): Errors {
     if (f === 'who' && !draft.who) e.who = 'Choose who is joining.';
     if (f === 'name' && draft.name.trim().length < 2) e.name = 'Enter the student’s full name.';
     if (f === 'email' && !EMAIL.test(draft.email.trim())) e.email = 'Enter a valid email address, e.g. name@example.com.';
+    if (f === 'username' && !USERNAME.test(draft.username.trim()))
+      e.username = 'Choose a username of 3–40 letters, numbers, dots, dashes or underscores.';
+    if (f === 'password' && draft.password.length < PASSWORD_MIN)
+      e.password = `Choose a password of at least ${PASSWORD_MIN} characters.`;
     if (f === 'whatsapp' && !normalizeWhatsApp(draft.whatsapp))
       e.whatsapp = 'Enter a Pakistani mobile number, e.g. 300 1234567.';
     if (f === 'level' && !draft.level) e.level = 'Choose a level.';
@@ -124,7 +155,8 @@ export const labelOf = (list: readonly { id: string; label: string }[], id: stri
 export function toInquiry(draft: RegisterDraft) {
   const level = registration.levels.find((l) => l.id === draft.level);
   const lines = [
-    'Website registration (admission pass).',
+    'Website registration: Learn360 account created, please confirm fees and enrol.',
+    draft.username.trim() ? `Learn360 username: ${draft.username.trim()}.` : '',
     `Joining as: ${labelOf(registration.who, draft.who)}.`,
     `Level: ${level?.label ?? ''}.`,
     `Subjects: ${draft.subjects.join(', ')}.`,

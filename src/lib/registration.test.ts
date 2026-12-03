@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { isAdmissionQualificationId, validateInquiry } from '../../lib/inquiries/schema';
-import { draftFromParams, emptyDraft, isReady, normalizeWhatsApp, toInquiry, validate, type RegisterDraft } from './registration';
+import { draftFromParams, emptyDraft, isReady, normalizeWhatsApp, splitName, toInquiry, toLmsAccount, validate, type RegisterDraft } from './registration';
 
 const filled: RegisterDraft = {
   ...emptyDraft(),
   who: 'parent',
   name: 'Ayesha Khan',
   email: 'parent@example.com',
+  username: 'ayesha.khan',
+  password: 'correct-horse-9',
   whatsapp: '0300 1234567',
   level: 'a2',
   subjects: ['Mathematics', 'Physics'],
@@ -49,5 +51,34 @@ describe('toInquiry', () => {
     const parsed = validateInquiry(payload);
     expect(parsed.ok).toBe(true);
     expect(isAdmissionQualificationId(payload.program)).toBe(true);
+  });
+});
+
+describe('Learn360 account', () => {
+  it('requires a valid username and a password of 8+ characters', () => {
+    expect(validate({ ...filled, username: 'a b' }, ['username']).username).toBeTruthy();
+    expect(validate({ ...filled, username: 'ab' }, ['username']).username).toBeTruthy();
+    expect(validate({ ...filled, password: 'short' }, ['password']).password).toBeTruthy();
+    expect(validate(filled, ['username', 'password'])).toEqual({});
+  });
+
+  it('splits names and builds the register payload', () => {
+    expect(splitName('Ayesha Noor Khan')).toEqual({ firstName: 'Ayesha Noor', lastName: 'Khan' });
+    expect(splitName('Ayesha')).toEqual({ firstName: 'Ayesha', lastName: 'Ayesha' });
+    expect(toLmsAccount(filled)).toEqual({
+      firstName: 'Ayesha',
+      lastName: 'Khan',
+      username: 'ayesha.khan',
+      email: 'parent@example.com',
+      mobile: '03001234567',
+      password: 'correct-horse-9',
+      city: 'Karachi',
+    });
+  });
+
+  it('tells admissions the username but never the password', () => {
+    const payload = toInquiry(filled);
+    expect(payload.message).toContain('Learn360 username: ayesha.khan.');
+    expect(JSON.stringify(payload)).not.toContain('correct-horse-9');
   });
 });

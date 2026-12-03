@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Loader2, Pencil, Send } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, Pencil, UserPlus } from 'lucide-react';
 import { ChoiceOption } from '@/components/ui/ChoiceOption';
+import { LMS_FORGOT_PASSWORD, LMS_LOGIN } from '@/data/lms';
 import { registration as copy } from '@/data/registration';
 import {
   STEP_FIELDS,
@@ -11,7 +12,9 @@ import {
   isReady,
   labelOf,
   normalizeWhatsApp,
+  PASSWORD_MIN,
   toInquiry,
+  toLmsAccount,
   validate,
   type Errors,
   type FieldKey,
@@ -20,7 +23,7 @@ import {
 import { validateInquiry } from '../../../lib/inquiries/schema';
 
 const STORAGE_KEY = 'aark.register.draft';
-const STEP_TITLES = ['Who’s joining', 'Level & subjects', 'Timing & mode', 'Review & send'];
+const STEP_TITLES = ['Your account', 'Level & subjects', 'Timing & mode', 'Review & create'];
 
 const focusRing =
   'outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite dark:focus-visible:ring-offset-charcoal-900';
@@ -34,6 +37,7 @@ function readStored(): Partial<RegisterDraft> {
     const base = emptyDraft();
     const out: Partial<RegisterDraft> = {};
     for (const key of Object.keys(base) as FieldKey[]) {
+      if (key === 'password') continue;
       const v = raw?.[key];
       if (key === 'subjects') {
         if (Array.isArray(v)) out.subjects = v.filter((s) => copy.subjects.includes(s));
@@ -91,6 +95,9 @@ export function Register() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [serverError, setServerError] = useState('');
   const [company, setCompany] = useState(''); // honeypot, same as the contact form
+  const [showPassword, setShowPassword] = useState(false);
+  const [taken, setTaken] = useState(false);
+  const [createdUsername, setCreatedUsername] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const prevStep = useRef(step);
@@ -101,7 +108,8 @@ export function Register() {
   useEffect(() => {
     if (status === 'sent') return;
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      // The password never goes to storage.
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...draft, password: '' }));
     } catch {
       /* storage unavailable */
     }
@@ -173,28 +181,58 @@ export function Register() {
       setServerError(parsed.error);
       return;
     }
+    if (company) {
+      // Honeypot filled: act as if it worked, create nothing.
+      setStatus('sent');
+      return;
+    }
     setStatus('sending');
+    setTaken(false);
+    // 1. Create the Learn360 account.
     try {
-      const response = await fetch('/api/inquiries', {
+      const response = await fetch('/api/lms/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...parsed.value, company }),
+        body: JSON.stringify(toLmsAccount(draft)),
       });
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      const data = (await response.json().catch(() => null)) as { error?: string; field?: string; code?: string } | null;
       if (!response.ok) {
         setStatus('idle');
-        setServerError(data?.error || 'Your registration could not be sent. Please try again.');
+        const message = data?.error || 'Your account could not be created. Please try again.';
+        if (data?.code === 'taken') setTaken(true);
+        if (data?.field === 'username' || data?.field === 'email' || data?.field === 'password' || data?.field === 'whatsapp') {
+          const field = data.field as FieldKey;
+          setErrors({ [field]: message });
+          setStep(0);
+          requestAnimationFrame(() => focusField(field));
+          return;
+        }
+        setServerError(message);
         return;
-      }
-      setStatus('sent');
-      try {
-        sessionStorage.removeItem(STORAGE_KEY);
-      } catch {
-        /* ignore */
       }
     } catch {
       setStatus('idle');
-      setServerError('Your registration could not be sent. Check your connection and try again.');
+      setServerError('Your account could not be created. Check your connection and try again.');
+      return;
+    }
+    // 2. Tell admissions what the student wants, so they can confirm fees and enrol.
+    //    The account already exists, so a failure here still counts as done.
+    try {
+      await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(parsed.value),
+      });
+    } catch {
+      /* admissions can still find the account in Learn360 */
+    }
+    setCreatedUsername(draft.username.trim());
+    setDraft((d) => ({ ...d, password: '' }));
+    setStatus('sent');
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
     }
   }
 
@@ -202,6 +240,8 @@ export function Register() {
     setDraft(emptyDraft());
     setErrors({});
     setServerError('');
+    setTaken(false);
+    setCreatedUsername('');
     setStatus('idle');
     setStep(0);
   }
@@ -210,7 +250,7 @@ export function Register() {
     if (status === 'sent') headingRef.current?.focus();
   }, [status]);
 
-  const textField = (key: 'name' | 'email', label: string, props: { type: string; autoComplete: string; placeholder?: string }) => (
+  const textField = (key: 'name' | 'email' | 'username', label: string, props: { type: string; autoComplete: string; placeholder?: string }) => (
     <div>
       <label htmlFor={`reg-${key}`} className="block text-[0.9375rem] font-semibold text-charcoal-900 dark:text-white">
         {label}
@@ -257,11 +297,11 @@ export function Register() {
                       status === 'sent' || ready ? 'border-crimson-400 text-crimson-300' : 'border-white/40 text-white/70'
                     }`}
                   >
-                    {status === 'sent' ? 'Sent' : ready ? 'Ready' : 'Draft'}
+                    {status === 'sent' ? 'Created' : ready ? 'Ready' : 'Draft'}
                   </span>
                 </div>
                 <p className="sr-only" aria-live="polite">
-                  {status === 'sent' ? 'Admission pass sent.' : ready ? 'Admission pass ready to send.' : ''}
+                  {status === 'sent' ? 'Account created.' : ready ? 'Ready to create your account.' : ''}
                 </p>
 
                 {/* Perforation */}
@@ -269,6 +309,7 @@ export function Register() {
 
                 <dl className="relative">
                   <PassRow label="Name" value={draft.name.trim()} />
+                  <PassRow label="Username" value={createdUsername || draft.username.trim()} />
                   <PassRow label="Level" value={levelLabel} />
                   <PassRow
                     label="Subjects"
@@ -302,14 +343,19 @@ export function Register() {
                   <h3 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold tracking-tight text-charcoal-900 outline-none dark:text-white">
                     {copy.successTitle}
                   </h3>
+                  {createdUsername && (
+                    <p className="mt-3 text-[0.9375rem] leading-7 text-charcoal-700 dark:text-charcoal-200">
+                      Log in to Learn360 with the username <strong className="font-semibold text-charcoal-900 dark:text-white">{createdUsername}</strong> and the password you chose.
+                    </p>
+                  )}
                   <p className="mt-3 text-[0.9375rem] leading-7 text-charcoal-700 dark:text-charcoal-200">{copy.successBody}</p>
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                    <Link
-                      to="/student-portal"
+                    <a
+                      href={LMS_LOGIN}
                       className={`inline-flex min-h-12 items-center justify-center rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white hover:bg-crimson-700 ${focusRing}`}
                     >
-                      Go to the Student Portal
-                    </Link>
+                      Log in to Learn360
+                    </a>
                     <button
                       type="button"
                       onClick={startOver}
@@ -390,6 +436,47 @@ export function Register() {
                           </div>
                           <ErrorText id="reg-whatsapp-error">{errors.whatsapp}</ErrorText>
                         </div>
+                        {textField('username', 'Choose a username', { type: 'text', autoComplete: 'username', placeholder: 'e.g. ayesha.khan' })}
+                        <div>
+                          <label htmlFor="reg-password" className="block text-[0.9375rem] font-semibold text-charcoal-900 dark:text-white">
+                            Choose a password
+                          </label>
+                          <p id="reg-password-hint" className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
+                            At least {PASSWORD_MIN} characters. You’ll use it to log in to Learn360.
+                          </p>
+                          <div className="relative mt-2">
+                            <input
+                              id="reg-password"
+                              type={showPassword ? 'text' : 'password'}
+                              autoComplete="new-password"
+                              value={draft.password}
+                              onChange={(e) => set('password', e.target.value)}
+                              aria-invalid={errors.password ? true : undefined}
+                              aria-describedby={`reg-password-hint${errors.password ? ' reg-password-error' : ''}`}
+                              className={`${inputClass} pr-12 ${errors.password ? 'border-crimson-600' : 'border-charcoal-900/15 dark:border-white/15'}`}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowPassword((v) => !v)}
+                              aria-label={showPassword ? 'Hide password' : 'Show password'}
+                              className={`absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-charcoal-600 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white ${focusRing}`}
+                            >
+                              {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+                            </button>
+                          </div>
+                          <ErrorText id="reg-password-error">{errors.password}</ErrorText>
+                        </div>
+                        {taken && (
+                          <p className="text-[0.875rem] text-charcoal-700 dark:text-charcoal-200">
+                            Already have an account?{' '}
+                            <a href={LMS_LOGIN} className="font-medium text-crimson-700 underline underline-offset-4 dark:text-crimson-300">Log in to Learn360</a>
+                            {' '}or{' '}
+                            <a href={LMS_FORGOT_PASSWORD} className="font-medium text-crimson-700 underline underline-offset-4 dark:text-crimson-300">reset your password</a>.
+                          </p>
+                        )}
+                        <p className="text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
+                          Already registered? <a href={LMS_LOGIN} className="font-medium text-charcoal-900 underline underline-offset-4 dark:text-white">Log in to Learn360</a>
+                        </p>
                       </>
                     )}
 
@@ -460,6 +547,7 @@ export function Register() {
                             ['Student', draft.name.trim(), 0],
                             ['Email', draft.email.trim(), 0],
                             ['WhatsApp', `+92 ${normalizeWhatsApp(draft.whatsapp)}`, 0],
+                            ['Username', draft.username.trim(), 0],
                             ['Level', levelLabel, 1],
                             ['Subjects', draft.subjects.join(', '), 1],
                             ['Session', labelOf(copy.sessions, draft.session), 1],
@@ -514,11 +602,11 @@ export function Register() {
                         </>
                       ) : status === 'sending' ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden /> Sending…
+                          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden /> Creating account…
                         </>
                       ) : (
                         <>
-                          Send registration <Send className="h-4 w-4" aria-hidden />
+                          Create account <UserPlus className="h-4 w-4" aria-hidden />
                         </>
                       )}
                     </button>

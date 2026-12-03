@@ -11,7 +11,7 @@ export const howToJoin = {
   eyebrow: 'How to join',
   title: 'Four steps from curious',
   titleAccent: 'to enrolled.',
-  ctaHref: '/student-portal',
+  ctaHref: '/#register',
   ctaLabel: 'Start step 1',
   steps: [
     {
@@ -31,7 +31,7 @@ export const howToJoin = {
     },
     {
       title: 'You’re in',
-      body: 'Once Learn360 confirms enrolment, your classes, course material and the AI Tutor all live in the Student Portal.',
+      body: 'Once admissions enrol you, log in to Learn360 for your classes and course material.',
       art: 'portal',
     },
   ] satisfies JoinStep[],

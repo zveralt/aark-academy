@@ -1,7 +1,6 @@
-import { readEnv } from '../env';
 import { allowRequest, clientKey } from '../http/guard';
+import { adminFetch, hasAdminAccess } from './admin';
 import { LmsError, lmsFetch } from './client';
-import { readCookie } from './session';
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -73,10 +72,6 @@ export async function listBatches(url: URL) {
   });
 }
 
-function adminBearer() {
-  return readEnv('LEARN360_ADMIN_TOKEN');
-}
-
 export async function handleCategories(request: Request) {
   if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
   try {
@@ -97,14 +92,34 @@ export async function handleBatches(request: Request) {
   }
 }
 
+const PASSWORD_MIN = 8;
+
+const fieldMessages = {
+  username: 'Learn360 did not accept that username. Try another one.',
+  email: 'Learn360 did not accept that email address.',
+  password: 'Learn360 did not accept that password. Try a longer one with letters and numbers.',
+  whatsapp: 'Learn360 did not accept that mobile number.',
+} as const;
+
+/** Maps Learn360's validation errors ({ errors: { Email: [...] } }) to the form field to fix. */
+function rejectedField(body: unknown): keyof typeof fieldMessages | undefined {
+  const errors = body && typeof body === 'object' ? (body as { errors?: unknown }).errors : undefined;
+  if (!errors || typeof errors !== 'object') return undefined;
+  const keys = Object.keys(errors).map((key) => key.toLowerCase());
+  if (keys.includes('username')) return 'username';
+  if (keys.includes('email')) return 'email';
+  if (keys.includes('password')) return 'password';
+  if (keys.includes('mobile')) return 'whatsapp';
+  return undefined;
+}
+
 export async function handleRegister(request: Request) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
   if (!allowRequest(`lms-register:${clientKey(request)}`, 5, 10 * 60_000)) {
     return json({ error: 'Too many registration attempts. Please wait and try again.' }, 429);
   }
-  const admin = adminBearer();
-  if (!admin) {
-    return json({ error: 'Learn360 account creation requires an administrator token, and that token is not configured.' }, 503);
+  if (!hasAdminAccess()) {
+    return json({ error: 'Learn360 account creation requires administrator access, and it is not configured.' }, 503);
   }
   let body: unknown;
   try {
@@ -119,13 +134,13 @@ export async function handleRegister(request: Request) {
   const email = asText(input.email).slice(0, 120);
   const mobile = asText(input.mobile).slice(0, 20);
   const password = typeof input.password === 'string' ? input.password : '';
-  if (!firstName || !lastName || !username || !email || !mobile || password.length < 4) {
-    return json({ error: 'Enter a name, username, email, mobile number, and a password of at least 4 characters.' }, 400);
+  if (!firstName || !lastName || !username || !email || !mobile || password.length < PASSWORD_MIN || password.length > 128) {
+    return json({ error: `Enter a name, username, email, mobile number, and a password of at least ${PASSWORD_MIN} characters.` }, 400);
   }
   try {
-    const result = await lmsFetch('/user', {
+    const result = await adminFetch('/user', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${admin}` },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         firstName,
         lastName,
@@ -143,72 +158,17 @@ export async function handleRegister(request: Request) {
       }),
     });
     const code = (result.body as { error?: { errorCode?: number } } | null)?.error?.errorCode;
-    if (code === 116 || result.status === 400) {
-      return json({ error: 'An account with those details already exists, or Learn360 rejected the details.' }, 400);
+    if (code === 116) {
+      return json({ error: 'That username or email already has a Learn360 account.', code: 'taken', field: 'username' }, 409);
+    }
+    if (result.status === 400) {
+      const field = rejectedField(result.body);
+      return json({ error: field ? fieldMessages[field] : 'Learn360 did not accept those details. Check them and try again.', field }, 400);
     }
     if (result.status !== 200 && result.status !== 201) {
       return json({ error: 'Learn360 did not create the account.' }, 502);
     }
     return json({ ok: true }, 201);
-  } catch (error) {
-    const message = error instanceof LmsError ? error.message : 'Learn360 did not respond.';
-    return json({ error: message }, error instanceof LmsError ? error.status : 504);
-  }
-}
-
-function sessionUserId(request: Request) {
-  const raw = readCookie(request, 'aark_lms_profile');
-  if (!raw) return '';
-  try {
-    const parsed = JSON.parse(raw) as { id?: unknown };
-    return asText(parsed.id) || (typeof parsed.id === 'number' ? String(parsed.id) : '');
-  } catch {
-    return '';
-  }
-}
-
-export async function handleEnrol(request: Request) {
-  if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
-  if (!allowRequest(`lms-enrol:${clientKey(request)}`, 8, 10 * 60_000)) {
-    return json({ error: 'Too many enrolment attempts. Please wait and try again.' }, 429);
-  }
-  const admin = adminBearer();
-  if (!admin) {
-    return json({ error: 'Enrolment requires a Learn360 administrator token, and that token is not configured. The documented endpoint allows only an admin.' }, 503);
-  }
-  if (!readCookie(request, 'aark_lms_token')) {
-    return json({ error: 'Sign in before requesting enrolment.' }, 401);
-  }
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: 'The enrolment could not be read.' }, 400);
-  }
-  const input = body as { userID?: unknown; productVariantID?: unknown; expiresAt?: unknown };
-  const sessionId = sessionUserId(request);
-  const requestedId = asText(input.userID) || (typeof input.userID === 'number' ? String(input.userID) : '');
-  const userID = sessionId || requestedId;
-  if (sessionId && requestedId && sessionId !== requestedId) {
-    return json({ error: 'Enrolment must use the signed-in Learn360 account.' }, 403);
-  }
-  const productVariantID = asText(input.productVariantID) || (typeof input.productVariantID === 'number' ? String(input.productVariantID) : '');
-  if (!userID || !productVariantID) return json({ error: 'Choose a batch and a Learn360 user id.' }, 400);
-  try {
-    const result = await lmsFetch('/v2/productvariant/user', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${admin}` },
-      body: JSON.stringify({
-        userID,
-        productVariantID,
-        ...(asText(input.expiresAt) ? { expiresAt: asText(input.expiresAt) } : {}),
-        allowedRanges: [],
-      }),
-    });
-    if (result.status !== 200 && result.status !== 201) {
-      return json({ error: 'Learn360 did not confirm the enrolment.' }, result.status === 400 || result.status === 404 ? result.status : 502);
-    }
-    return json({ ok: true });
   } catch (error) {
     const message = error instanceof LmsError ? error.message : 'Learn360 did not respond.';
     return json({ error: message }, error instanceof LmsError ? error.status : 504);
