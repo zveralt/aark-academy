@@ -36,7 +36,14 @@ export type InquiryInput = {
   session: string;
   subject: string;
   subjectOther: string;
+  /** Where the enquiry came from: the contact/enquiry forms, or the homepage signup. */
+  source: InquirySource;
+  /** Learn360 username, set when the enquiry comes with a new account. */
+  lmsUsername: string;
 };
+
+export const inquirySources = ['website_form', 'website_signup'] as const;
+export type InquirySource = (typeof inquirySources)[number];
 
 export type InquiryResult = { ok: true; value: InquiryInput } | { ok: false; error: string };
 
@@ -89,6 +96,9 @@ export function validateInquiry(body: unknown): InquiryResult {
   const session = clean(input.session, 40);
   let subject = clean(input.subject, 80);
   const subjectOther = clean(input.subjectOther, 80);
+  const sourceRaw = clean(input.source, 30);
+  const source: InquirySource = (inquirySources as readonly string[]).includes(sourceRaw) ? (sourceRaw as InquirySource) : 'website_form';
+  const lmsUsername = clean(input.lmsUsername, 80);
 
   if (name.length < 2) return { ok: false, error: 'Enter the student’s full name.' };
   if (!emailPattern.test(email)) return { ok: false, error: 'Enter a valid email address.' };
@@ -139,6 +149,8 @@ export function validateInquiry(body: unknown): InquiryResult {
       session,
       subject,
       subjectOther,
+      source,
+      lmsUsername,
     },
   };
 }

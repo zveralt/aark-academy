@@ -1,4 +1,5 @@
-import { allowRequest, clientKey } from '../http/guard';
+import { clientKey } from '../http/guard';
+import { allowRequestShared } from '../http/rateLimit';
 import { adminFetch, hasAdminAccess } from './admin';
 import { LmsError, lmsFetch } from './client';
 
@@ -115,7 +116,7 @@ function rejectedField(body: unknown): keyof typeof fieldMessages | undefined {
 
 export async function handleRegister(request: Request) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
-  if (!allowRequest(`lms-register:${clientKey(request)}`, 5, 10 * 60_000)) {
+  if (!(await allowRequestShared(`lms-register:${clientKey(request)}`, 5, 10 * 60_000))) {
     return json({ error: 'Too many registration attempts. Please wait and try again.' }, 429);
   }
   if (!hasAdminAccess()) {

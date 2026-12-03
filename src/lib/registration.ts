@@ -177,5 +177,7 @@ export function toInquiry(draft: RegisterDraft) {
     session: draft.session,
     subject: draft.subjects.join(', ').slice(0, 80),
     message: lines.filter(Boolean).join(' '),
+    source: 'website_signup',
+    lmsUsername: draft.username.trim(),
   };
 }

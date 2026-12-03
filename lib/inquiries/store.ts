@@ -1,6 +1,7 @@
 import { getProgram } from '../../src/data/content';
 import { readEnv } from '../env';
-import { allowRequest, clientKey, json } from '../http/guard';
+import { clientKey, json } from '../http/guard';
+import { allowRequestShared } from '../http/rateLimit';
 import { isAdmissionQualificationId, validateInquiry } from './schema';
 
 export async function handleInquiry(request: Request) {
@@ -18,7 +19,7 @@ export async function handleInquiry(request: Request) {
     return json({ error: 'The inquiry could not be accepted.' }, 400);
   }
 
-  if (!allowRequest(`inquiry:${clientKey(request)}`, 5, 10 * 60_000)) {
+  if (!(await allowRequestShared(`inquiry:${clientKey(request)}`, 5, 10 * 60_000))) {
     return json({ error: 'Too many inquiries from this connection. Please try again later.' }, 429);
   }
 
@@ -47,7 +48,7 @@ export async function handleInquiry(request: Request) {
   const since = new Date(Date.now() - 15 * 60_000).toISOString();
   try {
     const existing = await fetch(
-      `${url.replace(/\/$/, '')}/rest/v1/inquiries?email=eq.${encodeURIComponent(parsed.value.email)}&created_at=gte.${encodeURIComponent(since)}&select=message&limit=20`,
+      `${url.replace(/\/$/, '')}/rest/v1/aark_inquiry_leads?email=eq.${encodeURIComponent(parsed.value.email)}&created_at=gte.${encodeURIComponent(since)}&select=message&limit=20`,
       {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
         signal: AbortSignal.timeout(8000),
@@ -65,7 +66,7 @@ export async function handleInquiry(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(`${url.replace(/\/$/, '')}/rest/v1/inquiries`, {
+    response = await fetch(`${url.replace(/\/$/, '')}/rest/v1/aark_inquiry_leads`, {
       method: 'POST',
       headers: {
         apikey: key,
@@ -79,9 +80,12 @@ export async function handleInquiry(request: Request) {
         phone: parsed.value.phone || null,
         topic: parsed.value.topic,
         program: parsed.value.program || null,
-        message: parsed.value.session
+        message: (parsed.value.session
           ? `${parsed.value.message}\n\nSession: ${parsed.value.session}`
-          : parsed.value.message,
+          : parsed.value.message
+        ).slice(0, 2000),
+        lms_username: parsed.value.lmsUsername || null,
+        source: parsed.value.source,
       }),
       signal: AbortSignal.timeout(8000),
     });

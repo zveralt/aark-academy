@@ -79,6 +79,11 @@ describe('Learn360 account', () => {
   it('tells admissions the username but never the password', () => {
     const payload = toInquiry(filled);
     expect(payload.message).toContain('Learn360 username: ayesha.khan.');
+    const parsed = validateInquiry(payload);
+    expect(parsed.ok && parsed.value.source).toBe('website_signup');
+    expect(parsed.ok && parsed.value.lmsUsername).toBe('ayesha.khan');
+    const contact = validateInquiry({ name: 'Sam Ali', email: 'sam@example.com', topic: 'general', message: 'A question about the timetable please.', source: 'nonsense' });
+    expect(contact.ok && contact.value.source).toBe('website_form');
     expect(JSON.stringify(payload)).not.toContain('correct-horse-9');
   });
 });
