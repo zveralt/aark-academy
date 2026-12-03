@@ -33,18 +33,24 @@ describe('derived data', () => {
   });
 
   it('derives sessions and years from the data, newest first', () => {
-    expect(sessionsIn(papers)).toEqual(['Feb/Mar', 'May/Jun', 'Oct/Nov']);
-    expect(yearsIn(papers)).toEqual([2025, 2024, 2023]);
-    const sorted = sortNewest(papers);
+    const base = { level: 'IGCSE', subject: 'Mathematics', code: '0580', paper: 2, variant: 1 } as const;
+    const sample = normalizePapers([
+      { id: 'x1', ...base, year: 2023, session: 'Oct/Nov' },
+      { id: 'x2', ...base, year: 2025, session: 'Feb/Mar' },
+      { id: 'x3', ...base, year: 2024, session: 'May/Jun' },
+    ]);
+    expect(sessionsIn(sample)).toEqual(['Feb/Mar', 'May/Jun', 'Oct/Nov']);
+    expect(yearsIn(sample)).toEqual([2025, 2024, 2023]);
+    const sorted = sortNewest(sample);
     expect(sorted[0].year).toBe(2025);
     expect(sorted[sorted.length - 1].year).toBe(2023);
   });
 
-  it('treats "#" placeholders as not linked', () => {
+  it('treats "#" placeholders as not linked; every seeded paper links to Cambridge', () => {
     expect(isLinked('#')).toBe(false);
     expect(isLinked('')).toBe(false);
     expect(isLinked('https://example.org/a.pdf')).toBe(true);
-    expect(papers.some((p) => isLinked(p.qpUrl))).toBe(false); // seed ships no real files
+    expect(papers.every((p) => isLinked(p.qpUrl) && p.qpUrl!.startsWith('https://www.cambridgeinternational.org/'))).toBe(true);
   });
 });
 
@@ -55,7 +61,7 @@ describe('phase 2 helpers', () => {
     expect(pure3.length).toBeGreaterThan(0);
     expect(pure3.every((p) => p.paper === 3)).toBe(true);
     expect(searchPapers(a2, 'pure mechanics')).toHaveLength(0);
-    expect(searchPapers(papers, '9709/32').map((p) => p.id)).toEqual(['9709-s25-32']);
+    expect(searchPapers(papers, '9709/31').map((p) => p.id)).toEqual(['9709-s24-31']);
     expect(searchPapers(papers, 'poisson').map((p) => p.paper)).toEqual([6]);
     expect(searchPapers(papers, '')).toHaveLength(papers.length);
   });
