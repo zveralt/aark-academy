@@ -49,8 +49,6 @@ export type FacultyMember = {
   introduction?: string;
   /** Optional teaching approach where explicitly provided. */
   teachingApproach?: string;
-  /** Whether this member appears in the homepage preview set. */
-  featured?: boolean;
 };
 
 const ASSET_V = '33';
@@ -61,7 +59,7 @@ function cutout(file: string) {
   return `/faculty/${webp}?v=${ASSET_V}`;
 }
 
-export const facultyMembers: FacultyMember[] = [
+const roster: FacultyMember[] = [
   {
     id: 'abid-ali-umang',
     slug: 'abid-ali-umang',
@@ -71,8 +69,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Urdu',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: 28, mirrored: false },
-    frame: { scale: 1.25, x: '-3%', y: '27.3%' },
-    featured: true,
+    frame: { scale: 1.335, x: '-1.5%', y: '34.2%' },
   },
   {
     id: 'adeel-jatoi',
@@ -83,8 +80,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Mathematics',
     objectPosition: '50% 50%',
     portrait: { scale: 0.94, offsetX: 0, offsetY: 55, mirrored: false },
-    frame: { scale: 1.25, x: '-2.7%', y: '28.7%' },
-    featured: true,
+    frame: { scale: 1.401, x: '-1.1%', y: '40.9%' },
   },
   {
     id: 'adeel-paperwala',
@@ -95,8 +91,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Accounting',
     objectPosition: '50% 50%',
     portrait: { scale: 0.92, offsetX: 0, offsetY: 78, mirrored: false },
-    frame: { scale: 1.25, x: '-3%', y: '22.7%' },
-    featured: true,
+    frame: { scale: 1.165, x: '-2.5%', y: '16.2%' },
   },
   {
     id: 'ahmed-bawany',
@@ -107,7 +102,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Accounting',
     objectPosition: '50% 50%',
     portrait: { scale: 0.96, offsetX: 0, offsetY: 48, mirrored: false },
-    frame: { scale: 1.25, x: '-0.6%', y: '29.1%' },
+    frame: { scale: 1.248, x: '-0.4%', y: '29.4%' },
   },
   {
     id: 'ali-hassan',
@@ -118,8 +113,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Business Studies',
     objectPosition: '50% 50%',
     portrait: { scale: 0.94, offsetX: 4, offsetY: 68, mirrored: false },
-    frame: { scale: 1.25, x: '3.3%', y: '28.8%' },
-    featured: true,
+    frame: { scale: 1.344, x: '5.4%', y: '36.2%' },
   },
   {
     id: 'anees-masood',
@@ -130,8 +124,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'English',
     objectPosition: '50% 50%',
     portrait: { scale: 1.0, offsetX: 0, offsetY: 22, mirrored: false },
-    frame: { scale: 1.283, x: '0.7%', y: '26%' },
-    featured: true,
+    frame: { scale: 1.111, x: '0.8%', y: '13.2%' },
   },
   {
     id: 'asif-farooq',
@@ -142,7 +135,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Economics',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
-    frame: { scale: 1.207, x: '-1.7%', y: '18%' },
+    frame: { scale: 1.307, x: '1.8%', y: '25.0%' },
   },
   {
     id: 'babar-hussain',
@@ -153,8 +146,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Physics',
     objectPosition: '50% 50%',
     portrait: { scale: 0.98, offsetX: 0, offsetY: 38, mirrored: false },
-    frame: { scale: 1.366, x: '-5.3%', y: '36%' },
-    featured: true,
+    frame: { scale: 1.340, x: '-1.6%', y: '34.3%' },
   },
   {
     id: 'fahad-asif',
@@ -165,7 +157,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Urdu',
     objectPosition: '50% 50%',
     portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
-    frame: { scale: 1.32, x: '-2.7%', y: '35.8%' },
+    frame: { scale: 1.393, x: '0.7%', y: '39.8%' },
   },
   {
     id: 'faizan-ahmed-faiz',
@@ -176,7 +168,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.06, offsetX: 0, offsetY: -25, mirrored: true },
-    frame: { scale: 1.160, x: '2.5%', y: '22.1%' },
+    frame: { scale: 1.249, x: '6.9%', y: '28.9%' },
   },
   {
     id: 'faizan-fazal',
@@ -187,7 +179,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Pakistan Studies',
     objectPosition: '50% 50%',
     portrait: { scale: 0.95, offsetX: 0, offsetY: 20, mirrored: false },
-    frame: { scale: 1.12, x: '-1.7%', y: '12.2%' },
+    frame: { scale: 1.298, x: '-1.7%', y: '20.7%' },
   },
   {
     id: 'ghazi-hassan',
@@ -198,8 +190,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Chemistry',
     objectPosition: '50% 50%',
     portrait: { scale: 0.9, offsetX: 0, offsetY: 135, mirrored: false },
-    frame: { scale: 1.25, x: '-1.9%', y: '30.7%' },
-    featured: true,
+    frame: { scale: 1.441, x: '0.6%', y: '45.7%' },
   },
   {
     id: 'haisam-javed',
@@ -210,7 +201,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -10, mirrored: true },
-    frame: { scale: 1.374, x: '-2.8%', y: '40.4%' },
+    frame: { scale: 1.456, x: '-0.4%', y: '47.8%' },
   },
   {
     id: 'jalal-azam',
@@ -221,8 +212,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'English',
     objectPosition: '50% 50%',
     portrait: { scale: 1.0, offsetX: -6, offsetY: -15, mirrored: true },
-    frame: { scale: 1.343, x: '-2.7%', y: '25.7%' },
-    featured: true,
+    frame: { scale: 1.238, x: '-0.6%', y: '18.4%' },
   },
   {
     id: 'kamran-ghulam',
@@ -233,7 +223,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.08, offsetX: 0, offsetY: -35, mirrored: false },
-    frame: { scale: 1.253, x: '2%', y: '24.3%' },
+    frame: { scale: 1.204, x: '3.1%', y: '20.4%' },
   },
   {
     id: 'kashif-ismail',
@@ -244,7 +234,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Chemistry',
     objectPosition: '50% 50%',
     portrait: { scale: 0.96, offsetX: 0, offsetY: 10, mirrored: false },
-    frame: { scale: 1.134, x: '-2.6%', y: '21.1%' },
+    frame: { scale: 1.073, x: '-2.4%', y: '16.1%' },
   },
   {
     id: 'khurram-ghazali',
@@ -255,7 +245,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.02, offsetX: 0, offsetY: 10, mirrored: false },
-    frame: { scale: 1.298, x: '-3.1%', y: '28.6%' },
+    frame: { scale: 1.221, x: '-2.6%', y: '23.2%' },
   },
   {
     id: 'khurram-hussain',
@@ -266,7 +256,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Islamiyat',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -10, mirrored: false },
-    frame: { scale: 1.33, x: '-1.4%', y: '24%' },
+    frame: { scale: 1.366, x: '0.8%', y: '27.5%' },
   },
   {
     id: 'm-ali-khan',
@@ -277,7 +267,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Mathematics',
     objectPosition: '50% 50%',
     portrait: { scale: 1.1, offsetX: 0, offsetY: -25, mirrored: true },
-    frame: { scale: 1.196, x: '-3.4%', y: '23.4%' },
+    frame: { scale: 1.375, x: '-8.6%', y: '37.5%' },
   },
   {
     id: 'rehan-rehman',
@@ -288,7 +278,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.08, offsetX: 0, offsetY: -20, mirrored: true },
-    frame: { scale: 1.064, x: '4.8%', y: '10.4%' },
+    frame: { scale: 1.262, x: '2.8%', y: '25.6%' },
   },
   {
     id: 'rohail-ahmed',
@@ -299,7 +289,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: null,
     objectPosition: '50% 50%',
     portrait: { scale: 1.1, offsetX: 0, offsetY: -30, mirrored: false },
-    frame: { scale: 1.230, x: '-4.7%', y: '31.8%' },
+    frame: { scale: 1.362, x: '-4.4%', y: '37.7%' },
   },
   {
     id: 'saad-pancha',
@@ -310,7 +300,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Additional Mathematics',
     objectPosition: '50% 50%',
     portrait: { scale: 1.0, offsetX: 0, offsetY: 0, mirrored: false },
-    frame: { scale: 1.258, x: '0.7%', y: '23.7%' },
+    frame: { scale: 1.219, x: '1.1%', y: '21.2%' },
   },
   {
     id: 'saeed-surti',
@@ -321,7 +311,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Business Studies',
     objectPosition: '50% 50%',
     portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
-    frame: { scale: 1.268, x: '1.6%', y: '26.4%' },
+    frame: { scale: 1.198, x: '3.6%', y: '20.4%' },
   },
   {
     id: 'sami-khatri',
@@ -332,8 +322,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Computer Science',
     objectPosition: '50% 50%',
     portrait: { scale: 1.06, offsetX: 0, offsetY: -20, mirrored: false },
-    frame: { scale: 1.288, x: '0.7%', y: '30.6%' },
-    featured: true,
+    frame: { scale: 1.330, x: '2.2%', y: '34.3%' },
   },
   {
     id: 'samiullah-pathan',
@@ -344,7 +333,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Sociology',
     objectPosition: '50% 50%',
     portrait: { scale: 1.08, offsetX: 0, offsetY: -30, mirrored: false },
-    frame: { scale: 1.275, x: '-4.9%', y: '28.7%' },
+    frame: { scale: 1.277, x: '-3.4%', y: '29.1%' },
   },
   {
     id: 'umer-soni',
@@ -355,8 +344,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Biology',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
-    frame: { scale: 1.265, x: '-2.1%', y: '27.4%' },
-    featured: true,
+    frame: { scale: 1.224, x: '-1.7%', y: '24.7%' },
   },
   {
     id: 'usama-rasheed',
@@ -367,7 +355,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Economics',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
-    frame: { scale: 1.269, x: '-1.3%', y: '25.8%' },
+    frame: { scale: 1.188, x: '-0.7%', y: '20.3%' },
   },
   {
     id: 'yahya-khan',
@@ -378,7 +366,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Biology',
     objectPosition: '50% 50%',
     portrait: { scale: 1.05, offsetX: 0, offsetY: -15, mirrored: false },
-    frame: { scale: 1.223, x: '-2%', y: '25%' },
+    frame: { scale: 1.290, x: '-0.9%', y: '31.0%' },
   },
   {
     id: 'yousuf-panwala',
@@ -389,8 +377,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Mathematics',
     objectPosition: '50% 50%',
     portrait: { scale: 1.08, offsetX: 0, offsetY: -25, mirrored: false },
-    frame: { scale: 1.153, x: '-0.8%', y: '13.8%' },
-    featured: true,
+    frame: { scale: 1.139, x: '-0.4%', y: '13.0%' },
   },
   {
     id: 'zafar-ali-khan',
@@ -401,7 +388,7 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Computer Science',
     objectPosition: '50% 50%',
     portrait: { scale: 1.04, offsetX: 0, offsetY: -10, mirrored: false },
-    frame: { scale: 1.309, x: '-2.3%', y: '33%' },
+    frame: { scale: 1.309, x: '2.2%', y: '32.2%' },
   },
   {
     id: 'zain-merchant',
@@ -412,25 +399,93 @@ export const facultyMembers: FacultyMember[] = [
     subject: 'Computer Science',
     objectPosition: '50% 50%',
     portrait: { scale: 1.06, offsetX: 0, offsetY: -20, mirrored: false },
-    frame: { scale: 1.264, x: '-1.9%', y: '25.9%' },
+    frame: { scale: 1.261, x: '-0.1%', y: '25.5%' },
   },
 ];
 
-export const FACULTY_PREVIEW_COUNT = 8;
+/**
+ * Display order copied from skh.com.pk (skh-demo `ROSTER_ORDER`), using Aark's ids.
+ * SKH teachers who are not on Aark (Ahmed Khan, Nusrat Sarfaraz, Adil Azeem, Jaweria Amer,
+ * Bilal Hasan, Muhammad Adeel, M. Mehdi Bhojani) are simply absent.
+ */
+export const SKH_ROSTER_ORDER = [
+  'khurram-hussain',
+  'faizan-fazal',
+  'abid-ali-umang',
+  'fahad-asif',
+  'babar-hussain',
+  'ghazi-hassan',
+  'kashif-ismail',
+  'yousuf-panwala',
+  'adeel-jatoi',
+  'm-ali-khan',
+  'sami-khatri',
+  'zain-merchant',
+  'zafar-ali-khan',
+  'umer-soni',
+  'yahya-khan',
+  'jalal-azam',
+  'anees-masood',
+  'adeel-paperwala',
+  'ahmed-bawany',
+  'usama-rasheed',
+  'asif-farooq',
+  'saeed-surti',
+  'ali-hassan',
+  'saad-pancha',
+  'samiullah-pathan',
+] as const;
 
-export function featuredFaculty() {
-  const featured = facultyMembers.filter((member) => member.featured);
-  if (featured.length >= FACULTY_PREVIEW_COUNT) return featured.slice(0, FACULTY_PREVIEW_COUNT);
-  const remaining = facultyMembers.filter((member) => !member.featured);
-  return [...featured, ...remaining].slice(0, FACULTY_PREVIEW_COUNT);
+/** skh.com.pk homepage strip (skh-demo `HOME_FACULTY_IDS`), in the same order. */
+export const HOME_FACULTY_IDS = [
+  'khurram-hussain',
+  'faizan-fazal',
+  'abid-ali-umang',
+  'babar-hussain',
+  'ghazi-hassan',
+  'yousuf-panwala',
+  'sami-khatri',
+  'umer-soni',
+] as const;
+
+/**
+ * SKH roster order first. A teacher who is not on skh.com.pk goes straight after the last
+ * SKH teacher of the same subject (alphabetically if several); with no matching subject,
+ * at the end.
+ */
+export function sortFaculty(members: FacultyMember[]): FacultyMember[] {
+  const skhIndex = new Map<string, number>(SKH_ROSTER_ORDER.map((id, i) => [id, i]));
+  const lastOfSubject = new Map<string, number>();
+  for (const member of members) {
+    const i = skhIndex.get(member.id);
+    if (i !== undefined && member.subject) {
+      lastOfSubject.set(member.subject, Math.max(i, lastOfSubject.get(member.subject) ?? -1));
+    }
+  }
+  const rank = (member: FacultyMember) =>
+    skhIndex.get(member.id) ??
+    (member.subject && lastOfSubject.has(member.subject)
+      ? lastOfSubject.get(member.subject)! + 0.5
+      : SKH_ROSTER_ORDER.length);
+  return [...members].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
+export const facultyMembers: FacultyMember[] = sortFaculty(roster);
+
+export const FACULTY_PREVIEW_COUNT = HOME_FACULTY_IDS.length;
+
+export function featuredFaculty() {
+  const byId = new Map(facultyMembers.map((member) => [member.id, member]));
+  return HOME_FACULTY_IDS.map((id) => byId.get(id)).filter((member): member is FacultyMember => Boolean(member));
+}
+
+/** Subject chips in the order subjects first appear in the roster, as on skh.com.pk. */
 export function facultySubjects() {
   const set = new Set<string>();
   for (const member of facultyMembers) {
     if (member.subject) set.add(member.subject);
   }
-  return [...set].sort((a, b) => a.localeCompare(b));
+  return [...set];
 }
 
 export function searchableFacultyText(member: FacultyMember) {
