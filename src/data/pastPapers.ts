@@ -7,14 +7,17 @@
  * 2. Legacy (one entry per file) still works: give `type: 'qp' | 'ms' | 'er'` and `url`.
  *    Entries with the same code + year + session + paper + variant are merged into one paper.
  * 3. `id` must be unique, e.g. `9709-s25-32` (s = May/Jun, w = Oct/Nov, m = Feb/Mar).
- * 4. URLs must be files Aark owns/licenses or official Cambridge links. Never scrape or rehost
- *    Cambridge files. "#" (PLACEHOLDER_URL) or an empty value = "not linked yet" (button disabled).
+ * 4. Files are watermarked copies of Cambridge's published papers (see below); the decision to
+ *    host copies rather than link was the site owner's. "#" (PLACEHOLDER_URL) or an empty value =
+ *    "not linked yet" (button disabled).
  * 5. For AS & A Level set `stage` ('AS' | 'A2') so the hub can list AS and A2 separately.
  * 6. Keep this file small (< ~20 KB); move to JSON/Supabase when it grows.
  *
- * The papers below are the June 2024 Mathematics papers that Cambridge publishes on its own
- * syllabus pages (cambridgeinternational.org → syllabus → Past papers). Links point at
- * Cambridge's files; nothing is rehosted. Durations and marks are read from each cover page.
+ * The papers below are June 2024 papers that Cambridge publishes on its syllabus pages
+ * (cambridgeinternational.org → syllabus → Past papers). The site serves Aark-watermarked copies
+ * from /papers/, made by `npx tsx scripts/watermark-papers.mjs` from CIE_SOURCE + file name; add a
+ * paper here, then run the script. Cambridge's copyright lines stay on every page. Durations and
+ * marks are read from each cover page.
  */
 
 export type PaperLevel = 'O Level' | 'IGCSE' | 'AS & A Level';
@@ -61,14 +64,17 @@ export const PAPER_TYPES: { value: PaperType; label: string }[] = [
 /** Placeholder link used until real files are hosted. */
 export const PLACEHOLDER_URL = '#';
 
-const CIE = 'https://www.cambridgeinternational.org/Images/';
-/** Official Cambridge question paper + mark scheme (+ examiner report) for one paper. */
+/** Where scripts/watermark-papers.mjs downloads each original from. */
+export const CIE_SOURCE = 'https://www.cambridgeinternational.org/Images/';
+/** Watermarked copies served by this site (public/papers/<Cambridge file name>). */
+const HOSTED = '/papers/';
+/** Question paper + mark scheme + examiner report (+ insert) for one paper, by Cambridge file name. */
 const files = (qp: string, ms: string, er: string, insert?: string) => ({
-  qpUrl: CIE + qp,
-  msUrl: CIE + ms,
-  erUrl: CIE + er,
-  ...(insert ? { insertUrl: CIE + insert } : {}),
-  downloadUrl: CIE + qp,
+  qpUrl: HOSTED + qp,
+  msUrl: HOSTED + ms,
+  erUrl: HOSTED + er,
+  ...(insert ? { insertUrl: HOSTED + insert } : {}),
+  downloadUrl: HOSTED + qp,
 });
 const OL_ER = '526135-june-2024-examiner-report.pdf';
 const IG_ER = '569918-june-2024-examiner-report.pdf';

@@ -46,11 +46,11 @@ describe('derived data', () => {
     expect(sorted[sorted.length - 1].year).toBe(2023);
   });
 
-  it('treats "#" placeholders as not linked; every seeded paper links to Cambridge', () => {
+  it('treats "#" placeholders as not linked; every seeded paper uses a hosted copy', () => {
     expect(isLinked('#')).toBe(false);
     expect(isLinked('')).toBe(false);
     expect(isLinked('https://example.org/a.pdf')).toBe(true);
-    expect(papers.every((p) => isLinked(p.qpUrl) && p.qpUrl!.startsWith('https://www.cambridgeinternational.org/'))).toBe(true);
+    expect(papers.every((p) => isLinked(p.qpUrl) && p.qpUrl!.startsWith('/papers/'))).toBe(true);
   });
 });
 
