@@ -38,6 +38,23 @@ function useCountUp(target: number, run: boolean, reduce: boolean, ms = 1100) {
   return value;
 }
 
+/** Animated number as its own small component, so counting only re-renders this text. */
+function CountUp({ value, on, reduce, suffix = '' }: { value: number; on: boolean; reduce: boolean; suffix?: string }) {
+  const shown = useCountUp(value, on, reduce);
+  return (
+    <>
+      <span aria-hidden>
+        {shown}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {value}
+        {suffix}
+      </span>
+    </>
+  );
+}
+
 const weekChange = (scores: number[], i: number) => (i > 0 ? scores[i] - scores[i - 1] : null);
 
 function describeWeek(scores: number[], i: number) {
@@ -70,10 +87,11 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
 
   if (n === 0) return <p className="py-6 text-center text-[0.875rem] text-white/70">No test scores yet.</p>;
 
-  const H = W >= 480 ? 190 : 150;
+  const narrow = W < 400;
+  const H = W >= 480 ? 190 : 160;
   const top = 24;
   const bottom = 26;
-  const left = 34;
+  const left = narrow ? 4 : 34;
   const plotH = H - top - bottom;
   const slot = (W - left) / n;
   const barW = Math.min(32, slot * 0.55);
@@ -107,9 +125,11 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
           {[50, 75, 100].map((g) => (
             <g key={g}>
               <line x1={left} x2={W} y1={y(g)} y2={y(g)} className="stroke-white/10" strokeDasharray="3 4" />
-              <text x={left - 6} y={y(g) + 5} textAnchor="end" className="fill-white/70 text-[14px]">
-                {g}
-              </text>
+              {!narrow && (
+                <text x={left - 6} y={y(g) + 5} textAnchor="end" className="fill-white/60 text-[13px]">
+                  {g}
+                </text>
+              )}
             </g>
           ))}
           {scores.map((s, i) => {
@@ -215,8 +235,9 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
 
 function Tile({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4">
-      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white/70">{label}</p>
+    <div className="relative flex min-w-0 flex-col overflow-clip rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-4">
+      <span aria-hidden className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+      <p className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/60">{label}</p>
       {children}
     </div>
   );
@@ -260,22 +281,28 @@ export function ParentDashboard() {
   const d: DemoStudent | undefined = data.demoStudents[idx] ?? data.demoStudents[0];
   const scores = d?.weeklyScores ?? [];
   const avg = Math.round(mean(scores));
-  const avgShown = useCountUp(avg, on, reduce);
   const half = Math.floor(scores.length / 2);
   const early = mean(scores.slice(0, half));
   // Relative change: recent half of the weeks vs the earlier half.
   const trend = early ? Math.round(((mean(scores.slice(half)) - early) / early) * 100) : 0;
   const hwPct = d && d.homework.set ? Math.round((d.homework.done / d.homework.set) * 100) : 0;
 
+  const tiltFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(tiltFrame.current), []);
   const tilt = (e: PointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
     if (reduce || !fine || !el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(1400px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(tiltFrame.current);
+    tiltFrame.current = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const x = (clientX - r.left) / r.width - 0.5;
+      const y = (clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(1400px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    });
   };
   const resetTilt = () => {
+    cancelAnimationFrame(tiltFrame.current);
     if (cardRef.current) cardRef.current.style.transform = '';
   };
 
@@ -284,6 +311,7 @@ export function ParentDashboard() {
 
   const has = (feature: FeatureId) => shown.some((f) => f.id === feature);
   const w = data.widgets;
+  const tileCount = [w.attendance, w.testAverage, w.homework].filter((f) => has(f)).length;
 
   return (
     <section id="parents" aria-labelledby="parents-heading" className="section-y">
@@ -336,54 +364,65 @@ export function ParentDashboard() {
               onPointerMove={fine && !reduce ? tilt : undefined}
               onPointerLeave={fine ? resetTilt : undefined}
             >
-              <div aria-hidden className="pointer-events-none absolute -inset-y-6 inset-x-0 rounded-[2.5rem] sm:-inset-6 bg-crimson/20 opacity-60 blur-3xl dark:opacity-40" />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -inset-x-4 -inset-y-10 opacity-70 dark:opacity-50 sm:-inset-10"
+                style={{ background: 'radial-gradient(60% 55% at 60% 45%, rgb(237 41 71 / 0.28), transparent 70%)' }}
+              />
               <div
                 ref={cardRef}
                 role="group"
                 aria-label="Demo parent dashboard with sample data for a fictional student"
-                className="pd-card relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-charcoal-950/95 p-4 text-white shadow-[0_40px_100px_-45px_rgba(237,41,71,0.6)] backdrop-blur-xl sm:p-6"
+                className="pd-card relative overflow-clip rounded-[1.75rem] [contain:layout_paint] border border-white/10 bg-charcoal-950 p-4 text-white shadow-[0_40px_100px_-45px_rgba(237,41,71,0.6)] sm:p-6"
               >
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-transparent" />
-                <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-crimson/25 blur-3xl" />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(420px 260px at 100% 0%, rgb(237 41 71 / 0.22), transparent 70%), linear-gradient(135deg, rgb(255 255 255 / 0.06), transparent 45%)',
+                  }}
+                />
 
                 <div className="relative">
                   {/* Header */}
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson-500 to-crimson-700 font-display text-lg font-bold">
+                      <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson-500 to-crimson-700 font-display text-lg font-bold shadow-[0_8px_20px_-8px_rgba(237,41,71,0.8)]">
                         {d.studentName.charAt(0)}
                       </span>
                       <div className="min-w-0">
-                        <p className="font-display text-base font-semibold leading-tight sm:text-lg">{d.studentName}</p>
-                        <p className="mt-0.5 text-[0.8125rem] text-white/70">
-                          {d.level} · {d.batch} · Parent view
+                        <p className="truncate font-display text-[1.0625rem] font-semibold leading-tight sm:text-lg">{d.studentName}</p>
+                        <p className="mt-0.5 truncate text-[0.8125rem] text-white/60">
+                          {d.level} · {d.batch}
+                          <span className="hidden sm:inline"> · Parent view</span>
                         </p>
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                      <span className="rounded-full border border-crimson-400/70 bg-crimson-500/10 px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-crimson-200">
-                        Demo · sample student
+                    <div className="flex shrink-0 flex-col items-end gap-1.5">
+                      <span className="rounded-full border border-crimson-400/60 bg-crimson-500/10 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-crimson-200">
+                        Demo<span className="hidden sm:inline"> · sample student</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/70">
-                        <span aria-hidden className="pd-pulse relative h-2 w-2 rounded-full bg-crimson-400" />
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.75rem] text-white/60">
+                        <span aria-hidden className="pd-pulse relative h-2 w-2 rounded-full bg-emerald-400" />
                         Updated today
                       </span>
                     </div>
                   </div>
 
                   {data.demoStudents.length > 1 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <span className="text-[0.75rem] text-white/70" id="pd-student-label">
-                        Sample student:
+                    <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                      <span className="text-[0.75rem] text-white/60" id="pd-student-label">
+                        Sample student
                       </span>
-                      <div role="group" aria-labelledby="pd-student-label" className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1">
+                      <div role="group" aria-labelledby="pd-student-label" className="grid grid-flow-col auto-cols-fr rounded-full border border-white/10 bg-white/[0.04] p-1 sm:inline-grid">
                         {data.demoStudents.map((s, i) => (
                           <button
                             key={s.id}
                             type="button"
                             aria-pressed={i === idx}
                             onClick={() => setIdx(i)}
-                            className={`min-h-[36px] rounded-full px-3 text-[0.8125rem] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 ${
+                            className={`min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 ${
                               i === idx ? 'bg-white text-charcoal-950' : 'text-white/75 hover:text-white'
                             }`}
                           >
@@ -398,7 +437,7 @@ export function ParentDashboard() {
                   )}
 
                   {/* Stat tiles */}
-                  <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
+                  <div className={`mt-5 grid grid-cols-2 gap-3 [&>*:last-child:nth-child(odd)]:col-span-2 ${tileCount === 3 ? 'sm:grid-cols-3 sm:[&>*:last-child:nth-child(odd)]:col-span-1' : ''}`}>
                     {has(w.attendance) && (
                       <Tile label="Attendance">
                         <Ring value={d.attendancePercent} on={on} reduce={reduce} />
@@ -406,27 +445,29 @@ export function ParentDashboard() {
                     )}
                     {has(w.testAverage) && (
                       <Tile label="Test average">
-                        <p className="mt-2 font-display text-[1.75rem] font-bold leading-none tracking-tight tabular-nums">
-                          <span aria-hidden>{avgShown}%</span>
-                          <span className="sr-only">{avg}%</span>
+                        <p className="mt-3 font-display text-[1.875rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2rem]">
+                          <CountUp value={avg} on={on} reduce={reduce} suffix="%" />
                         </p>
-                        <p className="mt-2.5">
-                          <span className="inline-flex items-center rounded-full bg-white/10 px-2 py-0.5 text-[0.75rem] font-semibold tabular-nums text-white">
+                        <p className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-3 text-[0.75rem] text-white/60">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums ${trend >= 0 ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/10 text-white'}`}
+                          >
                             <span aria-hidden>{trend >= 0 ? '▲' : '▼'}</span>
-                            <span className="sr-only">{trend >= 0 ? 'Up' : 'Down'}</span>&nbsp;{Math.abs(trend)}%
+                            <span className="sr-only">{trend >= 0 ? 'Up' : 'Down'}</span>
+                            {Math.abs(trend)}%
                           </span>
-                          <span className="ml-1.5 text-[0.75rem] text-white/70">vs earlier weeks</span>
+                          <span className="whitespace-nowrap">vs earlier weeks</span>
                         </p>
                       </Tile>
                     )}
                     {has(w.homework) && (
-                      <Tile label="Homework done">
-                        <p className="mt-2 font-display text-[1.75rem] font-bold leading-none tracking-tight tabular-nums">
+                      <Tile label="Homework">
+                        <p className="mb-3 mt-3 font-display text-[1.875rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2rem]">
                           {d.homework.done}
-                          <span className="text-white/60">/{d.homework.set}</span>
+                          <span className="text-white/45">/{d.homework.set}</span>
                         </p>
                         <div
-                          className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
+                          className="mt-auto h-1.5 overflow-hidden rounded-full bg-white/10"
                           role="progressbar"
                           aria-label="Homework completed"
                           aria-valuemin={0}
@@ -435,6 +476,7 @@ export function ParentDashboard() {
                         >
                           <div className="pd-hw h-full w-full origin-left rounded-full bg-crimson-500" style={{ transform: `scaleX(${on ? hwPct / 100 : 0})` }} />
                         </div>
+                        <p className="mt-2 text-[0.75rem] text-white/60">{hwPct}% completed</p>
                       </Tile>
                     )}
                   </div>
@@ -453,19 +495,17 @@ export function ParentDashboard() {
                       <p className="flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white/70">
                         <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden /> Teacher note
                       </p>
-                      <div className="mt-3 flex gap-3">
-                        <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-[0.75rem] font-bold tracking-wide">
+                      <div className="mt-3 flex items-center gap-2.5">
+                        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[0.6875rem] font-bold tracking-wide">
                           {d.teacher.initials}
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[0.8125rem] text-white/70">
-                            <span className="font-semibold text-white">{d.teacher.name}</span> · {d.teacher.when}
-                          </p>
-                          <p className="mt-1.5 rounded-2xl rounded-tl-md bg-white/[0.08] px-4 py-3 text-[0.9375rem] leading-relaxed text-white/90">
-                            {d.teacher.note}
-                          </p>
-                        </div>
+                        <p className="min-w-0 text-[0.8125rem] text-white/60">
+                          <span className="font-semibold text-white">{d.teacher.name}</span> · {d.teacher.when}
+                        </p>
                       </div>
+                      <p className="mt-2.5 rounded-2xl rounded-tl-md bg-white/[0.07] px-4 py-3 text-[0.9375rem] leading-relaxed text-white/90 sm:ml-[2.625rem]">
+                        {d.teacher.note}
+                      </p>
                     </div>
                   )}
 

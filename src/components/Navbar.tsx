@@ -20,10 +20,23 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // A 16px marker at the very top of the page: once it leaves the viewport the page has scrolled.
+    // Watching it with IntersectionObserver avoids reading scrollY in a scroll handler, which forced
+    // a full-page layout on every scroll event while sections were animating (the main cause of jank).
+    const marker = document.createElement('div');
+    marker.setAttribute('aria-hidden', 'true');
+    marker.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:16px;pointer-events:none;visibility:hidden';
+    document.body.prepend(marker);
+    if (typeof IntersectionObserver === 'undefined') {
+      setScrolled(window.scrollY > 16);
+      return () => marker.remove();
+    }
+    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    io.observe(marker);
+    return () => {
+      io.disconnect();
+      marker.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -52,7 +65,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         open
           ? 'border-b border-charcoal-900/[0.07] bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900'
           : scrolled
-          ? 'border-b border-charcoal-900/[0.07] bg-offwhite/80 backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.06] dark:bg-charcoal-900/80'
+          ? 'border-b border-charcoal-900/[0.07] bg-offwhite/95 dark:border-white/[0.06] dark:bg-charcoal-900/95 lg:bg-offwhite/80 lg:backdrop-blur-xl lg:backdrop-saturate-150 lg:dark:bg-charcoal-900/80'
           : 'border-b border-transparent'
       }`}
     >
