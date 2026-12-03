@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Atom, BookOpenCheck, Calculator, Check, Cpu, Dna, FlaskConical, Languages, MessageCircle, Search, Sparkles, TrendingUp } from 'lucide-react';
+import { Atom, BookOpen, BookOpenCheck, Calculator, Check, Cpu, Dna, FlaskConical, Landmark, Languages, MessageCircle, Search, Sparkles, TrendingUp } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { PAPER_SUBJECTS, pastPapers, type PaperSession, type PaperSubjectTheme } from '@/data/pastPapers';
@@ -26,6 +26,7 @@ import { progressActions, useProgress } from '@/lib/paperProgress';
 import { FeaturedPaper, PaperRow } from './PaperCards';
 import { focusRing } from './shared';
 import { YearTimeline } from './YearTimeline';
+import { PaperViewerProvider } from './PaperViewer';
 
 const ALL_PAPERS = normalizePapers(pastPapers);
 /** First subject that has any papers (Mathematics today). */
@@ -41,6 +42,8 @@ const SUBJECT_ICONS: Record<PaperSubjectTheme, typeof Calculator> = {
   language: Languages,
   commerce: TrendingUp,
   computing: Cpu,
+  islamiyat: BookOpen,
+  history: Landmark,
 };
 
 /** SUBJECT chips — radio-group pattern; scrolls sideways on mobile, wraps in the desktop sidebar. Subjects without papers are muted. */
@@ -304,6 +307,7 @@ export function PaperHub() {
     }`;
 
   return (
+    <PaperViewerProvider>
     <div className="rounded-[1.75rem] border border-charcoal-900/10 bg-white/60 p-3 shadow-[0_40px_100px_-60px_rgba(16,20,24,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-charcoal-800/40 dark:shadow-[0_40px_100px_-60px_rgba(0,0,0,0.9)] sm:p-4">
       <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
         {/* Sidebar */}
@@ -488,5 +492,6 @@ export function PaperHub() {
         </section>
       </div>
     </div>
+    </PaperViewerProvider>
   );
 }

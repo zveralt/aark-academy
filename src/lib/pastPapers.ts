@@ -73,7 +73,8 @@ export const sessionsIn = (papers: Paper[]) => PAPER_SESSIONS.filter((s) => pape
 export const yearsIn = (papers: Paper[]) => [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
 
 /** "9709/32" — the component/variant code printed on the paper. */
-export const fileCode = (p: Paper) => `${p.code}/${p.paper}${p.variant}`;
+/** Cambridge component code: 9709/31 (paper 3, variant 1), or 2059/01 for single-variant papers (variant 0). */
+export const fileCode = (p: Paper) => `${p.code}/${p.variant === 0 ? `0${p.paper}` : `${p.paper}${p.variant}`}`;
 
 /** "1h 50m" / "45m"; null when unknown. */
 export function formatDuration(min?: number) {

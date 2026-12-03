@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { CheckCircle2, Clock, Download, FileText, Timer } from 'lucide-react';
 import { SESSION_LABEL, fileCode, formatDuration, isLinked, type Paper } from '@/lib/pastPapers';
 import { FileLink, focusRing, pill } from './shared';
+import { useOpenPaper } from './viewerContext';
 
 type Common = { paper: Paper; done: boolean; onToggleDone: (done: boolean) => void; onTimed?: (paper: Paper) => void; showSubject?: boolean };
 
@@ -68,6 +69,7 @@ const btnOutline = `inline-flex min-h-11 items-center justify-center gap-2 round
 
 export function FeaturedPaper({ paper, done, onToggleDone, onTimed, showSubject }: Common) {
   const duration = formatDuration(paper.durationMin);
+  const view = useOpenPaper();
   return (
     <article aria-labelledby="featured-title" className="feat-card relative overflow-hidden rounded-[1.25rem] border border-charcoal-900/10 bg-gradient-to-br from-white to-white/60 p-5 dark:border-white/10 dark:from-charcoal-800/90 dark:to-charcoal-900/60 sm:p-6">
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-crimson/15 blur-3xl" />
@@ -92,10 +94,10 @@ export function FeaturedPaper({ paper, done, onToggleDone, onTimed, showSubject 
             <li className={pill}>{fileCode(paper)}</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            <FileLink url={paper.qpUrl} label={`Open question paper ${fileCode(paper)}`} className={btnPrimary}>
+            <FileLink url={paper.qpUrl} label={`Open question paper ${fileCode(paper)}`} className={btnPrimary} onOpen={view ? () => view(paper, 'qp') : undefined}>
               <FileText className="h-4 w-4" aria-hidden /> Open paper
             </FileLink>
-            <FileLink url={paper.msUrl} label={`Mark scheme for ${fileCode(paper)}`} className={btnOutline}>
+            <FileLink url={paper.msUrl} label={`Mark scheme for ${fileCode(paper)}`} className={btnOutline} onOpen={view ? () => view(paper, 'ms') : undefined}>
               Mark scheme
             </FileLink>
             <TimedButton paper={paper} onTimed={onTimed} className={btnOutline}>
@@ -116,6 +118,7 @@ const iconBtn = `grid h-11 w-11 shrink-0 place-items-center rounded-xl border bo
 export function PaperRow({ paper, done, onToggleDone, onTimed, showSubject, index = 0 }: Common & { index?: number }) {
   const duration = formatDuration(paper.durationMin);
   const code = fileCode(paper);
+  const view = useOpenPaper();
   return (
     <li
       style={{ '--i': index } as CSSProperties}
@@ -146,10 +149,10 @@ export function PaperRow({ paper, done, onToggleDone, onTimed, showSubject, inde
         </div>
       </div>
       <div className="col-span-2 flex flex-wrap justify-end gap-1.5 sm:col-span-1">
-        <FileLink url={paper.qpUrl} label={`Question paper ${code}`} className={iconBtn}>
+        <FileLink url={paper.qpUrl} label={`Question paper ${code}`} className={iconBtn} onOpen={view ? () => view(paper, 'qp') : undefined}>
           QP
         </FileLink>
-        <FileLink url={paper.msUrl} label={`Mark scheme ${code}`} className={iconBtn}>
+        <FileLink url={paper.msUrl} label={`Mark scheme ${code}`} className={iconBtn} onOpen={view ? () => view(paper, 'ms') : undefined}>
           MS
         </FileLink>
         <TimedButton paper={paper} onTimed={onTimed} className={iconBtn}>

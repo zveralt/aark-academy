@@ -14,10 +14,19 @@ type FileLinkProps = {
   className: string;
   children: ReactNode;
   download?: boolean;
+  /** When set, clicking opens the in-page viewer instead of a new tab. */
+  onOpen?: () => void;
 };
 
 /** Opens a paper file in a new tab, or renders a disabled button while the file isn't linked yet. */
-export function FileLink({ url, label, className, children, download }: FileLinkProps) {
+export function FileLink({ url, label, className, children, download, onOpen }: FileLinkProps) {
+  if (isLinked(url) && onOpen) {
+    return (
+      <button type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={label} title={label} className={className}>
+        {children}
+      </button>
+    );
+  }
   if (isLinked(url)) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" download={download || undefined} aria-label={`${label} (opens in a new tab)`} title={label} className={className}>

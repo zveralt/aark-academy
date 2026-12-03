@@ -956,3 +956,13 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---------- Past paper viewer: open animation ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pv-backdrop { animation: pv-fade 0.25s ease-out both; }
+  .pv-panel { animation: pv-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pv-sheet { animation: pv-float 1.6s ease-in-out infinite alternate; }
+}
+@keyframes pv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pv-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes pv-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(1deg); } }

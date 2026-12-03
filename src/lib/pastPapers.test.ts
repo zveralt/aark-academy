@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pastPapers, type PastPaper } from '@/data/pastPapers';
-import { filtersFromParams, filtersToParams, formatDuration, groupByTopic, hubLevelOf, isLinked, levelSummary, normalizePapers, searchPapers, sessionsIn, sortNewest, yearsIn } from './pastPapers';
+import { fileCode, filtersFromParams, filtersToParams, formatDuration, groupByTopic, hubLevelOf, isLinked, levelSummary, normalizePapers, searchPapers, sessionsIn, sortNewest, yearsIn } from './pastPapers';
 
 const papers = normalizePapers(pastPapers);
 
@@ -24,9 +24,9 @@ describe('normalizePapers', () => {
 
 describe('derived data', () => {
   it('splits AS & A Level into AS and A2 and summarises each level', () => {
-    expect(papers.filter((p) => hubLevelOf(p) === 'a2').every((p) => p.code === '9709' && p.stage === 'A2')).toBe(true);
+    expect(papers.filter((p) => hubLevelOf(p) === 'a2').every((p) => p.level === 'AS & A Level' && p.stage === 'A2')).toBe(true);
     const a2 = levelSummary(papers, 'a2');
-    expect(a2.subtitle).toMatch(/^9709 · P/);
+    expect(a2.subtitle).toMatch(/^\d{4}(, \d{4})* · P/);
     expect(a2.count).toBeGreaterThan(0);
     const total = (['o-level', 'igcse', 'as', 'a2'] as const).reduce((n, l) => n + levelSummary(papers, l).count, 0);
     expect(total).toBe(papers.length);
@@ -65,6 +65,12 @@ describe('phase 2 helpers', () => {
     expect(searchPapers(papers, 'poisson').map((p) => p.paper)).toEqual([6]);
     expect(searchPapers(papers, '')).toHaveLength(papers.length);
   });
+  it('codes single-variant papers as /0n and others as /pv', () => {
+    const byId = (id: string) => papers.find((p) => p.id === id)!;
+    expect(fileCode(byId('2059-s24-01'))).toBe('2059/01');
+    expect(fileCode(byId('9709-s24-31'))).toBe('9709/31');
+  });
+
   it('formats durations and groups by topic', () => {
     expect(formatDuration(110)).toBe('1h 50m');
     expect(formatDuration(120)).toBe('2h');
