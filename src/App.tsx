@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { AiTutorFab } from '@/components/AiTutorFab';
+import { FloatingActions } from '@/components/FloatingActions';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/sections/Footer';
 import { GridBackground } from '@/components/ui/GridBackground';
@@ -8,17 +8,10 @@ import { useTheme } from '@/hooks/useTheme';
 import { HomePage } from '@/pages/HomePage';
 import { loadAllSections } from '@/lib/lazySections';
 import { setHydrating } from '@/lib/hydration';
+import { pages } from '@/routes';
 
-// Route-level code splitting: only the homepage ships in the entry chunk.
-const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const CoursesPage = lazy(() => import('@/pages/CoursesPage').then((m) => ({ default: m.CoursesPage })));
-const CoursePage = lazy(() => import('@/pages/CoursePage').then((m) => ({ default: m.CoursePage })));
-const FacultyPage = lazy(() => import('@/pages/FacultyPage').then((m) => ({ default: m.FacultyPage })));
-const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
-const AiTutorPage = lazy(() => import('@/pages/AiTutorPage').then((m) => ({ default: m.AiTutorPage })));
-const StudentPortalPage = lazy(() => import('@/pages/StudentPortalPage').then((m) => ({ default: m.StudentPortalPage })));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
-const PastPapersPage = lazy(() => import('@/pages/PastPapersPage'));
+// Route-level code splitting: only the homepage ships in the entry chunk (pages: src/routes.tsx).
+const { about: AboutPage, courses: CoursesPage, course: CoursePage, faculty: FacultyPage, contact: ContactPage, aiTutor: AiTutorPage, studentPortal: StudentPortalPage, pastPapers: PastPapersPage, notFound: NotFoundPage } = pages;
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -85,7 +78,7 @@ export default function App() {
       <div className="relative z-10">
         <Footer />
       </div>
-      <AiTutorFab />
+      <FloatingActions />
     </div>
   );
 }
