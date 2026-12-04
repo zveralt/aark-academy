@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Pho
 import { Logo } from '@/components/ui/Logo';
 import { navLinks, programs } from '@/data/content';
 import { LMS_LOGIN } from '@/data/lms';
+import { PHONE_DISPLAY } from '@/data/contact';
 
 const socials = [
   // TODO: add real profile URLs; icons with an empty href are not rendered.
@@ -14,7 +15,7 @@ const socials = [
 
 const contact = [
   { icon: Mail, label: 'info@aarkacademy.edu.pk' },
-  { icon: Phone, label: '+92 300 0000000' },
+  { icon: Phone, label: PHONE_DISPLAY },
   { icon: MapPin, label: 'Online-first · Serving Pakistan' },
 ];
 

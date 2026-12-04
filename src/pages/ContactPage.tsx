@@ -2,10 +2,11 @@ import { useEffect } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { PageHero } from '@/components/pages/PageHero';
 import { InquiryForm } from '@/components/contact/InquiryForm';
+import { PHONE_DISPLAY } from '@/data/contact';
 
 const details = [
   { icon: Mail, label: 'Email', value: 'info@aarkacademy.edu.pk' },
-  { icon: Phone, label: 'Phone', value: '+92 300 0000000' },
+  { icon: Phone, label: 'Phone', value: PHONE_DISPLAY },
   { icon: MapPin, label: 'Where', value: 'Online-first · Serving Pakistan' },
 ];
 
