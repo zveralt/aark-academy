@@ -16,6 +16,7 @@
     "build:spa": "vite build"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^14.14.0",
     "katex": "^0.19.1",
     "lucide-react": "^0.446.0",
@@ -38,6 +39,7 @@
     "@vitejs/plugin-react": "^5.1.1",
     "@vladmandic/human": "^3.3.6",
     "autoprefixer": "^10.4.18",
+    "beasties": "^0.5.7",
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",

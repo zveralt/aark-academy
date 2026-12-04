@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 import App from './App.tsx';
 import { setHydrating } from './lib/hydration';
 import { pageFor, preloadPage } from './routes';
@@ -49,3 +50,6 @@ if (!saveData) {
   const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
   window.addEventListener('load', () => window.setTimeout(() => idle(() => ['/courses', '/faculty', '/past-papers'].forEach(preloadPage)), 3000), { once: true });
 }
+
+// Real-visitor Core Web Vitals (Vercel Speed Insights; enable it in the Vercel dashboard). Loaded after the page.
+window.addEventListener('load', () => injectSpeedInsights(), { once: true });

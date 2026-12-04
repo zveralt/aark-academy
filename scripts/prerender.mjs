@@ -5,11 +5,13 @@
  * - One HTML file per route in `prerenderRoutes` (src/entry-server.tsx): "/" -> dist/index.html,
  *   "/faculty" -> dist/faculty/index.html, ... Each carries the server-rendered page (hydrated by main.tsx), its own
  *   title / description / canonical, and a modulepreload for its page chunk so that JS downloads alongside the entry.
+ * - The CSS that page's markup uses is inlined (beasties); the full stylesheet then loads without blocking paint.
  * On the homepage only above-the-fold sections render on the server; the rest are LazySection placeholders.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import Beasties from 'beasties';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -74,6 +76,29 @@ function replaceOnce(html, pattern, replacement, label) {
   return html.replace(pattern, replacement);
 }
 
+// Critical CSS. The run sees <html class="dark lite"> so that dark-theme and low-end-device rules for the page's
+// markup are inlined too (they only apply when the theme script sets those classes).
+const beasties = new Beasties({
+  path: dist,
+  publicPath: '/',
+  preload: 'media',
+  pruneSource: false,
+  inlineFonts: false,
+  preloadFonts: false,
+  reduceInlineStyles: false,
+  logLevel: 'warn',
+});
+const HTML_TAG = '<html lang="en">';
+const HTML_TAG_THEMED = '<html lang="en" class="dark lite">';
+async function inlineCriticalCss(html) {
+  if (!html.includes(HTML_TAG)) throw new Error(`prerender: ${HTML_TAG} not found in index.html`);
+  const out = await beasties.process(html.replace(HTML_TAG, HTML_TAG_THEMED));
+  // beasties also tags <html> with data-beasties-container; put the original tag back.
+  const themedTag = /<html lang="en" class="dark lite"[^>]*>/;
+  if (!themedTag.test(out)) throw new Error('prerender: <html> tag not found after inlining critical CSS');
+  return out.replace(themedTag, HTML_TAG);
+}
+
 const canonicalBase = shell.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 if (!canonicalBase) throw new Error('prerender: canonical link not found in index.html');
 
@@ -99,8 +124,10 @@ for (const route of prerenderRoutes) {
 
   const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, ...route.path.split('/').filter(Boolean), 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, page);
-  console.log(`prerendered ${route.path.padEnd(28)} ${String(Math.round(body.length / 1024)).padStart(4)} KB of HTML`);
+  const final = await inlineCriticalCss(page);
+  fs.writeFileSync(file, final);
+  const inlined = (final.match(/<style>([\s\S]*?)<\/style>/g) ?? []).join('').length;
+  console.log(`prerendered ${route.path.padEnd(28)} ${String(Math.round(body.length / 1024)).padStart(4)} KB of HTML, ${String(Math.round(inlined / 1024)).padStart(3)} KB critical CSS`);
 }
 
 fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true });
