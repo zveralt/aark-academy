@@ -358,19 +358,20 @@
 
 @layer components {
   /* ---------- Grid system ---------- */
+  /* Cursor-lit grid, tuned to match the reference site: lines light up within --spot-r of the
+     cursor and a soft crimson glow of the same radius sits under them. */
   .grid-stage {
     --mouse-x: 50vw;
     --mouse-y: 35vh;
+    --spot-r: 350px; /* radius of the lit grid and the glow around the cursor */
     --grid-line: rgba(48, 59, 69, 0.075);
-    --grid-lit: rgba(237, 41, 71, 0.32);
-    --glow: rgba(237, 41, 71, 0.07);
-    --glow-core: rgba(255, 255, 255, 0.5);
+    --grid-lit: rgba(237, 41, 71, 0.45);
+    --glow: rgba(237, 41, 71, 0.12);
   }
   .dark .grid-stage {
     --grid-line: rgba(255, 255, 255, 0.045);
-    --grid-lit: rgba(255, 120, 140, 0.3);
-    --glow: rgba(237, 41, 71, 0.09);
-    --glow-core: rgba(255, 255, 255, 0.035);
+    --grid-lit: rgba(255, 90, 115, 0.45);
+    --glow: rgba(237, 41, 71, 0.16);
   }
 
   .aark-grid,
@@ -401,19 +402,18 @@
   /* Cursor spotlight + glow: fixed-size layers moved with transform (compositor), not full-viewport repaints.
      The lit grid's background is offset by the layer position so its lines stay on the page grid. */
   .cursor-mask.aark-grid-lit {
-    width: 400px;
-    height: 400px;
-    transform: translate3d(calc(var(--mouse-x) - 200px), calc(var(--mouse-y) - 200px), 0);
-    background-position: calc((var(--stage-w, 100vw) - 80px) / 2 - var(--mouse-x) + 200px) calc(200px - var(--mouse-y));
-    -webkit-mask-image: radial-gradient(circle 200px at center, #000, transparent 75%);
-    mask-image: radial-gradient(circle 200px at center, #000, transparent 75%);
+    width: calc(var(--spot-r) * 2);
+    height: calc(var(--spot-r) * 2);
+    transform: translate3d(calc(var(--mouse-x) - var(--spot-r)), calc(var(--mouse-y) - var(--spot-r)), 0);
+    background-position: calc((var(--stage-w, 100vw) - 80px) / 2 - var(--mouse-x) + var(--spot-r)) calc(var(--spot-r) - var(--mouse-y));
+    -webkit-mask-image: radial-gradient(circle var(--spot-r) at center, #000, transparent 80%);
+    mask-image: radial-gradient(circle var(--spot-r) at center, #000, transparent 80%);
   }
   .cursor-glow {
-    width: 640px;
-    height: 640px;
-    transform: translate3d(calc(var(--mouse-x) - 320px), calc(var(--mouse-y) - 320px), 0);
-    background: radial-gradient(circle 120px at center, var(--glow-core), transparent 80%),
-      radial-gradient(circle 320px at center, var(--glow), transparent 75%);
+    width: calc(var(--spot-r) * 2);
+    height: calc(var(--spot-r) * 2);
+    transform: translate3d(calc(var(--mouse-x) - var(--spot-r)), calc(var(--mouse-y) - var(--spot-r)), 0);
+    background: radial-gradient(circle var(--spot-r) at center, var(--glow), transparent 80%);
   }
   .grid-stage:not([data-active]) .cursor-mask,
   .grid-stage:not([data-active]) .cursor-glow {
