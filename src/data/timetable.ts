@@ -33,8 +33,7 @@ export const batches: Batch[] = [
   // TODO: e.g. { id: 'ol-maths-mw-17', level: 'o-level', mode: 'online', subject: 'Mathematics', days: ['mon', 'wed'], start: '17:00', end: '18:30' },
 ];
 
-/** TODO: Aark's admissions WhatsApp number in international format without "+" (e.g. "923001234567"). Empty = link to the contact page. */
-export const WHATSAPP_NUMBER = '';
+export { WHATSAPP_NUMBER } from './contact';
 
 export const timetableCopy = {
   title: 'This week’s classes',

@@ -13,9 +13,7 @@ import {
   type PathwayId,
   type QuizAnswers,
 } from '@/lib/pathwayFinder';
-
-/** TODO: set Aark's WhatsApp number in international format without "+" (e.g. "923001234567"). Link stays hidden while empty. */
-const WHATSAPP_NUMBER = '';
+import { whatsappHref } from '@/data/contact';
 
 type Draft = { level: string; session: string; subjects: string[]; goal: string };
 const EMPTY: Draft = { level: '', session: '', subjects: [], goal: '' };
@@ -104,11 +102,11 @@ export function PathwayFinder() {
   const answers = done ? (draft as QuizAnswers) : null;
   const result = answers ? recommendPathway(answers) : null;
   const applyHref = answers && result ? registerHref(answers, result.pathway) : '';
-  const whatsappHref =
-    WHATSAPP_NUMBER && answers && result
-      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const whatsappLink =
+    answers && result
+      ? whatsappHref(
           `Hi Aark, the pathway finder suggested ${PATHWAYS[result.pathway].title} for me (subjects: ${answers.subjects.join(', ')}). Can you help me enrol?`,
-        )}`
+        )
       : '';
 
   function pick(key: 'level' | 'session' | 'goal', value: string) {
@@ -361,9 +359,9 @@ export function PathwayFinder() {
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5">
-                      {whatsappHref && (
+                      {whatsappLink && (
                         <a
-                          href={whatsappHref}
+                          href={whatsappLink}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex min-h-11 items-center gap-2 rounded-full text-[0.875rem] font-medium text-white/85 outline-none hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white"

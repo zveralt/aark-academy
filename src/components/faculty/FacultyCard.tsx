@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type PointerEvent } from 'react';
 import type { FacultyMember } from '@/data/faculty';
 import { useFinePointer } from '@/hooks/useFinePointer';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { PortraitPlaceholder } from './PortraitPlaceholder';
 
 type FacultyCardProps = {
   member: FacultyMember;
@@ -96,20 +97,24 @@ export function FacultyCard({
       <div className="faculty-card-border pointer-events-none absolute inset-0 rounded-[inherit]" aria-hidden />
 
       <div className="faculty-portrait-stage relative z-[1] overflow-hidden rounded-[0.7rem] sm:rounded-[0.85rem]">
-        <img
-          src={member.image}
-          srcSet={facultySrcSet(member.image)}
-          alt={`Portrait of ${member.name}`}
-          className="faculty-portrait-img"
-          style={portraitStyle}
-          width={900}
-          height={1200}
-          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 46vw"
-          loading={priority ? 'eager' : 'lazy'}
-          {...({ fetchpriority: priority ? 'high' : 'auto' } as Record<string, string>)}
-          decoding="async"
-          draggable={false}
-        />
+        {member.image ? (
+          <img
+            src={member.image}
+            srcSet={facultySrcSet(member.image)}
+            alt={`Portrait of ${member.name}`}
+            className="faculty-portrait-img"
+            style={portraitStyle}
+            width={900}
+            height={1200}
+            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 46vw"
+            loading={priority ? 'eager' : 'lazy'}
+            {...({ fetchpriority: priority ? 'high' : 'auto' } as Record<string, string>)}
+            decoding="async"
+            draggable={false}
+          />
+        ) : (
+          <PortraitPlaceholder name={member.name} />
+        )}
         <div className="absolute left-2 top-2 z-[2] rounded-md bg-white/95 px-2 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-crimson shadow-sm opacity-100 transition-opacity duration-300 dark:bg-charcoal-900/90 sm:opacity-0 sm:[@media(hover:hover)]:group-hover:opacity-100">
           View →
         </div>

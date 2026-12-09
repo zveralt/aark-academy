@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { FacultyMember } from '@/data/faculty';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
+import { PortraitPlaceholder } from './PortraitPlaceholder';
 
 type FacultyProfilePanelProps = {
   member: FacultyMember;
@@ -85,22 +86,26 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
             className="p-5 pb-0 md:p-6 md:pr-2"
           >
             <div className="faculty-portrait-stage relative mx-auto aspect-[3/4] w-[min(100%,15rem)] overflow-hidden rounded-2xl border border-crimson/20 shadow-[inset_0_0_0_1px_rgba(237,41,71,0.08)] md:mx-0 md:w-full">
-              <img
-                src={member.image}
-                alt={`Portrait of ${member.name}`}
-                className="faculty-portrait-img"
-                style={
-                  {
-                    '--img-scale': member.frame?.scale ?? 1.12,
-                    '--img-x': member.frame?.x ?? '0%',
-                    '--img-y': member.frame?.y ?? '0%',
-                  } as CSSProperties
-                }
-                width={900}
-                height={1200}
-                sizes="260px"
-                decoding="async"
-              />
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={`Portrait of ${member.name}`}
+                  className="faculty-portrait-img"
+                  style={
+                    {
+                      '--img-scale': member.frame?.scale ?? 1.12,
+                      '--img-x': member.frame?.x ?? '0%',
+                      '--img-y': member.frame?.y ?? '0%',
+                    } as CSSProperties
+                  }
+                  width={900}
+                  height={1200}
+                  sizes="260px"
+                  decoding="async"
+                />
+              ) : (
+                <PortraitPlaceholder name={member.name} />
+              )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               {profile.years ? (
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">

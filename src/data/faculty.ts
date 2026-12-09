@@ -33,8 +33,8 @@ export type FacultyMember = {
   id: string;
   slug: string;
   name: string;
-  /** Display asset — transparent cutout; stage navy is CSS behind it. */
-  image: string;
+  /** Display asset — transparent cutout; stage navy is CSS behind it. Null until a photo is supplied. */
+  image: string | null;
   sourceImage?: string;
   /** Verified subject only; omitted when not confidently identified. */
   subject: string | null;
@@ -259,6 +259,17 @@ const roster: FacultyMember[] = [
     frame: { scale: 1.366, x: '0.8%', y: '27.5%' },
   },
   {
+    // Photo to follow: the card shows his initials until `image` is set.
+    id: 'mahad-aamir',
+    slug: 'mahad-aamir',
+    name: 'Mahad Aamir',
+    image: null,
+    subject: 'Physics',
+    objectPosition: '50% 50%',
+    portrait: { scale: 1, offsetX: 0, offsetY: 0, mirrored: false },
+    frame: { scale: 1.25, x: '0%', y: '25%' },
+  },
+  {
     id: 'm-ali-khan',
     slug: 'm-ali-khan',
     name: 'M. Ali Khan',
@@ -275,7 +286,7 @@ const roster: FacultyMember[] = [
     name: 'Rehan Rehman',
     image: cutout('mirrored/Rehan Rehman-mirrored.png'),
     sourceImage: '/faculty/Rehan Rehman.png',
-    subject: null,
+    subject: 'Psychology',
     objectPosition: '50% 50%',
     portrait: { scale: 1.08, offsetX: 0, offsetY: -20, mirrored: true },
     frame: { scale: 1.262, x: '2.8%', y: '25.6%' },
@@ -403,80 +414,120 @@ const roster: FacultyMember[] = [
   },
 ];
 
-/**
- * Display order copied from skh.com.pk (skh-demo `ROSTER_ORDER`), using Aark's ids.
- * SKH teachers who are not on Aark (Ahmed Khan, Nusrat Sarfaraz, Adil Azeem, Jaweria Amer,
- * Bilal Hasan, Muhammad Adeel, M. Mehdi Bhojani) are simply absent.
- */
-export const SKH_ROSTER_ORDER = [
-  'khurram-hussain',
-  'faizan-fazal',
-  'abid-ali-umang',
-  'fahad-asif',
-  'babar-hussain',
-  'ghazi-hassan',
-  'kashif-ismail',
-  'yousuf-panwala',
-  'adeel-jatoi',
-  'm-ali-khan',
-  'sami-khatri',
-  'zain-merchant',
-  'zafar-ali-khan',
-  'umer-soni',
-  'yahya-khan',
-  'jalal-azam',
-  'anees-masood',
-  'adeel-paperwala',
-  'ahmed-bawany',
-  'usama-rasheed',
-  'asif-farooq',
-  'saeed-surti',
-  'ali-hassan',
-  'saad-pancha',
-  'samiullah-pathan',
-] as const;
-
-/** skh.com.pk homepage strip (skh-demo `HOME_FACULTY_IDS`), in the same order. */
-export const HOME_FACULTY_IDS = [
-  'khurram-hussain',
-  'faizan-fazal',
-  'abid-ali-umang',
-  'babar-hussain',
-  'ghazi-hassan',
-  'yousuf-panwala',
-  'sami-khatri',
-  'umer-soni',
-] as const;
+export type FacultySection = {
+  id: string;
+  /** Heading shown above the group on /faculty; null renders the group without a heading. */
+  heading: string | null;
+  /** Teacher ids from the roster above, in display order. Each teacher appears exactly once. */
+  memberIds: string[];
+};
 
 /**
- * SKH roster order first. A teacher who is not on skh.com.pk goes straight after the last
- * SKH teacher of the same subject (alphabetically if several); with no matching subject,
- * at the end.
+ * Display order of the faculty page and homepage strip, as given by the client.
+ * To reorder teachers, move their id here; to add one, add them to the roster first.
+ * Within a section, teachers of the same subject sit next to each other (Additional
+ * Mathematics counts as Mathematics); faculty.test.ts enforces this.
  */
-export function sortFaculty(members: FacultyMember[]): FacultyMember[] {
-  const skhIndex = new Map<string, number>(SKH_ROSTER_ORDER.map((id, i) => [id, i]));
-  const lastOfSubject = new Map<string, number>();
-  for (const member of members) {
-    const i = skhIndex.get(member.id);
-    if (i !== undefined && member.subject) {
-      lastOfSubject.set(member.subject, Math.max(i, lastOfSubject.get(member.subject) ?? -1));
-    }
-  }
-  const rank = (member: FacultyMember) =>
-    skhIndex.get(member.id) ??
-    (member.subject && lastOfSubject.has(member.subject)
-      ? lastOfSubject.get(member.subject)! + 0.5
-      : SKH_ROSTER_ORDER.length);
-  return [...members].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+export const facultySections: FacultySection[] = [
+  {
+    id: 'o-level',
+    heading: 'O Level',
+    memberIds: [
+      // O2: Islamiyat, Pakistan Studies, Urdu
+      'khurram-hussain',
+      'faizan-fazal',
+      'abid-ali-umang',
+      'fahad-asif',
+      // O3 Science, Line 1: Physics, Chemistry, Biology, Computer Science (incl. ZM)
+      'babar-hussain',
+      'ghazi-hassan',
+      'umer-soni',
+      'zafar-ali-khan',
+      'zain-merchant',
+      // O3 Science, Line 2: Maths (incl. Additional Maths), English
+      'yousuf-panwala',
+      'adeel-jatoi',
+      'm-ali-khan',
+      'saad-pancha',
+      'jalal-azam',
+      'anees-masood',
+      // Commerce: Accounting, Business Studies, Economics
+      'adeel-paperwala',
+      'saeed-surti',
+      'asif-farooq',
+      'samiullah-pathan',
+    ],
+  },
+  {
+    id: 'a-level',
+    heading: 'A Level',
+    memberIds: [
+      // Science
+      'mahad-aamir',
+      'kashif-ismail',
+      'yahya-khan',
+      'rehan-rehman',
+      // After A Level science
+      'ahmed-bawany',
+      'ali-hassan',
+      'usama-rasheed',
+      'sami-khatri',
+    ],
+  },
+  {
+    id: 'more',
+    heading: null,
+    // No subject recorded yet: last line for now.
+    memberIds: ['faizan-ahmed-faiz', 'haisam-javed', 'kamran-ghulam', 'khurram-ghazali', 'rohail-ahmed'],
+  },
+];
+
+const rosterById = new Map(roster.map((member) => [member.id, member]));
+
+/** Each section with its teachers resolved, in display order. */
+export const facultyGroups = facultySections.map((section) => ({
+  ...section,
+  members: section.memberIds.map((id) => {
+    const member = rosterById.get(id);
+    if (!member) throw new Error(`facultySections lists unknown teacher id "${id}"`);
+    return member;
+  }),
+}));
+
+/** Every teacher in display order. */
+export const facultyMembers: FacultyMember[] = facultyGroups.flatMap((group) => group.members);
+
+export const FACULTY_PREVIEW_COUNT = 8;
+
+/** Homepage strip: the first teachers of the faculty page order. */
+export function featuredFaculty() {
+  return facultyMembers.slice(0, FACULTY_PREVIEW_COUNT);
 }
 
-export const facultyMembers: FacultyMember[] = sortFaculty(roster);
+/** Subject chip that matches teachers with no subject recorded. */
+export const OTHER_SUBJECTS_LABEL = 'Other verified subjects';
 
-export const FACULTY_PREVIEW_COUNT = HOME_FACULTY_IDS.length;
+/**
+ * Faculty groups narrowed to a subject chip and a search query, keeping display order.
+ * Groups left with no teachers are dropped, so their headings disappear too.
+ */
+export function filterFacultyGroups(subject: string, query: string) {
+  return facultyGroups
+    .map((group) => ({
+      ...group,
+      members: group.members.filter((member) => {
+        if (subject && (member.subject || OTHER_SUBJECTS_LABEL) !== subject) return false;
+        if (query && !matchesFacultyQuery(member, query)) return false;
+        return true;
+      }),
+    }))
+    .filter((group) => group.members.length > 0);
+}
 
-export function featuredFaculty() {
-  const byId = new Map(facultyMembers.map((member) => [member.id, member]));
-  return HOME_FACULTY_IDS.map((id) => byId.get(id)).filter((member): member is FacultyMember => Boolean(member));
+/** Roster entries missing from facultySections (kept for the order test). */
+export function unorderedFacultyIds() {
+  const placed = new Set(facultySections.flatMap((section) => section.memberIds));
+  return roster.filter((member) => !placed.has(member.id)).map((member) => member.id);
 }
 
 /** Subject chips in the order subjects first appear in the roster, as on skh.com.pk. */

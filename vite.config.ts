@@ -11,6 +11,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    // scripts/prerender.mjs reads dist/.vite/manifest.json to preload each page's chunk, then deletes it.
+    manifest: true,
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

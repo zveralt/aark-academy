@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Atom, BookOpen, BookOpenCheck, Calculator, Check, Cpu, Dna, FlaskConical, Landmark, Languages, MessageCircle, Search, Sparkles, TrendingUp } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
+import { whatsappHref } from '@/data/contact';
 import { PAPER_SUBJECTS, pastPapers, type PaperSession, type PaperSubjectTheme } from '@/data/pastPapers';
 import {
   HUB_LEVELS,
@@ -31,8 +32,6 @@ import { PaperViewerProvider } from './PaperViewer';
 const ALL_PAPERS = normalizePapers(pastPapers);
 /** First subject that has any papers (Mathematics today). */
 const DEFAULT_SUBJECT = PAPER_SUBJECTS.find((s) => ALL_PAPERS.some((p) => subjectIdOf(p) === s.id))?.id ?? PAPER_SUBJECTS[0].id;
-/** TODO: replace with the academy's WhatsApp link (https://wa.me/<number>). Contact page until then. */
-const WHATSAPP_HREF = '/contact';
 
 const SUBJECT_ICONS: Record<PaperSubjectTheme, typeof Calculator> = {
   maths: Calculator,
@@ -393,12 +392,14 @@ export function PaperHub() {
                 We’re adding {subjectName} papers here. Ask us for practice material in the meantime, or revise with the AI Tutor.
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link
-                  to={WHATSAPP_HREF}
+                <a
+                  href={whatsappHref(`Hi Aark, can you share ${levelLabel} ${subjectName} practice papers?`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-crimson-600 px-5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-crimson-700 ${focusRing}`}
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden /> Ask on WhatsApp
-                </Link>
+                </a>
                 <Link
                   to="/ai-tutor"
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-charcoal-900/15 px-5 text-[0.875rem] font-semibold text-charcoal-900 transition-colors hover:border-crimson/50 dark:border-white/15 dark:text-white ${focusRing}`}
