@@ -4,9 +4,9 @@ import { FacultyCard } from '@/components/faculty/FacultyCard';
 import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
 import {
-  facultyMembers,
   facultySubjects,
-  matchesFacultyQuery,
+  filterFacultyGroups,
+  OTHER_SUBJECTS_LABEL,
   type FacultyMember,
 } from '@/data/faculty';
 import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
@@ -37,13 +37,7 @@ export function FacultyPage() {
     };
   }, [active, requestClose]);
 
-  const filtered = useMemo(() => {
-    return facultyMembers.filter((member) => {
-      if (subject && (member.subject || 'Other verified subjects') !== subject) return false;
-      if (query && !matchesFacultyQuery(member, query)) return false;
-      return true;
-    });
-  }, [query, subject]);
+  const groups = useMemo(() => filterFacultyGroups(subject, query), [query, subject]);
 
   const chipInactive =
     'border border-charcoal-900/10 text-charcoal-600 [@media(hover:hover)]:hover:border-crimson/45 [@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,250,255,0.94))] [@media(hover:hover)]:hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-300 dark:[@media(hover:hover)]:hover:border-crimson/45 dark:[@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(25,31,42,0.96),rgba(17,24,39,0.96))] dark:[@media(hover:hover)]:hover:text-white [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:motion-safe:hover:shadow-[0_14px_30px_-20px_rgba(237,41,71,0.38)]';
@@ -85,7 +79,7 @@ export function FacultyPage() {
               >
                 All Faculty
               </button>
-              {[...subjects, 'Other verified subjects'].map((item) => (
+              {[...subjects, OTHER_SUBJECTS_LABEL].map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -99,7 +93,7 @@ export function FacultyPage() {
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {groups.length === 0 ? (
           <div className="mt-8 rounded-[1.25rem] border border-charcoal-900/10 px-6 py-10 dark:border-white/10">
             <h2 className="font-display text-2xl font-semibold text-charcoal-900 dark:text-white">No matching faculty</h2>
             <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">
@@ -108,20 +102,43 @@ export function FacultyPage() {
           </div>
         ) : (
           <div
-            className="mt-6 grid grid-cols-2 items-stretch gap-2.5 transition-[opacity] duration-300 sm:mt-8 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px]"
+            className="transition-[opacity] duration-300"
             style={{
               opacity: active ? 0.28 : 1,
               pointerEvents: active ? 'none' : 'auto',
             }}
           >
-            {filtered.map((member, i) => (
-              <FacultyCard
-                key={member.id}
-                member={member}
-                headingLevel="h2"
-                priority={i < 4}
-                onOpen={() => setActive(member)}
-              />
+            {groups.map((group, groupIndex) => (
+              <section
+                key={group.id}
+                aria-labelledby={group.heading ? `faculty-${group.id}` : undefined}
+                aria-label={group.heading ? undefined : 'More faculty'}
+                className="mt-8 sm:mt-12"
+              >
+                {group.heading && (
+                  <h2
+                    id={`faculty-${group.id}`}
+                    className="font-display text-2xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-3xl"
+                  >
+                    {group.heading}
+                  </h2>
+                )}
+                <div
+                  className={`grid grid-cols-2 items-stretch gap-2.5 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px] ${
+                    group.heading ? 'mt-4 sm:mt-6' : ''
+                  }`}
+                >
+                  {group.members.map((member, i) => (
+                    <FacultyCard
+                      key={member.id}
+                      member={member}
+                      headingLevel="h3"
+                      priority={groupIndex === 0 && i < 4}
+                      onOpen={() => setActive(member)}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         )}
