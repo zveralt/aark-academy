@@ -30,7 +30,7 @@ export const lmsCapabilities = [
   {
     capability: 'POST /user (Create User)',
     state: 'admin-required',
-    detail: 'Documented as Admin-only. Server uses LEARN360_ADMIN_TOKEN as Bearer. Duplicate accounts return error 116.',
+    detail: 'Documented as Admin-only. Server signs in with LEARN360_ADMIN_USERNAME/PASSWORD (or uses LEARN360_ADMIN_TOKEN) and sends the admin Bearer. Duplicate accounts return error 116.',
   },
   {
     capability: 'GET /category',
@@ -45,12 +45,12 @@ export const lmsCapabilities = [
   {
     capability: 'POST /v2/productvariant/user (Enrol)',
     state: 'admin-required',
-    detail: 'Documented as Admin-only. Body userID, productVariantID, optional expiresAt, allowedRanges=[].',
+    detail: 'Documented as Admin-only. Not called by the website: staff enrol students in Learn360 after fees are confirmed.',
   },
   {
     capability: 'Public portal handoff',
     state: 'implemented',
-    detail: 'Uses LEARN360_PORTAL_URL and accepts only https addresses. Lesson content, progress, assessments stay on Learn360.',
+    detail: 'Everyone signs in on Learn360 /account/login (same tab); Learn360 cannot accept a login from another site. Lesson content, progress, assessments stay on Learn360.',
   },
 ] as const;
 

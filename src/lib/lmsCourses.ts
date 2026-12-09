@@ -206,17 +206,17 @@ export function findCourseBySlug(courses: CatalogueCourse[], slug: string) {
   return courses.find((course) => course.slug === slug || course.courseId === slug);
 }
 
-export function portalRegisterHref(options: {
-  courseId?: string;
-  batchId?: string;
-  mode?: 'login' | 'register';
-}) {
+/**
+ * Link to the homepage signup form, pre-filled with the course level and the chosen batch
+ * (admissions see the batch in the registration and enrol the student after fees).
+ */
+export function signupHref(options: { qualification?: QualificationLevelId; courseTitle?: string; batchTitle?: string }) {
   const params = new URLSearchParams();
-  params.set('intent', 'enrol');
-  if (options.mode) params.set('mode', options.mode);
-  if (options.courseId) params.set('courseId', options.courseId);
-  if (options.batchId) params.set('batchId', options.batchId);
-  return `/student-portal?${params.toString()}`;
+  if (options.qualification && options.qualification !== 'other') params.set('level', options.qualification);
+  const batch = [options.courseTitle, options.batchTitle].filter(Boolean).join(' · ');
+  if (batch) params.set('batch', batch.slice(0, 80));
+  const query = params.toString();
+  return `/${query ? `?${query}` : ''}#register`;
 }
 
 /** Map legacy math-only query values to current level filters. */

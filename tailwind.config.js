@@ -85,8 +85,8 @@ export default {
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-        'fade-in': 'fade-in 0.8s ease forwards',
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 0.8s ease both',
         marquee: 'marquee 32s linear infinite',
         'fab-enter': 'fab-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fab-pulse': 'fab-pulse 3.2s ease-in-out infinite',

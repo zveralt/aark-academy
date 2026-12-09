@@ -4,24 +4,39 @@ import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { courseCategoryLinks, navLinks } from '@/data/content';
+import { LMS_LOGIN, SIGNUP_HREF } from '@/data/lms';
+import { useRegisterJump } from '@/components/fees/useRegisterJump';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onApply: () => void;
 };
 
-export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const jumpToSignup = useRegisterJump();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // A 16px marker at the very top of the page: once it leaves the viewport the page has scrolled.
+    // Watching it with IntersectionObserver avoids reading scrollY in a scroll handler, which forced
+    // a full-page layout on every scroll event while sections were animating (the main cause of jank).
+    const marker = document.createElement('div');
+    marker.setAttribute('aria-hidden', 'true');
+    marker.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:16px;pointer-events:none;visibility:hidden';
+    document.body.prepend(marker);
+    if (typeof IntersectionObserver === 'undefined') {
+      setScrolled(window.scrollY > 16);
+      return () => marker.remove();
+    }
+    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    io.observe(marker);
+    return () => {
+      io.disconnect();
+      marker.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -46,11 +61,11 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
+      className={`fixed inset-x-0 top-0 z-[60] pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
         open
           ? 'border-b border-charcoal-900/[0.07] bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900'
           : scrolled
-          ? 'border-b border-charcoal-900/[0.07] bg-offwhite/80 backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.06] dark:bg-charcoal-900/80'
+          ? 'border-b border-charcoal-900/[0.07] bg-offwhite/95 dark:border-white/[0.06] dark:bg-charcoal-900/95 lg:bg-offwhite/80 lg:backdrop-blur-xl lg:backdrop-saturate-150 lg:dark:bg-charcoal-900/80'
           : 'border-b border-transparent'
       }`}
     >
@@ -153,8 +168,15 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <Button type="button" onClick={onApply} className="hidden !h-10 sm:inline-flex">
-            Apply Now
+          <a
+            href={LMS_LOGIN}
+            className="hidden h-10 items-center px-2 text-[0.875rem] font-medium text-charcoal-700 transition-colors hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:text-white sm:inline-flex"
+          >
+            Log in
+          </a>
+
+          <Button type="button" onClick={() => jumpToSignup(SIGNUP_HREF)} className="hidden !h-10 sm:inline-flex">
+            Create account
           </Button>
 
           <button
@@ -169,19 +191,28 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
         </div>
       </nav>
 
+      {/* Dim the page behind the open mobile menu; tapping it closes the menu. */}
+      <div
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 -z-10 bg-charcoal-950/50 backdrop-blur-[2px] transition-opacity duration-500 ease-premium lg:hidden ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
       <div
         className={`grid transition-[grid-template-rows,opacity] duration-500 ease-premium lg:hidden ${
           open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
         }`}
       >
-        <div className="max-h-[min(32rem,calc(100dvh-5.5rem-env(safe-area-inset-top)))] overflow-y-auto overscroll-contain">
+        <div className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain">
           <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/[0.06]">
             {navLinks.map((link, i) => (
               <li key={link.href}>
                 <Link
                   to={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-4 font-display text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
+                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-3.5 font-display text-[1.375rem] sm:py-4 sm:text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
                 >
                   <span className="inline-flex w-6 shrink-0 items-center text-xs font-medium tabular-nums leading-none text-charcoal-400">
                     0{i + 1}
@@ -205,16 +236,19 @@ export function Navbar({ theme, onToggleTheme, onApply }: NavbarProps) {
                 )}
               </li>
             ))}
-            <li className="mt-6">
+            <li className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button
                 type="button"
                 className="w-full sm:w-auto"
                 onClick={() => {
                   setOpen(false);
-                  onApply();
+                  jumpToSignup(SIGNUP_HREF);
                 }}
               >
-                Apply Now
+                Create account
+              </Button>
+              <Button href={LMS_LOGIN} variant="outline" className="w-full sm:w-auto">
+                Log in
               </Button>
             </li>
           </ul>

@@ -1,43 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import type { StartCallConfig } from 'retell-client-js-sdk';
 import { TutorMessage } from '@/components/tutor/TutorMessage';
+import { tutorRequest, type Qualification } from '@/lib/tutorClient';
 
-type Topic = { id: string; name: string; summary: string };
-type Qualification = {
-  id: string;
-  name: string;
-  shortName: string;
-  syllabusCode: string;
-  chat: boolean;
-  voice: boolean;
-  knowledgeBase: boolean;
-  topics: Topic[];
-};
 type ChatMessage = { id: string; role: 'tutor' | 'student'; content: string };
 type VoicePhase = 'idle' | 'connecting' | 'listening' | 'speaking' | 'disconnected' | 'error';
-
-async function tutorRequest(body?: Record<string, unknown>, method: 'GET' | 'POST' = 'POST') {
-  const response = await fetch('/api/tutor', {
-    method,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = (await response.json().catch(() => null)) as {
-    error?: string;
-    configured?: boolean;
-    qualifications?: Qualification[];
-    session?: string;
-    qualification?: string;
-    topic?: string;
-    messages?: { role: 'tutor' | 'student'; content: string }[];
-    callId?: string;
-    accessToken?: string;
-    transport?: 'gateway' | 'livekit';
-    iceServers?: StartCallConfig['iceServers'];
-  } | null;
-  if (!response.ok) throw new Error(data?.error || 'The tutor request failed.');
-  return data;
-}
 
 export function AiTutorPage() {
   const [qualifications, setQualifications] = useState<Qualification[]>([]);
@@ -209,7 +175,7 @@ export function AiTutorPage() {
             Choose the Cambridge mathematics course, then a topic. Text and voice each use that course’s own tutor.
           </p>
 
-          <p className="label-caps mt-8 text-charcoal-400">Qualification</p>
+          <p className="label-caps mt-8 text-charcoal-600 dark:text-charcoal-400">Qualification</p>
           <div className="mt-3 grid gap-2">
             {qualifications.map((item) => (
               <button
@@ -224,7 +190,7 @@ export function AiTutorPage() {
                 }`}
               >
                 <span className="block font-display text-lg font-semibold tracking-[-0.02em]">{item.shortName}</span>
-                <span className="mt-1 block text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">Syllabus {item.syllabusCode}</span>
+                <span className="mt-1 block text-[0.8125rem] text-charcoal-600 dark:text-charcoal-400">Syllabus {item.syllabusCode}</span>
               </button>
             ))}
           </div>
@@ -253,22 +219,22 @@ export function AiTutorPage() {
               </span>
             </span>
           </div>
-          {topic && <p className="mt-3 caption text-charcoal-500 dark:text-charcoal-400">{topic.summary}</p>}
+          {topic && <p className="mt-3 caption text-charcoal-600 dark:text-charcoal-400">{topic.summary}</p>}
 
           <dl className="mt-6 border-t border-charcoal-900/10 dark:border-white/10">
             <div className="flex items-center justify-between border-b border-charcoal-900/10 py-3 dark:border-white/10">
-              <dt className="label-caps text-charcoal-400">Text</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Text</dt>
               <dd className="text-[0.875rem] font-medium">{session ? 'In session' : qualification?.chat ? 'Ready' : 'Not configured'}</dd>
             </div>
             <div className="flex items-center justify-between border-b border-charcoal-900/10 py-3 dark:border-white/10">
-              <dt className="label-caps text-charcoal-400">Voice</dt>
+              <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Voice</dt>
               <dd className="text-[0.875rem] font-medium">{qualification?.voice ? voiceLabel : 'Not configured'}</dd>
             </div>
           </dl>
 
           <div className="mt-6 flex flex-col gap-3">
             {!session ? (
-              <button type="button" onClick={startSession} disabled={!ready || !qualification?.chat || !topic || thinking} className="h-12 rounded-full bg-crimson px-6 text-[0.875rem] font-medium text-white disabled:opacity-50">
+              <button type="button" onClick={startSession} disabled={!ready || !qualification?.chat || !topic || thinking} className="h-12 rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white disabled:opacity-50">
                 {thinking ? 'Starting…' : 'Start text session'}
               </button>
             ) : (
@@ -292,7 +258,7 @@ export function AiTutorPage() {
 
         <section className="flex min-h-[32rem] flex-col rounded-[1.5rem] border border-charcoal-900/10 bg-white dark:border-white/10 dark:bg-charcoal-800/50 lg:col-span-8">
           <div className="border-b border-charcoal-900/10 px-5 py-4 dark:border-white/10 sm:px-8">
-            <p className="label-caps text-charcoal-400">This session</p>
+            <p className="label-caps text-charcoal-600 dark:text-charcoal-400">This session</p>
             <p className="mt-1 font-display text-lg font-semibold text-charcoal-900 dark:text-white">
               {sessionLabel || 'No session yet'}
             </p>
@@ -342,7 +308,7 @@ export function AiTutorPage() {
                 placeholder={session ? 'Ask a question' : 'Start a session to write'}
                 className="min-h-14 flex-1 resize-none rounded-2xl border border-charcoal-900/10 bg-offwhite px-4 py-3 text-[0.9375rem] text-charcoal-900 outline-none focus:border-crimson disabled:opacity-60 dark:border-white/10 dark:bg-charcoal-900 dark:text-white"
               />
-              <button type="submit" disabled={!session || thinking || !draft.trim()} className="h-12 shrink-0 rounded-full bg-crimson px-5 text-[0.875rem] font-medium text-white disabled:opacity-50">
+              <button type="submit" disabled={!session || thinking || !draft.trim()} className="h-12 shrink-0 rounded-full bg-crimson-600 px-5 text-[0.875rem] font-medium text-white disabled:opacity-50">
                 Send
               </button>
             </div>

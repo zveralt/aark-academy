@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { navLinks, programs } from '@/data/content';
+import { LMS_LOGIN } from '@/data/lms';
 
 const socials = [
-  { icon: Facebook, label: 'Facebook', href: '#' },
-  { icon: Instagram, label: 'Instagram', href: '#' },
-  { icon: Linkedin, label: 'LinkedIn', href: '#' },
-  { icon: Youtube, label: 'YouTube', href: '#' },
+  // TODO: add real profile URLs; icons with an empty href are not rendered.
+  { icon: Facebook, label: 'Facebook', href: '' },
+  { icon: Instagram, label: 'Instagram', href: '' },
+  { icon: Linkedin, label: 'LinkedIn', href: '' },
+  { icon: Youtube, label: 'YouTube', href: '' },
 ];
 
 const contact = [
@@ -17,11 +19,11 @@ const contact = [
 ];
 
 const linkCls =
-  'link-underline text-[0.9375rem] text-charcoal-600 transition-colors duration-300 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white';
+  'link-underline tap-target text-[0.9375rem] text-charcoal-600 transition-colors duration-300 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white';
 
 function ColumnTitle({ children }: { children: string }) {
   return (
-    <h4 className="label-caps text-charcoal-500 dark:text-charcoal-400">
+    <h4 className="label-caps text-charcoal-600 dark:text-charcoal-400">
       {children}
     </h4>
   );
@@ -60,7 +62,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-4 lg:py-20">
           <div>
             <ColumnTitle>Navigate</ColumnTitle>
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-6 space-y-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className={linkCls}>
@@ -73,7 +75,7 @@ export function Footer() {
 
           <div>
             <ColumnTitle>Programs</ColumnTitle>
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-6 space-y-4">
               {programs.map((p) => (
                 <li key={p.title}>
                   <Link to={p.href} className={linkCls}>
@@ -99,41 +101,41 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <ColumnTitle>Connect</ColumnTitle>
             <div className="mt-6 flex gap-2.5">
-              {socials.map(({ icon: Icon, label, href }) => (
+              {socials.filter((s) => s.href).map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-300"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-300"
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </a>
               ))}
             </div>
-            <Link to="/student-portal" className={`${linkCls} mt-7 inline-block font-semibold text-charcoal-900 dark:text-white`}>
-              Student Portal
-            </Link>
-            <Link to="/ai-tutor" className={`${linkCls} mt-3 inline-block font-semibold text-charcoal-900 dark:text-white`}>
-              AI Tutor
-            </Link>
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-4">
+              <a href={LMS_LOGIN} className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
+                Log in to Learn360
+              </a>
+              <Link to="/ai-tutor" className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
+                AI Tutor
+              </Link>
+            </div>
           </div>
         </div>
       </div>
 
       <div
         aria-hidden
-        className="pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-charcoal-900/[0.04] dark:text-white/[0.04]"
-      >
-        Aark
-      </div>
+        className="footer-watermark pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-charcoal-900/[0.04] dark:text-white/[0.04]"
+      />
 
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 py-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
-        <p>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="group inline-flex items-center gap-2 font-semibold text-charcoal-600 transition-colors hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white"
+          className="group -my-2 inline-flex min-h-11 items-center gap-2 font-semibold text-charcoal-600 transition-colors hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white"
         >
           Back to top
           <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

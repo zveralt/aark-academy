@@ -27,11 +27,11 @@ export function TrustIndicators() {
             data-spot
             className={`group relative border-charcoal-900/10 py-8 dark:border-white/[0.07] sm:px-8 lg:py-10 ${cellBorders[i]}`}
           >
-            <p className="text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson">0{i + 1}</p>
+            <p className="text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson-600 dark:text-crimson-400">0{i + 1}</p>
             <p className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-charcoal-900 dark:text-white">
               {title}
             </p>
-            <p className="mt-1 text-sm text-charcoal-500 dark:text-charcoal-400">{sub}</p>
+            <p className="mt-1 text-sm text-charcoal-600 dark:text-charcoal-400">{sub}</p>
           </div>
         ))}
       </Reveal>

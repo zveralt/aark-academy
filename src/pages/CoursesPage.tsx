@@ -148,7 +148,7 @@ export function CoursesPage() {
               onClick={() => updateParam('subject', '')}
               className={`${filterChipBase} ${
                 !subjectFilter
-                  ? 'border border-crimson/30 bg-crimson/5 text-crimson'
+                  ? 'border border-crimson/30 bg-crimson/5 text-crimson-700 dark:text-crimson-400'
                   : 'border border-charcoal-900/10 text-charcoal-600 dark:border-white/10 dark:text-charcoal-300'
               }`}
             >
@@ -161,7 +161,7 @@ export function CoursesPage() {
                 onClick={() => updateParam('subject', subject)}
                 className={`${filterChipBase} ${
                   subjectFilter.toLowerCase() === subject.toLowerCase()
-                    ? 'border border-crimson/30 bg-crimson/5 text-crimson'
+                    ? 'border border-crimson/30 bg-crimson/5 text-crimson-700 dark:text-crimson-400'
                     : 'border border-charcoal-900/10 text-charcoal-600 dark:border-white/10 dark:text-charcoal-300'
                 }`}
               >
@@ -204,7 +204,7 @@ export function CoursesPage() {
         {!loading && !error && filtered.length === 0 && (
           <div className="mt-16 rounded-[1.25rem] border border-charcoal-900/10 px-6 py-10 dark:border-white/10">
             <h2 className="font-display text-2xl font-semibold text-charcoal-900 dark:text-white">No matching courses</h2>
-            <p className="mt-3 max-w-2xl body-copy text-charcoal-500 dark:text-charcoal-400">
+            <p className="mt-3 max-w-2xl body-copy text-charcoal-600 dark:text-charcoal-400">
               Learn360 did not return courses for this filter. Try clearing session, level or subject filters, or check back when new batches are published.
             </p>
           </div>
@@ -218,14 +218,14 @@ export function CoursesPage() {
               return (
                 <section key={level.id} id={level.id}>
                   <div className="max-w-2xl">
-                    <p className="label-caps text-crimson">{level.shortLabel}</p>
+                    <p className="label-caps text-crimson-600 dark:text-crimson-400">{level.shortLabel}</p>
                     <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-4xl">
                       {level.label}
                     </h2>
-                    <p className="mt-3 body-copy text-charcoal-500 dark:text-charcoal-400">{level.summary}</p>
+                    <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">{level.summary}</p>
                   </div>
                   {items.length === 0 ? (
-                    <p className="mt-8 rounded-2xl border border-dashed border-charcoal-900/15 px-5 py-6 text-[0.9375rem] text-charcoal-500 dark:border-white/15 dark:text-charcoal-400">
+                    <p className="mt-8 rounded-2xl border border-dashed border-charcoal-900/15 px-5 py-6 text-[0.9375rem] text-charcoal-600 dark:border-white/15 dark:text-charcoal-400">
                       No live Learn360 batches are published for {level.label} yet.
                     </p>
                   ) : (
@@ -246,11 +246,11 @@ export function CoursesPage() {
             {filtered.some((course) => course.qualification === 'other') && !levelFilter && (
               <section>
                 <div className="max-w-2xl">
-                  <p className="label-caps text-crimson">Learn360</p>
+                  <p className="label-caps text-crimson-600 dark:text-crimson-400">Learn360</p>
                   <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-4xl">
                     Other programmes
                   </h2>
-                  <p className="mt-3 body-copy text-charcoal-500 dark:text-charcoal-400">
+                  <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">
                     Courses published in Learn360 that are not yet mapped to a Cambridge O Level, IGCSE or AS & A Level label.
                   </p>
                 </div>

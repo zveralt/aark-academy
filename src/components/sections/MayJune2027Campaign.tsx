@@ -19,7 +19,7 @@ export function MayJune2027Campaign() {
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson" />
-                <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/85">
+                <span className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-white/85">
                   Cambridge examination session · May/June 2027
                 </span>
               </div>
@@ -41,7 +41,7 @@ export function MayJune2027Campaign() {
               </Button>
               <Link
                 to="/courses"
-                className="group inline-flex items-center justify-center gap-2 self-center text-[0.875rem] font-medium text-white/70 transition-colors hover:text-white"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 self-center text-[0.875rem] font-medium text-white/70 transition-colors hover:text-white"
               >
                 Browse all programmes
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-premium group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -1,3 +1,33 @@
+/* Self-hosted, latin-subset fonts (public/fonts). DM Sans + Plus Jakarta are variable; preloaded in index.html. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -83,11 +113,11 @@
     @apply text-[0.8125rem] font-normal leading-[1.55];
   }
   .label-caps {
-    @apply text-[0.6875rem] font-semibold uppercase leading-[1.45] tracking-[0.18em];
+    @apply text-[0.75rem] font-semibold uppercase leading-[1.45] tracking-[0.18em];
   }
 
   .eyebrow {
-    @apply label-caps inline-flex items-center gap-3 text-charcoal-500 dark:text-charcoal-400;
+    @apply label-caps inline-flex items-center gap-3 text-charcoal-600 dark:text-charcoal-400;
   }
   .eyebrow::before {
     content: '';
@@ -104,7 +134,7 @@
   }
 
   .lede {
-    @apply text-lede text-charcoal-500 dark:text-charcoal-300;
+    @apply text-lede text-charcoal-600 dark:text-charcoal-300;
   }
 
   .hairline {
@@ -112,7 +142,7 @@
   }
 
   .img-zoom {
-    @apply transition-transform duration-[1200ms] ease-premium will-change-transform;
+    @apply transition-transform duration-[1200ms] ease-premium;
   }
   .group:hover .img-zoom {
     transform: scale(1.045);
@@ -131,7 +161,7 @@
     transition:
       border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background-color 0.35s ease;
   }
 
@@ -313,6 +343,17 @@
   .group:hover .link-underline::after {
     @apply origin-left scale-x-100;
   }
+
+  /* Enlarges a small inline link's touch area to ~40px without moving its
+     text or underline. Uses ::before because link-underline owns ::after. */
+  .tap-target {
+    @apply relative;
+  }
+  .tap-target::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
 }
 
 @layer components {
@@ -357,13 +398,22 @@
     background: radial-gradient(ellipse 60% 45% at 85% 0%, rgba(237, 41, 71, 0.1), transparent 70%),
       radial-gradient(ellipse 50% 40% at 0% 100%, rgba(255, 255, 255, 0.025), transparent 70%);
   }
-  .cursor-mask {
-    -webkit-mask-image: radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y), #000, transparent 75%);
-    mask-image: radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y), #000, transparent 75%);
+  /* Cursor spotlight + glow: fixed-size layers moved with transform (compositor), not full-viewport repaints.
+     The lit grid's background is offset by the layer position so its lines stay on the page grid. */
+  .cursor-mask.aark-grid-lit {
+    width: 400px;
+    height: 400px;
+    transform: translate3d(calc(var(--mouse-x) - 200px), calc(var(--mouse-y) - 200px), 0);
+    background-position: calc((var(--stage-w, 100vw) - 80px) / 2 - var(--mouse-x) + 200px) calc(200px - var(--mouse-y));
+    -webkit-mask-image: radial-gradient(circle 200px at center, #000, transparent 75%);
+    mask-image: radial-gradient(circle 200px at center, #000, transparent 75%);
   }
   .cursor-glow {
-    background: radial-gradient(circle 120px at var(--mouse-x) var(--mouse-y), var(--glow-core), transparent 80%),
-      radial-gradient(circle 320px at var(--mouse-x) var(--mouse-y), var(--glow), transparent 75%);
+    width: 640px;
+    height: 640px;
+    transform: translate3d(calc(var(--mouse-x) - 320px), calc(var(--mouse-y) - 320px), 0);
+    background: radial-gradient(circle 120px at center, var(--glow-core), transparent 80%),
+      radial-gradient(circle 320px at center, var(--glow), transparent 75%);
   }
   .grid-stage:not([data-active]) .cursor-mask,
   .grid-stage:not([data-active]) .cursor-glow {
@@ -490,6 +540,185 @@
   }
 }
 
+/* ---------- How to join: step art (transform/opacity only; plays once via .is-on) ---------- */
+.jn-art .jn-grow,
+.jn-art .jn-pop,
+.jn-art .jn-rise {
+  opacity: 0;
+}
+.jn-art .jn-grow {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.jn-art .jn-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.jn-art.is-on .jn-grow {
+  animation: jn-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base, 0s) + var(--d, 0s)) both;
+}
+.jn-art.is-on .jn-pop {
+  animation: jn-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base, 0s) + var(--d, 0s)) both;
+}
+.jn-art.is-on .jn-rise {
+  animation: jn-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base, 0s) + var(--d, 0s)) both;
+}
+.jn-art.is-on .jn-blink {
+  animation: jn-blink 1.4s ease-in-out calc(var(--base, 0s) + var(--d, 0s)) infinite;
+}
+@keyframes jn-grow {
+  from { opacity: 1; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes jn-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes jn-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jn-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ---------- Admission pass stamp (re-keyed on Draft → Ready → Sent) ---------- */
+.pass-stamp {
+  transform: rotate(-8deg);
+  animation: pass-stamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pass-stamp {
+  from { opacity: 0; transform: rotate(-8deg) scale(1.25); }
+  to { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+/* ---------- Syllabus explorer: panel / accordion entrance (transform + opacity) ---------- */
+.syl-in {
+  animation: syl-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes syl-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.syl-dots {
+  background-image: radial-gradient(rgb(48 59 69 / 0.14) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 75%);
+}
+.dark .syl-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
+}
+.syl-pill {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.syl-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+/* Grid entry: cards fade + rise with a stagger, once. */
+.syl-grid .syl-li {
+  opacity: 0;
+}
+.syl-grid.is-on .syl-li {
+  animation: syl-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 60ms) both;
+}
+/* Topic card: lift, pointer-following glow (mouse + motion-OK only). */
+.syl-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, opacity 0.3s ease;
+}
+.syl-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(237 41 71 / 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .syl-card:hover {
+    transform: translateY(-3px);
+  }
+  .syl-card:hover::before {
+    opacity: 1;
+  }
+}
+/* Accordion: 0fr → 1fr height animation; hidden content leaves the tab order + a11y tree. */
+.syl-acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.syl-acc[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.syl-acc-inner {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s linear 0.35s;
+}
+.syl-acc[data-open='true'] .syl-acc-inner {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease 0.05s, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .syl-grid .syl-li {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+/* ---------- Parent dashboard chart: bars grow once (transform only) ---------- */
+.pd-chart .pd-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.pd-chart .pd-label {
+  opacity: 0;
+}
+.pd-chart.is-on .pd-bar {
+  animation: pd-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 70ms) both;
+}
+.pd-chart.is-on .pd-label {
+  animation: syl-in 0.4s ease calc(0.45s + var(--i, 0) * 70ms) both;
+}
+@keyframes pd-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.pd-ring {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pd-hw {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.pd-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pd-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pd-pulse 1.8s ease-out infinite;
+}
+@keyframes pd-pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---------- Past Paper Hub ---------- */
+.tab-fade {
+  animation: syl-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -499,6 +728,23 @@
     transform: none;
     transition: none;
   }
+  .jn-art * {
+    animation-delay: 0s !important;
+  }
+  .pd-ring,
+  .pd-hw,
+  .pd-card {
+    transition: none !important;
+  }
+  .pd-pulse::after {
+    display: none;
+  }
+  .pd-chart .pd-bar,
+  .pd-chart .pd-label {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
   *,
   *::before,
   *::after {
@@ -507,3 +753,216 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Syllabus explorer scrollbars: slim pill thumb, invisible track, accent on hover. */
+.syl-chips,
+.syl-scroll {
+  --syl-thumb: rgb(48 59 69 / 0.22);
+  --syl-thumb-hover: rgb(237 41 71 / 0.75);
+  scrollbar-width: thin;
+  scrollbar-color: var(--syl-thumb) transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.dark .syl-chips,
+.dark .syl-scroll {
+  --syl-thumb: rgb(255 255 255 / 0.18);
+}
+.syl-chips:hover,
+.syl-chips:focus-within,
+.syl-scroll:hover,
+.syl-scroll:focus-within {
+  scrollbar-color: var(--syl-thumb-hover) transparent;
+}
+.syl-chips::-webkit-scrollbar,
+.syl-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.syl-chips::-webkit-scrollbar-track,
+.syl-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px;
+}
+/* The transparent border insets the thumb, so it reads as a 4px pill with a generous hit area. */
+.syl-chips::-webkit-scrollbar-thumb,
+.syl-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--syl-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+}
+.syl-chips:hover::-webkit-scrollbar-thumb,
+.syl-chips:focus-within::-webkit-scrollbar-thumb,
+.syl-scroll:hover::-webkit-scrollbar-thumb,
+.syl-scroll:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--syl-thumb-hover);
+}
+.syl-chips::-webkit-scrollbar-corner,
+.syl-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.syl-art {
+  animation: syl-art 0.5s ease both;
+}
+@keyframes syl-art {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Past Paper Hub: year timeline ----------
+   Dot and rail share one 24px row: the dot is flex-centred in it and the rail sits at top:50% of the
+   same row, so their centres always match. Size never changes; the active dot scales via transform
+   and glows via box-shadow (neither affects layout). */
+.yt-row {
+  position: relative;
+  display: flex;
+  height: 24px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.yt-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 1px dashed rgb(48 59 69 / 0.3);
+  pointer-events: none;
+}
+.dark .yt-row::before {
+  border-top-color: rgb(255 255 255 / 0.25);
+}
+.yt-item:first-child .yt-row::before {
+  left: 50%;
+}
+.yt-item:last-child .yt-row::before {
+  right: 50%;
+}
+.yt-item:only-child .yt-row::before {
+  display: none;
+}
+.yt-dot {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 9999px;
+  border: 2px solid rgb(48 59 69 / 0.4);
+  background: #fff;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.dark .yt-dot {
+  border-color: rgb(255 255 255 / 0.4);
+  background: theme('colors.charcoal.900');
+}
+.yt-item:hover .yt-dot,
+.yt-item:focus-visible .yt-dot {
+  border-color: theme('colors.crimson.600');
+  transform: scale(1.1);
+}
+.yt-dot.is-active,
+.dark .yt-dot.is-active {
+  border-color: theme('colors.crimson.600');
+  background: theme('colors.crimson.600');
+  transform: scale(1.3);
+  box-shadow: 0 0 0 4px rgb(237 41 71 / 0.18), 0 0 16px 3px rgb(237 41 71 / 0.45);
+}
+
+/* LazySection placeholder: reserves the measured section height until the chunk renders. */
+.lazy-ph {
+  min-height: var(--ph-sm);
+}
+@media (min-width: 1024px) {
+  .lazy-ph {
+    min-height: var(--ph-lg);
+  }
+}
+
+/* ---------- Runtime smoothness (Phase 3) ---------- */
+/* AI Tutor button ring: transform + opacity on a pseudo-element (was an infinite box-shadow animation). */
+.fab-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(70, 120, 204, 0.35);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fab-ring::after {
+    animation: fab-ring 3.2s ease-in-out infinite;
+  }
+}
+@keyframes fab-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12, 1.4); opacity: 0; }
+}
+
+/* Off-screen sections (toggled by LazySection) and hidden tabs pause their looping animations. */
+.loops-paused *,
+.loops-paused *::before,
+.loops-paused *::after,
+.tab-hidden *,
+.tab-hidden *::before,
+.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Loaded below-the-fold sections skip rendering work while far off-screen. */
+.lazy-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--ph-sm);
+}
+@media (min-width: 1024px) {
+  .lazy-cv {
+    contain-intrinsic-size: auto var(--ph-lg);
+  }
+}
+
+/* Low-end devices / reduced motion (`lite` set in index.html): static fallback for the costly effects. */
+.lite *,
+.lite *::before,
+.lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.lite .blur-3xl {
+  --tw-blur: blur(32px);
+}
+.lite .cursor-mask,
+.lite .cursor-glow {
+  display: none;
+}
+
+/* Decorative footer wordmark (CSS content: not read out or audited as text). */
+.footer-watermark::before {
+  content: 'Aark';
+}
+
+/* ---------- Pathway finder: step / result entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-in {
+    animation: pf-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes pf-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Past paper viewer: open animation ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pv-backdrop { animation: pv-fade 0.25s ease-out both; }
+  .pv-panel { animation: pv-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pv-sheet { animation: pv-float 1.6s ease-in-out infinite alternate; }
+}
+@keyframes pv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pv-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes pv-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(1deg); } }

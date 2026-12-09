@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { summaryFromParams } from '@/lib/pathwayFinder';
 import { Button } from '@/components/ui/Button';
 import { LightSelectField } from '@/components/ui/SelectField';
 import { programs } from '@/data/content';
@@ -31,7 +32,7 @@ export function InquiryForm() {
   const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState<InquiryTopic>(initialTopic);
   const [program, setProgram] = useState(initialProgram);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(() => summaryFromParams(params));
   const [company, setCompany] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
@@ -72,7 +73,7 @@ export function InquiryForm() {
   if (status === 'success') {
     return (
       <div className="rounded-[1.25rem] border border-charcoal-900/10 bg-white px-6 py-10 dark:border-white/10 dark:bg-charcoal-800/60 sm:px-10" role="status">
-        <p className="label-caps text-crimson">Inquiry received</p>
+        <p className="label-caps text-crimson-600 dark:text-crimson-400">Inquiry received</p>
         <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white">
           Thank you. We have your message.
         </h2>
@@ -99,7 +100,7 @@ export function InquiryForm() {
           <input className={fieldClass} name="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </label>
         <label className="block text-[0.875rem] font-medium text-charcoal-900 dark:text-white">
-          Phone <span className="font-normal text-charcoal-400">(optional)</span>
+          Phone <span className="font-normal text-charcoal-600 dark:text-charcoal-400">(optional)</span>
           <input className={fieldClass} name="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </label>
         <LightSelectField

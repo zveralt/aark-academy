@@ -1,0 +1,6 @@
+# TODO: switch to the production domain once it is live (also in sitemap.xml and index.html).
+User-agent: *
+Allow: /
+Disallow: /student-portal
+
+Sitemap: https://project-livid-five-85.vercel.app/sitemap.xml
