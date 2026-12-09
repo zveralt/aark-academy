@@ -915,16 +915,8 @@
   animation-play-state: paused !important;
 }
 
-/* Loaded below-the-fold sections skip rendering work while far off-screen. */
-.lazy-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto var(--ph-sm);
-}
-@media (min-width: 1024px) {
-  .lazy-cv {
-    contain-intrinsic-size: auto var(--ph-lg);
-  }
-}
+/* No content-visibility on loaded sections: it made each one lay out for the first time
+   mid-scroll, which caused jank. Sections are built ahead of the visitor instead (lazySections.ts). */
 
 /* Low-end devices / reduced motion (`lite` set in index.html): static fallback for the costly effects. */
 .lite *,

@@ -50,7 +50,7 @@ export function HomePage() {
       <LazySection component={PathwayFinder} height={H.PathwayFinder} />
       <LazySection component={MayJune2027Campaign} height={H.MayJune2027Campaign} />
       <LazySection component={LearningEcosystem} height={H.LearningEcosystem} />
-      <LazySection component={Faculty} height={H.Faculty} cv={false} />
+      <LazySection component={Faculty} height={H.Faculty} />
       <LazySection component={ParentDashboard} height={H.ParentDashboard} />
       <LazySection component={HowToJoin} height={H.HowToJoin} />
       <LazySection component={FeesTimetable} height={H.FeesTimetable} />
