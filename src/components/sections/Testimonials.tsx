@@ -1,100 +1,100 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
-import { testimonials } from '@/data/testimonials';
+import { PlaceholderChip } from '@/components/ui/Placeholder';
+import { testimonials, type Testimonial } from '@/data/testimonials';
+
+function initials(name: string) {
+  const words = name.replace(/[[\]().]/g, '').split(/\s+/).filter((w) => w && !/^(mr|mrs|ms)$/i.test(w));
+  return (words.slice(0, 2).map((w) => w[0]).join('') || '·').toUpperCase();
+}
+
+/** Grid placement: one featured card, then the rest around it. */
+function spanFor(i: number, total: number) {
+  if (i === 0) return 'md:col-span-2 lg:col-span-7 lg:row-span-2';
+  if (i <= 2) return 'lg:col-span-5';
+  return total - 3 === 1 ? 'md:col-span-2 lg:col-span-12' : total - 3 === 2 ? 'lg:col-span-6' : 'lg:col-span-4';
+}
+
+function Card({ t, featured }: { t: Testimonial; featured: boolean }) {
+  const shell = featured
+    ? 'quote-feature text-white'
+    : 'border border-charcoal-900/10 bg-white text-charcoal-900 shadow-[0_24px_60px_-40px_rgba(16,20,24,0.35)] dark:border-white/[0.08] dark:bg-charcoal-800/50 dark:text-white';
+  return (
+    <figure
+      className={`relative flex h-full flex-col rounded-[1.5rem] p-6 sm:p-8 ${featured ? 'lg:p-12' : ''} ${shell} ${
+        t.placeholder ? '!border-2 !border-dashed !border-crimson-600/70' : ''
+      }`}
+    >
+      {t.placeholder && <PlaceholderChip className="absolute -top-2.5 right-6" />}
+      <div className="flex items-start justify-between gap-4">
+        <span aria-hidden className={`select-none font-serif leading-[0.7] text-crimson ${featured ? 'text-[5.5rem]' : 'text-[3.5rem]'}`}>
+          &ldquo;
+        </span>
+        {t.grade && (
+          <span
+            className={`inline-flex items-baseline gap-1.5 rounded-full px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] ${
+              featured ? 'border border-white/15 bg-white/[0.06] text-white/80' : 'bg-crimson/[0.08] text-crimson-700 dark:bg-crimson/15 dark:text-crimson-300'
+            }`}
+          >
+            Grade
+            <span className="accent-serif text-[1.125rem] normal-case tracking-normal text-crimson">{t.grade}</span>
+          </span>
+        )}
+      </div>
+      <blockquote
+        className={`mt-4 flex-1 accent-serif leading-[1.35] [text-wrap:pretty] ${
+          featured ? 'text-[clamp(1.375rem,2.6vw,2.15rem)] text-white' : 'text-[1.1875rem] text-charcoal-900 dark:text-[#EDEDF0]'
+        }`}
+      >
+        {t.quote}
+      </blockquote>
+      <figcaption
+        className={`mt-8 flex items-center gap-3.5 border-t pt-5 ${featured ? 'border-white/10' : 'border-charcoal-900/10 dark:border-white/10'}`}
+      >
+        <span
+          aria-hidden
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] font-display text-[0.8125rem] font-bold text-white shadow-[0_8px_20px_-8px_rgba(237,41,71,0.7)]"
+        >
+          {initials(t.name)}
+        </span>
+        <span className="min-w-0">
+          <span className={`block text-[0.9375rem] font-semibold ${featured ? 'text-white' : ''}`}>{t.name}</span>
+          <span className={`block text-[0.8125rem] ${featured ? 'text-white/60' : 'text-charcoal-600 dark:text-charcoal-400'}`}>{t.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function Testimonials() {
-  const [index, setIndex] = useState(0);
-  const t = testimonials[index];
-  const go = (dir: number) =>
-    setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
-
-  // Hidden until real, consented testimonials are added to src/data/testimonials.ts.
+  // Renders while src/data/testimonials.ts has entries; placeholder cards carry the PLACEHOLDER chip.
   if (testimonials.length === 0) return null;
 
-  const navBtn =
-    'grid h-12 w-12 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-700 transition-colors duration-300 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-200 dark:hover:border-crimson dark:hover:text-white';
-
   return (
-    <section className="section-y">
+    <section className="section-y" aria-labelledby="testimonials-title">
       <div className="container-x">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="flex flex-col lg:col-span-4">
-            <span className="eyebrow">Student Voices</span>
-            <h2 className="h-section mt-6 !text-4xl sm:!text-5xl">
-              Experiences from our{' '}
-              <span className="accent-serif text-crimson">learners.</span>
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="eyebrow">Student voices</span>
+            <h2 id="testimonials-title" className="h-section mt-6 !text-4xl sm:!text-5xl">
+              Results, in our students’{' '}
+              <span className="accent-serif text-crimson">own words.</span>
             </h2>
+          </div>
+          <p className="max-w-sm text-[0.9375rem] leading-relaxed text-charcoal-600 dark:text-charcoal-400">
+            O Level and A Level students and parents on live classes with Aark.
+          </p>
+        </Reveal>
 
-            <div className="mt-10 flex items-center gap-3 lg:mt-auto">
-              <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className={navBtn}>
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className={navBtn}>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <span className="ml-3 text-[0.8125rem] font-medium tabular-nums tracking-[0.04em] text-charcoal-600 dark:text-charcoal-400">
-                <span className="text-charcoal-900 dark:text-white">0{index + 1}</span> / 0
-                {testimonials.length}
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal className="lg:col-span-8" delay={100}>
-            <figure
-              data-spot
-              className="relative rounded-[1.15rem] border border-charcoal-900/10 bg-white p-5 dark:border-white/[0.08] dark:bg-charcoal-800/50 sm:rounded-[1.25rem] sm:p-12 lg:p-16"
-            >
-              <span
-                aria-hidden
-                className="block h-9 select-none font-serif text-[5rem] leading-[0.9] text-crimson sm:h-12 sm:text-[6rem]"
-              >
-                &ldquo;
-              </span>
-              <blockquote
-                key={index}
-                aria-live="polite"
-                className="relative mt-4 w-full max-w-none animate-fade-in accent-serif text-[clamp(1.375rem,5.2vw,2.5rem)] leading-[1.3] text-charcoal-900 antialiased [text-wrap:pretty] dark:text-[#EDEDF0] sm:mt-6"
-              >
-                {t.quote}
-              </blockquote>
-              <figcaption
-                key={`c-${index}`}
-                className="mt-12 flex animate-fade-in items-center gap-4 pt-6 "
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-crimson-600 font-display text-sm font-bold text-white">
-                  {t.name.charAt(0)}
-                </span>
-                <span>
-                  <span className="block text-[0.9375rem] font-medium text-charcoal-900 dark:text-white">
-                    {t.name}
-                  </span>
-                  <span className="caption block text-charcoal-600 dark:text-charcoal-400">
-                    {t.role}
-                  </span>
-                </span>
-              </figcaption>
-            </figure>
-
-            <div className="mt-3 flex gap-2">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`Show testimonial ${i + 1}`}
-                  className="flex h-11 flex-1 items-center"
-                >
-                  <span
-                    className={`block h-px w-full transition-colors duration-500 ${
-                      i === index ? 'bg-crimson' : 'bg-charcoal-900/15 dark:bg-white/15'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+        {/* Phones: swipeable row. md+: one featured card with the rest around it. */}
+        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mt-14 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-12">
+          {testimonials.map((t, i) => (
+            <li key={i} className={`w-[86%] shrink-0 snap-center md:w-auto ${spanFor(i, testimonials.length)}`}>
+              <Reveal className="h-full" delay={Math.min(i, 4) * 80}>
+                <Card t={t} featured={i === 0} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

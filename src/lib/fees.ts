@@ -1,4 +1,4 @@
-import type { FeePlan, FeeTable } from '@/data/fees';
+import { levelSubjectFee, type FeePlan, type FeeTable, type SubjectFee } from '@/data/fees';
 import type { LevelId, ModeId, PlanId } from '@/data/registration';
 import { batchLabel, type ValidBatch } from './timetable';
 
@@ -43,3 +43,32 @@ export function registerHref(p: { level: LevelId; mode: ModeId; plan?: PlanId; s
 /** Homepage link that pre-fills the #register form from a batch. */
 export const batchHref = (b: ValidBatch) =>
   registerHref({ level: b.level, mode: b.mode, subject: b.subject, batch: batchLabel(b) });
+
+/**
+ * Worked example under a fee card, computed from the data (never typed as text), e.g.
+ * "3 O Level subjects = Rs 18,000 / month + Rs 3,000 once".
+ * One flat per-subject fee: three subjects. Several fees (O2): the fixed-price subjects added up.
+ */
+export function feeExample(levelName: string, fees: SubjectFee[] | undefined, registration: number) {
+  if (!fees?.length) return null;
+  let label: string;
+  let monthly: number;
+  if (fees.length === 1 && !fees[0].max) {
+    const n = 3;
+    label = `${n} ${levelName} subjects`;
+    monthly = n * fees[0].min;
+  } else {
+    const fixed = fees.filter((f) => !f.max || f.max === f.min);
+    if (!fixed.length) return null;
+    label = fixed.flatMap((f) => f.subjects).join(' + ');
+    monthly = fixed.reduce((sum, f) => sum + f.min * Math.max(1, f.subjects.length), 0);
+  }
+  return { label, monthly, registration, text: `${label} = ${formatRsRange(monthly)} / month + ${formatRsRange(registration)} once` };
+}
+
+/** Monthly per-subject price for an LMS course card or page, by qualification. */
+export function coursePriceLabel(qualification: string) {
+  if (qualification === 'o-level' || qualification === 'igcse') return `${formatRsRange(levelSubjectFee.oLevel)} per subject / month`;
+  if (qualification === 'a-level') return `${formatRsRange(levelSubjectFee.aLevel)} per subject / month`;
+  return 'To be announced';
+}

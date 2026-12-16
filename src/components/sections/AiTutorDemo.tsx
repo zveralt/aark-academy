@@ -105,6 +105,9 @@ export function AiTutorDemo() {
     }
   }
 
+  // Offline (or unreachable): hide the whole demo rather than show a dead block.
+  if (offline) return null;
+
   return (
     <section id="try-tutor" aria-labelledby="try-tutor-heading" className="section-y">
       <div className="container-x">
@@ -164,11 +167,6 @@ export function AiTutorDemo() {
               aria-busy={status === 'loading'}
               className="mt-5 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-crimson"
             >
-              {offline && (
-                <p className="rounded-2xl border border-dashed border-charcoal-900/15 p-5 text-[0.9375rem] text-charcoal-700 dark:border-white/15 dark:text-charcoal-200">
-                  The tutor is offline right now. Please try again later.
-                </p>
-              )}
 
               {status === 'loading' && (
                 <p className="flex items-center gap-3 rounded-2xl border border-charcoal-900/10 p-5 text-[0.9375rem] text-charcoal-700 dark:border-white/10 dark:text-charcoal-200">

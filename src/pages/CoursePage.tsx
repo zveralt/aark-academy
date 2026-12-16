@@ -81,7 +81,7 @@ export function CoursePage() {
             </div>
 
             <dl className="grid gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-              <Fact icon={Wallet} term="Fee per subject" value={formatFee(course.fee)} />
+              <Fact icon={Wallet} term="Fee per subject / month" value={formatFee(course.fee)} />
               <Fact
                 icon={Users}
                 term="Teachers"
@@ -187,7 +187,7 @@ export function CoursePage() {
             <span className="font-display text-[2.5rem] font-extrabold tracking-[-0.03em] tabular-nums text-charcoal-900 dark:text-white sm:text-[3rem]">
               {formatFee(course.fee)}
             </span>
-            <span className="text-[0.9375rem] text-charcoal-500 dark:text-charcoal-400">per subject</span>
+            <span className="text-[0.9375rem] text-charcoal-500 dark:text-charcoal-400">per subject / month</span>
           </p>
           <ul className="mt-6 space-y-3 text-[0.9375rem] text-charcoal-700 dark:text-charcoal-200">
             <li className="flex gap-3">

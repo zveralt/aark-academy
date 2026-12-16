@@ -58,8 +58,6 @@ export const coursePresentations: Record<string, CoursePresentation> = {
   },
 };
 
-export const PRICE_TO_BE_LISTED = 'To Be Listed';
-
 /** Site copy for a course, matched by syllabus code. Null when none has been written. */
 export function resolveCoursePresentation(course: { syllabusCode: string | null }): CoursePresentation | null {
   return (course.syllabusCode && coursePresentations[course.syllabusCode]) || null;

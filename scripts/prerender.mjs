@@ -60,7 +60,6 @@ function pageAssetLinks(route) {
   return links.join('\n    ');
 }
 
-const heroPreload = `<link rel="preload" as="image" type="image/avif" imagesrcset="/img/hero-480.avif 480w, /img/hero-800.avif 800w, /img/hero-1200.avif 1200w, /img/hero-1600.avif 1600w" imagesizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, calc(100vw - 2.5rem)" fetchpriority="high" />`;
 
 // If a host serves this file for another URL (or "?query" on a non-home page), drop the markup before it paints.
 // Mirrors the check in src/main.tsx.
@@ -118,7 +117,7 @@ for (const route of prerenderRoutes) {
   page = replaceOnce(page, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`, 'twitter:description');
   page = replaceOnce(page, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`, 'canonical');
 
-  const headExtras = [route.path === '/' ? heroPreload : '', pageAssetLinks(route.path)].filter(Boolean).join('\n    ');
+  const headExtras = [pageAssetLinks(route.path)].filter(Boolean).join('\n    ');
   if (headExtras) page = page.replace('</head>', `  ${headExtras}\n  </head>`);
   page = page.replace('<div id="root"></div>', `<div id="root" data-prerendered="${route.path}">${body}</div>${guard}`);
 

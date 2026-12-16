@@ -1,0 +1,69 @@
+/**
+ * DEMO CONTENT: invented sample values for client presentations ONLY.
+ *
+ * Shown only when the site is built with VITE_DEMO_CONTENT=true (e.g. `npm run build:demo`).
+ * Never set that variable on Vercel: none of these grades, quotes, names, dates or seat
+ * counts are real. Production shows the PLACEHOLDER versions until the owner fills in
+ * verified values in proof.ts, testimonials.ts, facultyProfiles.ts and timetable.ts.
+ */
+import type { ProofStat } from './proof';
+import type { Testimonial } from './testimonials';
+import type { GroupId } from './groups';
+
+export const DEMO_CONTENT = import.meta.env.VITE_DEMO_CONTENT === 'true';
+
+export const demoProofStats: ProofStat[] = [
+  { id: 'grades', value: '212', label: 'A* / A grades · May/June 2026', source: 'DEMO' },
+  { id: 'students', value: '3,400+', label: 'Students taught since 2014', source: 'DEMO' },
+  { id: 'years', value: '120+', label: 'Years of the senior faculty', source: 'DEMO' },
+];
+
+export const demoTestimonials: Testimonial[] = [
+  {
+    quote:
+      'I was getting Cs in my mocks. The weekly past-paper drills and the way every mark scheme was broken down changed everything. I walked into the exam knowing exactly what the examiner wanted.',
+    name: 'Ayesha K.',
+    role: 'O Level · Physics · 2026',
+    grade: 'A*',
+  },
+  {
+    quote: 'Live classes felt like a real classroom. I could ask questions in the middle of a derivation and get an answer straight away.',
+    name: 'Hamza R.',
+    role: 'A Level · Mathematics · 2026',
+    grade: 'A*',
+  },
+  {
+    quote: 'The notes were short, clear and exactly on the syllabus. I stopped wasting time on things that never come up.',
+    name: 'Zainab M.',
+    role: 'O Level · Chemistry · 2026',
+    grade: 'A',
+  },
+  {
+    quote: 'My son finally enjoys Accounting. The teacher kept us updated after every test, so we always knew where he stood.',
+    name: 'Mrs. Farah S.',
+    role: 'Parent · O Level Accounting',
+  },
+  {
+    quote: 'Recorded sessions saved me before the exam. I rewatched the hardest topics twice and they finally clicked.',
+    name: 'Daniyal A.',
+    role: 'AS Level · Business · 2026',
+    grade: 'A',
+  },
+];
+
+export const demoBatchStarts: Record<GroupId, { date: string; seatsLeft: number }> = {
+  o2: { date: '2027-01-12', seatsLeft: 8 },
+  o3: { date: '2027-01-14', seatsLeft: 12 },
+  as: { date: '2027-01-19', seatsLeft: 10 },
+  a2: { date: '2027-01-21', seatsLeft: 6 },
+};
+
+/** Generic sample facts (no real schools or counts) for the six hero teachers. */
+export const demoTeacherFacts: Record<string, { background: string; results: string }> = {
+  'khurram-hussain': { background: '20+ years teaching O & A Level in Karachi', results: '41 A* · May/June 2026' },
+  'zain-merchant': { background: '12 years teaching O & A Level Computer Science', results: '28 A* · May/June 2026' },
+  'saeed-surti': { background: '15 years teaching Business Studies', results: '33 A* · May/June 2026' },
+  'yousuf-panwala': { background: '14 years teaching O Level Mathematics', results: '37 A* · May/June 2026' },
+  'adeel-paperwala': { background: '16 years teaching Accounting', results: '30 A* · May/June 2026' },
+  'babar-hussain': { background: '13 years teaching O & A Level Physics', results: '26 A* · May/June 2026' },
+};

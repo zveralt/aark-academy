@@ -1,8 +1,9 @@
 /**
  * Student testimonials shown on the homepage.
  *
- * TODO: add REAL testimonials only — the section stays hidden while this array is empty.
- * Each entry needs written consent from the student (or a parent if under 18) on file.
+ * TODO(owner): replace the placeholders with REAL testimonials only. The section renders while it has
+ * entries; `placeholder: true` cards show the PLACEHOLDER chip.
+ * Each REAL entry needs written consent from the student (or a parent if under 18) on file.
  *
  * Fields:
  * - quote: the student's own words, lightly edited for spelling only.
@@ -11,10 +12,25 @@
  *
  * Never invent quotes, names or grades here.
  */
+import { DEMO_CONTENT, demoTestimonials } from './demoContent';
 export type Testimonial = {
   quote: string;
   name: string;
   role: string;
+  /** Grade achieved, e.g. "A*" (verified only). */
+  grade?: string;
+  /** True until replaced by a real, consented testimonial. */
+  placeholder?: boolean;
 };
 
-export const testimonials: Testimonial[] = [];
+const placeholderEntry: Testimonial = {
+  quote: '[Student’s own words about their result and teacher]',
+  name: '[Student name or initials]',
+  role: '[O Level · Subject · A* · 2026]',
+  placeholder: true,
+};
+
+/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample quotes; see demoContent.ts. */
+export const testimonials: Testimonial[] = DEMO_CONTENT
+  ? demoTestimonials
+  : [placeholderEntry, { ...placeholderEntry }, { ...placeholderEntry }];

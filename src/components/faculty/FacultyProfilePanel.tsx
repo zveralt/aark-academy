@@ -141,6 +141,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-charcoal-500 dark:text-charcoal-300 md:mx-0">
                 {profile.bio}
               </p>
+              {/* background / results stay in facultyProfiles.ts but are not shown here. */}
             </motion.div>
 
             <div className="mt-6 grid w-full min-w-0 grid-cols-3 gap-2 sm:gap-3">

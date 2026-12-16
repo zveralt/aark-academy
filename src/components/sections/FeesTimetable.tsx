@@ -12,10 +12,9 @@ import { hasAnyFee } from '@/lib/fees';
 export function FeesTimetable() {
   const uid = useId();
   const dev = import.meta.env.DEV;
-  // One filter (O2 · O3 · AS Level · A2 Level) drives both cards. O2 and O3 show their published
-  // per-subject fees; AS and A2 use the level plans, which stay sample figures (under the "Sample
-  // figures" notice) until real fees are added to src/data/fees.ts.
-  const sampleFeesShown = !hasAnyFee(fees);
+  // One filter (O2 · O3 · AS Level · A2 Level) drives both cards; every group has per-subject monthly
+  // fees. Sample figures exist for local development only: production never shows them.
+  const sampleFeesShown = dev && !hasAnyFee(fees);
   const table = sampleFeesShown ? sampleFees : fees;
   const facts = sampleFeesShown ? sampleLevelFacts : levelFacts;
   const includedItems = included.filter((i) => i.enabled).map((i) => i.label);
@@ -115,7 +114,7 @@ export function FeesTimetable() {
         </div>
 
         <div id={panelId} role="tabpanel" aria-labelledby={tabId(levelIndex)} className="mt-10">
-          {showingSample && !dev && (
+          {showingSample && dev && (
             <p className="mb-6 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
               <strong>Sample figures for review:</strong> the {group.label} fee and class details below are illustrative
               placeholders to show the layout, not final prices.
@@ -133,6 +132,7 @@ export function FeesTimetable() {
                 subjectFees={groupFees}
                 facts={groupFees ? undefined : facts[group.level]}
                 included={includedItems}
+                levelName={group.level === 'o-level' ? 'O Level' : group.label}
               />
             </div>
 

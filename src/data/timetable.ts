@@ -9,6 +9,7 @@
  * "Timetable coming soon"; add its real classes here when they are published.
  */
 import type { GroupId } from './groups';
+import { DEMO_CONTENT, demoBatchStarts } from './demoContent';
 import type { LevelId, ModeId } from './registration';
 
 export type DayId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -71,6 +72,34 @@ export const timetable: Record<GroupId, ClassSlot[]> = {
   as: [],
   a2: [],
 };
+
+export type BatchStart = {
+  /** ISO date "2027-01-12" once admissions publish it. */
+  date: string | null;
+  /** Only when admissions has published it. Never estimate. */
+  seatsLeft: number | null;
+  /** True while the owner still has to fill this in: renders the PLACEHOLDER style. */
+  placeholder?: boolean;
+};
+
+/** Next batch start per group (timetable card and hero). TODO(owner): fill date and seats, drop `placeholder`. */
+export const batchStarts: Record<GroupId, BatchStart> = {
+  o2: { date: null, seatsLeft: null, placeholder: true },
+  o3: { date: null, seatsLeft: null, placeholder: true },
+  as: { date: null, seatsLeft: null, placeholder: true },
+  a2: { date: null, seatsLeft: null, placeholder: true },
+};
+
+// Demo builds (VITE_DEMO_CONTENT=true) show invented sample dates; see demoContent.ts.
+if (DEMO_CONTENT) {
+  for (const [id, demo] of Object.entries(demoBatchStarts)) batchStarts[id as GroupId] = { ...demo, placeholder: false };
+}
+
+/** "12 Jan" from "2027-01-12". */
+export function formatBatchDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
 
 export { WHATSAPP_NUMBER } from './contact';
 

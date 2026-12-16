@@ -50,7 +50,7 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="mt-auto flex items-end justify-between gap-3 pt-6">
         <p>
           <span className="block font-display text-xl font-bold tabular-nums text-charcoal-900 dark:text-white">{formatFee(course.fee)}</span>
-          <span className="text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">per subject</span>
+          <span className="text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">per subject / month</span>
         </p>
         <div className="relative z-[1] flex items-center gap-2">
           <Link

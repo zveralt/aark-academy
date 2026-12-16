@@ -47,6 +47,7 @@ export function FacultyPage() {
     if (subject && subject !== OTHER_SUBJECTS_LABEL && !subjects.includes(subject)) setSubject('');
   }, [subject, subjects]);
 
+
   useEffect(() => {
     if (!active) return;
     const prev = document.body.style.overflow;

@@ -1,18 +1,29 @@
 /**
- * "Proof" strip shown under the homepage hero.
+ * Proof row in the homepage hero.
  *
- * TODO: fill in with verified figures only — the strip renders nothing while this array is empty.
- * Suggested entries: students taught, pass rate, years teaching. Keep `source` as an internal
- * note of where the number comes from (e.g. "Learn360 enrolments, Jun 2026") so it can be audited.
- *
- * Example (do NOT uncomment until the numbers are real):
- *   { value: '1,200+', label: 'Students taught', source: 'Learn360 export, 2026-06' },
+ * HONESTY: only verified figures. Every entry with `placeholder: true` renders in the PLACEHOLDER
+ * style until the owner fills in the real value. Keep `source` as an internal note of where the
+ * number comes from (e.g. "Learn360 enrolments, Jun 2026") so it can be audited.
  */
+import { DEMO_CONTENT, demoProofStats } from './demoContent';
 export type ProofStat = {
+  id: string;
   value: string;
   label: string;
   /** Internal note only — not rendered. */
   source: string;
+  /** True until the owner fills in a verified value. */
+  placeholder?: boolean;
 };
 
-export const proofStats: ProofStat[] = [];
+const placeholderStats: ProofStat[] = [
+  // TODO(owner): number of A* / A grades in May/June 2026, from the results sheet.
+  { id: 'grades', value: '[ ## ]', label: 'A* / A grades · May/June 2026', source: 'TODO', placeholder: true },
+  // TODO(owner): students taught, and the year counting starts from.
+  { id: 'students', value: '[ ## ]', label: 'Students taught since [year]', source: 'TODO', placeholder: true },
+  // TODO(owner): combined (or typical) years of teaching of the senior faculty.
+  { id: 'years', value: '[ ## ]', label: 'Years of the senior faculty', source: 'TODO', placeholder: true },
+];
+
+/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample values; see demoContent.ts. */
+export const proofStats: ProofStat[] = DEMO_CONTENT ? demoProofStats : placeholderStats;

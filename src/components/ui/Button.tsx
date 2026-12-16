@@ -10,6 +10,9 @@ type ButtonProps = {
   href?: string;
   icon?: ReactNode;
   className?: string;
+  /** For external links (href not starting with "/"). */
+  target?: string;
+  rel?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 const base =
@@ -34,6 +37,8 @@ export function Button({
   href,
   icon,
   className = '',
+  target,
+  rel,
   ...props
 }: ButtonProps) {
   const content = (
@@ -65,7 +70,7 @@ export function Button({
       );
     }
     return (
-      <a href={href} className={classes}>
+      <a href={href} className={classes} target={target} rel={rel}>
         {content}
       </a>
     );
