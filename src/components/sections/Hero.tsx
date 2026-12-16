@@ -55,11 +55,15 @@ export function Hero() {
           {/* 1. Headline, lede, CTAs */}
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
             <h1
-              className="animate-fade-up font-display text-[clamp(2.6rem,6.2vw,5.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em] text-charcoal-900 dark:text-white"
+              className="animate-fade-up font-display text-[clamp(2.6rem,6.2vw,5.75rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-charcoal-900 dark:text-white"
               style={{ animationDelay: '80ms' }}
             >
-              Karachi’s top O &amp; A Level teachers.
-              <span className="block accent-serif text-[1.04em] text-crimson">Live online.</span>
+              {/* Fixed line breaks so "Karachi’s" never crowds "top" (read as "Karachi stop"). */}
+              <span className="block">
+                <span className="mr-[0.12em]">Karachi’s</span> top
+              </span>{' '}
+              <span className="block">O &amp; A Level</span> <span className="block">teachers.</span>{' '}
+              <span className="block accent-serif text-[1.04em] tracking-[-0.01em] text-crimson">Live online.</span>
             </h1>
             <p className="animate-fade-up lede mt-6 max-w-xl sm:mt-8" style={{ animationDelay: '180ms' }}>
               Sir Khurram Hussain, Zain Merchant, Saeed Surti and {teacherCountLabel} Cambridge subject specialists, teaching live

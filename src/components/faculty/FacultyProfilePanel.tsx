@@ -2,7 +2,6 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { FacultyMember } from '@/data/faculty';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
-import { PlaceholderChip } from '@/components/ui/Placeholder';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
 
 type FacultyProfilePanelProps = {
@@ -139,27 +138,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-charcoal-500 dark:text-charcoal-300 md:mx-0">
                 {profile.bio}
               </p>
-              {(profile.background || profile.results) && (
-                <dl
-                  className={`relative mx-auto mt-4 max-w-xl space-y-1 rounded-xl px-3.5 py-3 text-left text-[0.8125rem] text-charcoal-700 dark:text-charcoal-200 md:mx-0 ${
-                    profile.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'border border-charcoal-900/10 dark:border-white/10'
-                  }`}
-                >
-                  {profile.placeholder && <PlaceholderChip className="absolute -top-2 right-3" />}
-                  {profile.background && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-charcoal-900 dark:text-white">Background</dt>
-                      <dd>{profile.background}</dd>
-                    </div>
-                  )}
-                  {profile.results && (
-                    <div className="flex gap-2">
-                      <dt className="font-semibold text-charcoal-900 dark:text-white">Results</dt>
-                      <dd>{profile.results}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
+              {/* background / results stay in facultyProfiles.ts but are not shown here. */}
             </motion.div>
 
             <div className="mt-6 grid w-full min-w-0 grid-cols-3 gap-2 sm:gap-3">
