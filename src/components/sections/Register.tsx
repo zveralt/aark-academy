@@ -415,8 +415,12 @@ export function Register() {
                           <p id="reg-whatsapp-hint" className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
                             Pakistani mobile, e.g. 300 1234567
                           </p>
-                          <div className="mt-2 flex">
-                            <span className="inline-flex h-12 items-center rounded-l-xl border border-r-0 border-charcoal-900/15 bg-charcoal-900/[0.04] px-3.5 text-[0.9375rem] font-medium text-charcoal-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-charcoal-100">
+                          <div
+                            className={`pill-field mt-2 flex overflow-hidden rounded-xl border bg-white dark:bg-charcoal-900 ${
+                              errors.whatsapp ? 'border-crimson-600' : 'border-charcoal-900/15 dark:border-white/15'
+                            }`}
+                          >
+                            <span className="inline-flex h-12 shrink-0 items-center border-r border-charcoal-900/15 bg-charcoal-900/[0.04] px-3.5 text-[0.9375rem] font-medium text-charcoal-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-charcoal-100">
                               +92
                             </span>
                             <input
@@ -433,7 +437,7 @@ export function Register() {
                               }}
                               aria-invalid={errors.whatsapp ? true : undefined}
                               aria-describedby={`reg-whatsapp-hint${errors.whatsapp ? ' reg-whatsapp-error' : ''}`}
-                              className={`${inputClass} rounded-l-none ${errors.whatsapp ? 'border-crimson-600' : 'border-charcoal-900/15 dark:border-white/15'}`}
+                              className="h-12 w-full min-w-0 px-4 text-[0.9375rem] text-charcoal-900 placeholder:text-charcoal-500 dark:text-white dark:placeholder:text-charcoal-400"
                             />
                           </div>
                           <ErrorText id="reg-whatsapp-error">{errors.whatsapp}</ErrorText>
