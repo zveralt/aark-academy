@@ -25,7 +25,10 @@ export function savingPercent(plan: FeePlan | undefined): number | null {
   return pct > 0 ? pct : null;
 }
 
-export const hasAnyFee = (table: FeeTable) =>
+/** "Rs 5,000" or "Rs 10,000–15,000", as admissions publishes per-subject fees. */
+export const formatRsRange = (min: number, max?: number) => `Rs ${num.format(min)}${max && max > min ? `–${num.format(max)}` : ''}`;
+
+export const hasAnyFee =(table: FeeTable) =>
   Object.values(table).some((modes) => Object.values(modes).some((p) => Boolean(p?.monthly)));
 
 /** Homepage link that pre-fills the #register form. */

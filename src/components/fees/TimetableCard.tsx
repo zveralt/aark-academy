@@ -1,8 +1,7 @@
-import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, MessageCircle } from 'lucide-react';
-import type { ModeId } from '@/data/registration';
-import { WHATSAPP_NUMBER, timetable, timetableCopy as copy, type DayId } from '@/data/timetable';
+import { WHATSAPP_NUMBER, timetableCopy as copy, type DayId, type SubLevel } from '@/data/timetable';
 import { batchHref } from '@/lib/fees';
 import { DAYS, axisSegments, classesFor, compactRange, displayName, hourLabel, layoutDay, timeRange, todayId, type ValidBatch } from '@/lib/timetable';
 import { focusRing, glassCard } from './styles';
@@ -18,21 +17,16 @@ const dayLong = (d: DayId) => DAYS.find((x) => x.id === d)?.long ?? d;
 const describe = (b: ValidBatch) =>
   [`${b.group} ${displayName(b)}`, dayLong(b.day), timeRange(b.startMin, b.endMin), place(b), seats(b)].filter(Boolean).join(', ');
 
-type Props = { mode: ModeId };
+/** One group's classes (the section's level filter picks the group). Key it by group id so the picked day resets. */
+type Props = { group: SubLevel };
 
-export function TimetableCard({ mode }: Props) {
-  const uid = useId();
+export function TimetableCard({ group }: Props) {
   const jump = useRegisterJump();
   const today = useMemo(() => todayId(), []);
-
-  const [levelIndex, setLevelIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState<Record<string, number>>({});
   const [pickedDay, setPickedDay] = useState<DayId | null>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const level = timetable[levelIndex];
-  const sub = level.subLevels[subIndex[level.id] ?? 0] ?? level.subLevels[0];
-  const list = useMemo(() => (sub && sub.mode === mode ? classesFor(sub) : []), [sub, mode]);
+  const mode = group.mode;
+  const list = useMemo(() => classesFor(group), [group]);
   const byDay = (d: DayId) => list.filter((b) => b.day === d);
   const layouts = useMemo(() => Object.fromEntries(DAYS.map((d) => [d.id, layoutDay(list.filter((b) => b.day === d.id))])), [list]);
   // A day with side-by-side classes gets one share of width per lane, so each class keeps a full day's width.
@@ -42,25 +36,6 @@ export function TimetableCard({ mode }: Props) {
   // Mobile day: the one the visitor tapped, else today if it has classes, else the next day that does.
   const order = [...DAYS.slice(DAYS.findIndex((d) => d.id === today)), ...DAYS.slice(0, DAYS.findIndex((d) => d.id === today))];
   const day = pickedDay ?? order.find((d) => byDay(d.id).length)?.id ?? today;
-
-  function selectLevel(i: number, focus = false) {
-    setLevelIndex(i);
-    setPickedDay(null);
-    if (focus) tabRefs.current[i]?.focus();
-  }
-  function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
-    const last = timetable.length - 1;
-    const map: Record<string, number> = {
-      ArrowRight: levelIndex === last ? 0 : levelIndex + 1,
-      ArrowLeft: levelIndex === 0 ? last : levelIndex - 1,
-      Home: 0,
-      End: last,
-    };
-    if (e.key in map) {
-      e.preventDefault();
-      selectLevel(map[e.key], true);
-    }
-  }
 
   // Desktop grid geometry: hour segments stacked with a short break between them.
   const segments = axisSegments(list);
@@ -84,74 +59,16 @@ export function TimetableCard({ mode }: Props) {
     </Link>
   );
 
-  const panelId = `${uid}-tt-panel`;
-  const tabId = (i: number) => `${uid}-tt-tab-${i}`;
-
   return (
     <div className={glassCard}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-display text-xl font-semibold tracking-tight text-charcoal-900 dark:text-white">{copy.title}</h3>
-          <p className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
-            {mode === 'online' ? 'Online' : 'On campus'} · Pakistan time
-          </p>
-        </div>
-        <div
-          role="tablist"
-          aria-label="Timetable level"
-          onKeyDown={onTabKey}
-          className="inline-flex gap-1 rounded-full border border-charcoal-900/10 bg-white/70 p-1 dark:border-white/10 dark:bg-charcoal-800/50"
-        >
-          {timetable.map((l, i) => (
-            <button
-              key={l.id}
-              ref={(el) => {
-                tabRefs.current[i] = el;
-              }}
-              id={tabId(i)}
-              role="tab"
-              type="button"
-              aria-selected={i === levelIndex}
-              aria-controls={panelId}
-              tabIndex={i === levelIndex ? 0 : -1}
-              onClick={() => selectLevel(i)}
-              className={`min-h-11 whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold transition-colors ${focusRing} ${
-                i === levelIndex
-                  ? 'bg-crimson-600 text-white'
-                  : 'text-charcoal-700 hover:bg-charcoal-900/[0.05] hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:bg-white/[0.06] dark:hover:text-white'
-              }`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
+      <div>
+        <h3 className="font-display text-xl font-semibold tracking-tight text-charcoal-900 dark:text-white">{copy.title}</h3>
+        <p className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
+          {group.label} · {mode === 'online' ? 'Online' : 'On campus'} · Pakistan time
+        </p>
       </div>
 
-      <div id={panelId} role="tabpanel" aria-labelledby={tabId(levelIndex)}>
-        <div role="group" aria-label={`${level.label} group`} className="mt-5 flex flex-wrap gap-2">
-          {level.subLevels.map((s, i) => {
-            const on = s.id === sub?.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => {
-                  setSubIndex((m) => ({ ...m, [level.id]: i }));
-                  setPickedDay(null);
-                }}
-                className={`min-h-11 rounded-full border px-5 text-[0.875rem] font-semibold transition-colors ${focusRing} ${
-                  on
-                    ? 'border-charcoal-900 bg-charcoal-900 text-white dark:border-white dark:bg-white dark:text-charcoal-900'
-                    : 'border-charcoal-900/15 text-charcoal-700 hover:border-charcoal-900/40 dark:border-white/15 dark:text-charcoal-200 dark:hover:border-white/40'
-                }`}
-              >
-                {s.label}
-              </button>
-            );
-          })}
-        </div>
-
+      <div>
         {list.length === 0 ? (
           <div className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-charcoal-900/15 px-6 py-12 text-center dark:border-white/15">
             <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl bg-crimson/10 text-crimson-600 dark:bg-crimson/15 dark:text-crimson-300">
@@ -165,7 +82,7 @@ export function TimetableCard({ mode }: Props) {
             {/* Desktop / tablet: weekly grid */}
             <div className="mt-6 hidden md:block">
               <div className="sr-only">
-                <h4>{sub?.label} weekly schedule as a list</h4>
+                <h4>{group.label} weekly schedule as a list</h4>
                 <ul>
                   {DAYS.map((d) => {
                     const items = byDay(d.id);

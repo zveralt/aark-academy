@@ -3,31 +3,37 @@ import { PricingCard } from '@/components/fees/PricingCard';
 import { focusRing } from '@/components/fees/styles';
 import { TimetableCard } from '@/components/fees/TimetableCard';
 import { Reveal } from '@/components/ui/Reveal';
-import { fees, feesCopy as copy, included, levelFacts, sampleFees, sampleLevelFacts } from '@/data/fees';
+import { fees, feesCopy as copy, included, levelFacts, sampleFees, sampleLevelFacts, subjectFees } from '@/data/fees';
+import { groups } from '@/data/groups';
 import { registration, type ModeId } from '@/data/registration';
+import { timetable } from '@/data/timetable';
 import { hasAnyFee } from '@/lib/fees';
 
 export function FeesTimetable() {
   const uid = useId();
   const dev = import.meta.env.DEV;
-  // Until real fees are added, the sample figures are shown (always under the "Sample figures" banner).
-  // Real data in src/data/fees.ts replaces them automatically.
+  // One filter (O2 · O3 · AS Level · A2 Level) drives both cards. O2 and O3 show their published
+  // per-subject fees; AS and A2 use the level plans, which stay sample figures (under the "Sample
+  // figures" notice) until real fees are added to src/data/fees.ts.
   const sampleFeesShown = !hasAnyFee(fees);
   const table = sampleFeesShown ? sampleFees : fees;
   const facts = sampleFeesShown ? sampleLevelFacts : levelFacts;
   const includedItems = included.filter((i) => i.enabled).map((i) => i.label);
   const campusUnconfirmed = !registration.modes.find((m) => m.id === 'campus')?.enabled;
 
-  const levels = registration.levels;
+  const levels = groups;
   const [levelIndex, setLevelIndex] = useState(0);
   const [mode, setMode] = useState<ModeId>('online');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const level = levels[levelIndex];
+  const group = levels[levelIndex];
+  const groupFees = subjectFees[group.id];
+  const showingSample = !groupFees && sampleFeesShown;
   // "On campus" only appears when the level has campus fee data (and, outside dev, campus is confirmed).
-  const levelModes = (['online', 'campus'] as ModeId[]).filter(
-    (m) => table[level.id]?.[m] && (m === 'online' || sampleFeesShown || !campusUnconfirmed),
-  );
+  // Per-subject fees are for the online classes.
+  const levelModes = groupFees
+    ? (['online'] as ModeId[])
+    : (['online', 'campus'] as ModeId[]).filter((m) => table[group.level]?.[m] && (m === 'online' || sampleFeesShown || !campusUnconfirmed));
   const activeMode: ModeId = levelModes.includes(mode) ? mode : levelModes[0] ?? 'online';
 
   function selectLevel(i: number, focus = false) {
@@ -54,17 +60,11 @@ export function FeesTimetable() {
   return (
     <section id="fees" aria-labelledby={`${uid}-heading`} className="section-y border-y border-charcoal-900/10 bg-white/55 dark:border-white/[0.06] dark:bg-charcoal-800/25">
       <div className="container-x">
-        {!dev && sampleFeesShown && (
-          <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
-            <strong>Sample figures for review:</strong> the fees and class details below are illustrative
-            placeholders to show the layout, not final prices.
-          </p>
-        )}
         {dev && (sampleFeesShown || campusUnconfirmed) && (
           <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
             <strong>Development preview:</strong>{' '}
             {[
-              sampleFeesShown && 'fees and level facts are sample figures',
+              sampleFeesShown && 'AS and A2 fees and level facts are sample figures',
               campusUnconfirmed && 'on-campus mode is unconfirmed',
             ]
               .filter(Boolean)
@@ -114,22 +114,31 @@ export function FeesTimetable() {
           </div>
         </div>
 
-        <div id={panelId} role="tabpanel" aria-labelledby={tabId(levelIndex)} className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <div key={level.id} className="syl-in lg:col-span-5">
-            <PricingCard
-              levelId={level.id}
-              levelLabel={level.label}
-              modes={levelModes}
-              mode={activeMode}
-              onModeChange={setMode}
-              plan={table[level.id]?.[activeMode]}
-              facts={facts[level.id]}
-              included={includedItems}
-            />
-          </div>
+        <div id={panelId} role="tabpanel" aria-labelledby={tabId(levelIndex)} className="mt-10">
+          {showingSample && !dev && (
+            <p className="mb-6 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
+              <strong>Sample figures for review:</strong> the {group.label} fee and class details below are illustrative
+              placeholders to show the layout, not final prices.
+            </p>
+          )}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+            <div key={group.id} className="syl-in lg:col-span-5">
+              <PricingCard
+                levelId={group.level}
+                levelLabel={group.label}
+                modes={levelModes}
+                mode={activeMode}
+                onModeChange={setMode}
+                plan={groupFees ? undefined : table[group.level]?.[activeMode]}
+                subjectFees={groupFees}
+                facts={groupFees ? undefined : facts[group.level]}
+                included={includedItems}
+              />
+            </div>
 
-          <div className="lg:col-span-7">
-            <TimetableCard mode={activeMode} />
+            <div className="lg:col-span-7">
+              <TimetableCard key={group.id} group={{ ...group, mode: 'online', classes: timetable[group.id] }} />
+            </div>
           </div>
         </div>
       </div>

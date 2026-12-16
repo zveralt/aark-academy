@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fees } from '@/data/fees';
-import { batchHref, formatPKR, hasAnyFee, registerHref, savingPercent, sessionTotal } from './fees';
+import { fees, subjectFees } from '@/data/fees';
+import { batchHref, formatPKR, formatRsRange, hasAnyFee, registerHref, savingPercent, sessionTotal } from './fees';
 import { draftFromParams } from './registration';
 import { classesFor } from './timetable';
 
@@ -23,6 +23,13 @@ describe('fees', () => {
   it('formats PKR and treats missing amounts as unpublished', () => {
     expect(formatPKR(12000)).toBe('PKR 12,000');
     expect(formatPKR(null)).toBeNull();
+  });
+  it('shows the published O2 and O3 per-subject fees', () => {
+    const show = (id: 'o2' | 'o3') => subjectFees[id]?.map((f) => `${f.subjects.join(', ')}: ${formatRsRange(f.min, f.max)}`);
+    expect(show('o2')).toEqual(['Islamiyat: Rs 10,000–15,000', 'Pakistan Studies: Rs 5,000', 'Urdu: Rs 5,000']);
+    expect(show('o3')).toEqual(['Math, Physics, Chemistry, Biology, Accounts, Business Studies: Rs 3,500–5,000']);
+    expect(subjectFees.as).toBeUndefined();
+    expect(subjectFees.a2).toBeUndefined();
   });
   it('ships with no invented fees', () => {
     expect(hasAnyFee(fees)).toBe(false);

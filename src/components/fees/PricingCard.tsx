@@ -2,9 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { feesCopy as copy, type FeePlan, type LevelFacts } from '@/data/fees';
+import { feesCopy as copy, type FeePlan, type LevelFacts, type SubjectFee } from '@/data/fees';
 import type { LevelId, ModeId, PlanId } from '@/data/registration';
-import { formatPKR, registerHref, savingPercent, sessionTotal } from '@/lib/fees';
+import { formatPKR, formatRsRange, registerHref, savingPercent, sessionTotal } from '@/lib/fees';
 import { focusRing, glassCard } from './styles';
 import { prefersReducedMotion, useRegisterJump } from './useRegisterJump';
 
@@ -41,11 +41,13 @@ type Props = {
   mode: ModeId;
   onModeChange: (m: ModeId) => void;
   plan: FeePlan | undefined;
+  /** Per-subject fees; when set they replace the monthly plan. */
+  subjectFees?: SubjectFee[];
   facts: LevelFacts | undefined;
   included: string[];
 };
 
-export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, plan, facts, included }: Props) {
+export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, plan, subjectFees, facts, included }: Props) {
   const uid = useId();
   const jump = useRegisterJump();
   const [wantSession, setWantSession] = useState(false);
@@ -74,7 +76,7 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
     facts?.covers ? { icon: BookOpen, label: 'Covers', value: facts.covers } : null,
   ].filter((f): f is NonNullable<typeof f> => f !== null);
 
-  const href = registerHref({ level: levelId, mode, plan: planId });
+  const href = registerHref({ level: levelId, mode, plan: subjectFees ? undefined : planId });
 
   return (
     <div className={`${glassCard} overflow-hidden`}>
@@ -130,9 +132,38 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
           )}
         </div>
 
-        <h3 className="mt-7 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-charcoal-600 dark:text-charcoal-300">{levelLabel} fee</h3>
+        <h3 className="mt-7 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-charcoal-600 dark:text-charcoal-300">
+          {subjectFees ? `${levelLabel} fees · ${copy.perSubject}` : `${levelLabel} fee`}
+        </h3>
         <div className="mt-2" aria-live="polite">
-          {shown !== null && finalText ? (
+          {subjectFees?.length === 1 ? (
+            <>
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-display text-[2.5rem] font-extrabold leading-none tracking-tight tabular-nums text-charcoal-900 dark:text-white sm:text-[2.75rem]">
+                  {formatRsRange(subjectFees[0].min, subjectFees[0].max)}
+                </span>
+                <span className="text-[0.9375rem] text-charcoal-600 dark:text-charcoal-300">/ {copy.perSubject}</span>
+              </p>
+              <ul aria-label="Subjects" className="mt-4 flex flex-wrap gap-2">
+                {subjectFees[0].subjects.map((s) => (
+                  <li key={s} className="rounded-full border border-charcoal-900/10 bg-charcoal-900/[0.03] px-3 py-1 text-[0.875rem] font-medium text-charcoal-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-charcoal-100">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : subjectFees?.length ? (
+            <dl className="mt-3 divide-y divide-charcoal-900/10 dark:divide-white/10">
+              {subjectFees.map((f) => (
+                <div key={f.subjects.join()} className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <dt className="text-[1rem] font-medium text-charcoal-800 dark:text-charcoal-100">{f.subjects.join(', ')}</dt>
+                  <dd className="whitespace-nowrap font-display text-[1.375rem] font-bold tracking-tight tabular-nums text-charcoal-900 dark:text-white">
+                    {formatRsRange(f.min, f.max)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : shown !== null && finalText ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2">
                 <span aria-hidden className="font-display text-[2.75rem] font-extrabold leading-none tracking-tight tabular-nums text-charcoal-900 dark:text-white sm:text-5xl">
