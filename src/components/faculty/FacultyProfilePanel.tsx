@@ -111,11 +111,11 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               {profile.years ? (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[linear-gradient(135deg,#7A1027,#9B1B30)] px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-12px_rgba(60,6,18,0.85)] md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
                   {profile.years} yrs · Aark
                 </div>
               ) : (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[linear-gradient(135deg,#7A1027,#9B1B30)] px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-12px_rgba(60,6,18,0.85)] md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
                   Aark Faculty
                 </div>
               )}

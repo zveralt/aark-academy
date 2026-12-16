@@ -53,7 +53,7 @@ export function CoursePage() {
           <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-[linear-gradient(135deg,#7A1027,#9B1B30)] px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                <span className="rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3.5 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
                   {course.levelTag}
                 </span>
                 {course.syllabusCode && (
@@ -147,7 +147,7 @@ export function CoursePage() {
                     </span>
                   )}
                   {years ? (
-                    <span className="absolute bottom-3 left-3 rounded-full border border-white/10 bg-[linear-gradient(135deg,#7A1027,#9B1B30)] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                    <span className="absolute bottom-3 left-3 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
                       {years} yrs
                     </span>
                   ) : null}
