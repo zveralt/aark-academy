@@ -2,12 +2,13 @@
  * "This week's classes" (homepage #fees). Clicking a class pre-fills the #register form
  * with its level, mode, subject and batch label.
  *
- * Structure: level tab → sub-level pill → classes. Every class is ONE meeting on ONE day:
- * a subject that meets on several days has one entry per day.
+ * Classes are listed per group (O2, O3, AS Level, A2 Level; see data/groups). Every class is ONE
+ * meeting on ONE day: a subject that meets on several days has one entry per day.
  *
- * HONESTY: never invent a timetable, campus or seat count. A sub-level with no classes shows
+ * HONESTY: never invent a timetable, campus or seat count. A group with no classes shows
  * "Timetable coming soon"; add its real classes here when they are published.
  */
+import type { GroupId } from './groups';
 import type { LevelId, ModeId } from './registration';
 
 export type DayId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -27,9 +28,10 @@ export type ClassSlot = {
   seatsLeft?: number;
 };
 
+/** What the timetable card draws for one group. */
 export type SubLevel = {
   id: string;
-  /** Pill label, e.g. "O2". */
+  /** Group label, e.g. "O2"; sent to the form as part of the batch name. */
   label: string;
   /** Level the registration form is pre-filled with. */
   level: LevelId;
@@ -37,68 +39,38 @@ export type SubLevel = {
   classes: ClassSlot[];
 };
 
-export type TimetableLevel = {
-  id: 'o-level' | 'a-level';
-  /** Tab label. */
-  label: string;
-  subLevels: SubLevel[];
+/** Online classes per group (see data/groups). An empty list shows "Timetable coming soon". */
+export const timetable: Record<GroupId, ClassSlot[]> = {
+  o2: [
+    { subject: 'Pakistan Studies', day: 'tue', start: '18:30', end: '19:45' },
+    { subject: 'Pakistan Studies', day: 'thu', start: '18:30', end: '19:45' },
+    { subject: 'Urdu', day: 'fri', start: '19:00', end: '20:00' },
+    { subject: 'Urdu', day: 'sat', start: '18:00', end: '19:00' },
+    { subject: 'Islamiyat', day: 'sat', start: '20:45', end: '23:00' },
+    { subject: 'Islamiyat', day: 'sun', start: '20:45', end: '23:00' },
+  ],
+  o3: [
+    { subject: 'Biology', day: 'mon', start: '10:45', end: '11:45' },
+    { subject: 'Mathematics', name: 'Math', day: 'mon', start: '21:00', end: '22:00' },
+    { subject: 'Biology', day: 'tue', start: '10:45', end: '11:45' },
+    { subject: 'Chemistry', day: 'tue', start: '20:00', end: '21:00' },
+    { subject: 'Biology', day: 'wed', start: '10:45', end: '11:45' },
+    { subject: 'Mathematics', name: 'Math', day: 'wed', start: '22:00', end: '23:00' },
+    { subject: 'Biology', day: 'thu', start: '10:45', end: '11:45' },
+    { subject: 'Chemistry', day: 'thu', start: '20:00', end: '21:00' },
+    { subject: 'Biology', day: 'fri', start: '10:45', end: '11:45' },
+    { subject: 'Accounting', name: 'Accounts', day: 'fri', start: '18:00', end: '19:00' },
+    { subject: 'Business Studies', day: 'fri', start: '20:00', end: '21:00' },
+    { subject: 'Accounting', name: 'Accounts', day: 'sat', start: '18:00', end: '19:00' },
+    { subject: 'Physics', day: 'sat', start: '20:00', end: '21:00' },
+    { subject: 'Business Studies', day: 'sat', start: '20:00', end: '21:00' },
+    { subject: 'Mathematics', name: 'Math', day: 'sat', start: '21:00', end: '22:00' },
+    { subject: 'Physics', day: 'sun', start: '20:00', end: '21:00' },
+  ],
+  // TODO: add the published AS and A2 classes; until then the card shows "Timetable coming soon".
+  as: [],
+  a2: [],
 };
-
-export const timetable: TimetableLevel[] = [
-  {
-    id: 'o-level',
-    label: 'O Level',
-    subLevels: [
-      {
-        id: 'o2',
-        label: 'O2',
-        level: 'o-level',
-        mode: 'online',
-        classes: [
-          { subject: 'Pakistan Studies', day: 'tue', start: '18:30', end: '19:45' },
-          { subject: 'Pakistan Studies', day: 'thu', start: '18:30', end: '19:45' },
-          { subject: 'Urdu', day: 'fri', start: '19:00', end: '20:00' },
-          { subject: 'Urdu', day: 'sat', start: '18:00', end: '19:00' },
-          { subject: 'Islamiyat', day: 'sat', start: '20:45', end: '23:00' },
-          { subject: 'Islamiyat', day: 'sun', start: '20:45', end: '23:00' },
-        ],
-      },
-      {
-        id: 'o3',
-        label: 'O3',
-        level: 'o-level',
-        mode: 'online',
-        classes: [
-          { subject: 'Biology', day: 'mon', start: '10:45', end: '11:45' },
-          { subject: 'Mathematics', name: 'Math', day: 'mon', start: '21:00', end: '22:00' },
-          { subject: 'Biology', day: 'tue', start: '10:45', end: '11:45' },
-          { subject: 'Chemistry', day: 'tue', start: '20:00', end: '21:00' },
-          { subject: 'Biology', day: 'wed', start: '10:45', end: '11:45' },
-          { subject: 'Mathematics', name: 'Math', day: 'wed', start: '22:00', end: '23:00' },
-          { subject: 'Biology', day: 'thu', start: '10:45', end: '11:45' },
-          { subject: 'Chemistry', day: 'thu', start: '20:00', end: '21:00' },
-          { subject: 'Biology', day: 'fri', start: '10:45', end: '11:45' },
-          { subject: 'Accounting', name: 'Accounts', day: 'fri', start: '18:00', end: '19:00' },
-          { subject: 'Business Studies', day: 'fri', start: '20:00', end: '21:00' },
-          { subject: 'Accounting', name: 'Accounts', day: 'sat', start: '18:00', end: '19:00' },
-          { subject: 'Physics', day: 'sat', start: '20:00', end: '21:00' },
-          { subject: 'Business Studies', day: 'sat', start: '20:00', end: '21:00' },
-          { subject: 'Mathematics', name: 'Math', day: 'sat', start: '21:00', end: '22:00' },
-          { subject: 'Physics', day: 'sun', start: '20:00', end: '21:00' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'a-level',
-    label: 'A Level',
-    subLevels: [
-      // TODO: add the published AS and A2 classes; until then the widget shows "Timetable coming soon".
-      { id: 'as', label: 'AS Level', level: 'as', mode: 'online', classes: [] },
-      { id: 'a2', label: 'A2 Level', level: 'a2', mode: 'online', classes: [] },
-    ],
-  },
-];
 
 export { WHATSAPP_NUMBER } from './contact';
 

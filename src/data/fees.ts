@@ -9,6 +9,7 @@
  * - `sampleFees` is shown on the site while real fees are missing, always under a visible
  *   "Sample figures for review" banner. Filling `fees` replaces it.
  */
+import type { GroupId } from './groups';
 import type { LevelId, ModeId } from './registration';
 
 export type FeePlan = {
@@ -39,6 +40,29 @@ export const fees: FeeTable = {
   a2: { online: tba }, // TODO
 };
 
+/** A published per-subject fee: one amount, or a min–max range. */
+export type SubjectFee = {
+  /** Display names, as on the timetable. */
+  subjects: string[];
+  min: number;
+  max?: number;
+};
+
+/**
+ * Groups priced per subject (see data/groups). These replace the monthly plan on the fees card.
+ * Groups without an entry here (AS Level, A2 Level) use the level plans in `fees` above.
+ * TODO: confirm with admissions what period these cover (per month, per session…); the card
+ * says "per subject" only until it is known.
+ */
+export const subjectFees: Partial<Record<GroupId, SubjectFee[]>> = {
+  o2: [
+    { subjects: ['Islamiyat'], min: 10000, max: 15000 },
+    { subjects: ['Pakistan Studies'], min: 5000 },
+    { subjects: ['Urdu'], min: 5000 },
+  ],
+  o3: [{ subjects: ['Math', 'Physics', 'Chemistry', 'Biology', 'Accounts', 'Business Studies'], min: 3500, max: 5000 }],
+};
+
 /** TODO: confirm per level. null facts are not shown. */
 export const levelFacts: Record<LevelId, LevelFacts> = {
   'o-level': { classesPerWeek: null, classMinutes: null, covers: null }, // TODO
@@ -62,6 +86,7 @@ export const feesCopy = {
   title: 'Simple fees.',
   titleAccent: 'Clear timings.',
   feeTba: 'Fee to be announced',
+  perSubject: 'per subject',
   timingsTba: 'Timings to be announced',
   customPlanLabel: 'Contact us for a custom plan',
   customPlanHref: '/contact?topic=admissions',

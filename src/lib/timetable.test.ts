@@ -1,26 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { registration } from '@/data/registration';
+import { groups, type GroupId } from '@/data/groups';
 import { timetable, type SubLevel } from '@/data/timetable';
 import { axisSegments, batchLabel, classesFor, compactRange, dayShort, displayName, layoutDay, timeRange } from './timetable';
 
-const sub = (levelId: string, subId: string) => {
-  const s = timetable.find((l) => l.id === levelId)?.subLevels.find((x) => x.id === subId);
-  if (!s) throw new Error(`missing ${levelId}/${subId}`);
-  return s;
+/** A group's classes, as the section hands them to the timetable card. */
+const sub = (id: GroupId): SubLevel => {
+  const g = groups.find((x) => x.id === id);
+  if (!g) throw new Error(`missing ${id}`);
+  return { ...g, mode: 'online', classes: timetable[id] };
 };
 /** "Sat 8:00–9:00 PM Physics" rows, in the order the widget draws them. */
 const rows = (s: SubLevel) => classesFor(s).map((b) => `${dayShort(b.day)} ${timeRange(b.startMin, b.endMin)} ${displayName(b)}`);
 
 describe('timetable data', () => {
-  it('has O Level (O2, O3) and A Level (AS, A2) tabs', () => {
-    expect(timetable.map((l) => [l.label, l.subLevels.map((s) => s.label)])).toEqual([
-      ['O Level', ['O2', 'O3']],
-      ['A Level', ['AS Level', 'A2 Level']],
-    ]);
+  it('has one filter: O2, O3, AS Level, A2 Level (no IGCSE)', () => {
+    expect(groups.map((g) => g.label)).toEqual(['O2', 'O3', 'AS Level', 'A2 Level']);
+    expect(groups.map((g) => g.level)).toEqual(['o-level', 'o-level', 'as', 'a2']);
+    expect(Object.keys(timetable).sort()).toEqual(['a2', 'as', 'o2', 'o3']);
   });
 
   it('O2 matches the published schedule, sorted by day and start time', () => {
-    expect(rows(sub('o-level', 'o2'))).toEqual([
+    expect(rows(sub('o2'))).toEqual([
       'Tue 6:30–7:45 PM Pakistan Studies',
       'Thu 6:30–7:45 PM Pakistan Studies',
       'Fri 7:00–8:00 PM Urdu',
@@ -31,7 +32,7 @@ describe('timetable data', () => {
   });
 
   it('O3 matches the published schedule, sorted by day and start time', () => {
-    expect(rows(sub('o-level', 'o3'))).toEqual([
+    expect(rows(sub('o3'))).toEqual([
       'Mon 10:45–11:45 AM Biology',
       'Mon 9:00–10:00 PM Math',
       'Tue 10:45–11:45 AM Biology',
@@ -52,18 +53,17 @@ describe('timetable data', () => {
   });
 
   it('A Level has no invented classes yet', () => {
-    expect(classesFor(sub('a-level', 'as'))).toHaveLength(0);
-    expect(classesFor(sub('a-level', 'a2'))).toHaveLength(0);
+    expect(classesFor(sub('as'))).toHaveLength(0);
+    expect(classesFor(sub('a2'))).toHaveLength(0);
   });
 
   it('every class is valid, unique, and uses a subject the form can tick', () => {
-    for (const level of timetable) {
-      for (const s of level.subLevels) {
-        const list = classesFor(s);
-        expect(list).toHaveLength(s.classes.length); // nothing dropped as malformed or duplicate
-        expect(new Set(list.map((b) => b.id)).size).toBe(list.length);
-        for (const b of list) expect(registration.subjects).toContain(b.subject);
-      }
+    for (const g of groups) {
+      const s = sub(g.id);
+      const list = classesFor(s);
+      expect(list).toHaveLength(s.classes.length); // nothing dropped as malformed or duplicate
+      expect(new Set(list.map((b) => b.id)).size).toBe(list.length);
+      for (const b of list) expect(registration.subjects).toContain(b.subject);
     }
   });
 });
@@ -95,7 +95,7 @@ describe('timetable helpers', () => {
   });
 
   it('puts overlapping classes side by side', () => {
-    const sat = classesFor(sub('o-level', 'o3')).filter((b) => b.day === 'sat');
+    const sat = classesFor(sub('o3')).filter((b) => b.day === 'sat');
     const { placed } = layoutDay(sat);
     const at = (name: string) => placed.find((p) => displayName(p.batch) === name)!;
     // Physics and Business Studies share 8–9 PM: two lanes, each half width.
@@ -125,16 +125,16 @@ describe('timetable helpers', () => {
   });
 
   it('cuts long empty stretches out of the grid', () => {
-    expect(axisSegments(classesFor(sub('o-level', 'o3')))).toEqual([
+    expect(axisSegments(classesFor(sub('o3')))).toEqual([
       { from: 10, to: 12 },
       { from: 18, to: 23 },
     ]);
-    expect(axisSegments(classesFor(sub('o-level', 'o2')))).toEqual([{ from: 18, to: 23 }]);
+    expect(axisSegments(classesFor(sub('o2')))).toEqual([{ from: 18, to: 23 }]);
     expect(axisSegments([])).toEqual([]);
   });
 
   it('labels the batch sent to the form', () => {
-    const [b] = classesFor(sub('o-level', 'o2'));
+    const [b] = classesFor(sub('o2'));
     expect(batchLabel(b)).toBe('O2 Pakistan Studies · Tue · 6:30–7:45 PM');
   });
 });
