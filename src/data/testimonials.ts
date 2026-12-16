@@ -19,6 +19,12 @@ export type Testimonial = {
   role: string;
   /** Grade achieved, e.g. "A*" (verified only). */
   grade?: string;
+  /** Who wrote it: drives the Parent / Student tabs. Defaults to student. */
+  audience?: 'student' | 'parent';
+  /** Overall rating out of 5 the reviewer gave (verified only). */
+  rating?: number;
+  /** Optional per-area ratings out of 5, shown under the quote. */
+  scores?: { label: string; value: number }[];
   /** True until replaced by a real, consented testimonial. */
   placeholder?: boolean;
 };

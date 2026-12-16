@@ -18,6 +18,13 @@ export const demoProofStats: ProofStat[] = [
   { id: 'years', value: '120+', label: 'Years of the senior faculty', source: 'DEMO' },
 ];
 
+const sc = (teaching: number, prep: number, comms: number, overall: number) => [
+  { label: 'Teaching', value: teaching },
+  { label: 'Exam prep', value: prep },
+  { label: 'Communication', value: comms },
+  { label: 'Overall', value: overall },
+];
+
 export const demoTestimonials: Testimonial[] = [
   {
     quote:
@@ -25,29 +32,56 @@ export const demoTestimonials: Testimonial[] = [
     name: 'Ayesha K.',
     role: 'O Level · Physics · 2026',
     grade: 'A*',
+    rating: 5,
+    scores: sc(5, 5, 4.8, 5),
   },
   {
     quote: 'Live classes felt like a real classroom. I could ask questions in the middle of a derivation and get an answer straight away.',
     name: 'Hamza R.',
     role: 'A Level · Mathematics · 2026',
     grade: 'A*',
+    rating: 5,
+    scores: sc(5, 4.9, 4.7, 5),
   },
   {
     quote: 'The notes were short, clear and exactly on the syllabus. I stopped wasting time on things that never come up.',
     name: 'Zainab M.',
     role: 'O Level · Chemistry · 2026',
     grade: 'A',
+    rating: 4.9,
+    scores: sc(4.9, 5, 4.6, 4.8),
   },
   {
     quote: 'My son finally enjoys Accounting. The teacher kept us updated after every test, so we always knew where he stood.',
     name: 'Mrs. Farah S.',
     role: 'Parent · O Level Accounting',
+    audience: 'parent',
+    rating: 5,
+    scores: sc(5, 4.8, 5, 5),
+  },
+  {
+    quote: 'We live in Hyderabad and still got Karachi’s best teachers every evening. Her Chemistry went from a B in mocks to an A* in the final.',
+    name: 'Mr. Imran Q.',
+    role: 'Parent · O Level Chemistry',
+    audience: 'parent',
+    rating: 5,
+    scores: sc(5, 5, 4.7, 5),
+  },
+  {
+    quote: 'Regular test reports, teachers who actually reply, and classes that start on time. Exactly what we wanted for A Levels.',
+    name: 'Mrs. Sana T.',
+    role: 'Parent · A Level student',
+    audience: 'parent',
+    rating: 4.8,
+    scores: sc(4.8, 4.7, 5, 4.8),
   },
   {
     quote: 'Recorded sessions saved me before the exam. I rewatched the hardest topics twice and they finally clicked.',
     name: 'Daniyal A.',
     role: 'AS Level · Business · 2026',
     grade: 'A',
+    rating: 4.8,
+    scores: sc(4.8, 4.9, 4.5, 4.8),
   },
 ];
 
