@@ -365,13 +365,16 @@
     --mouse-y: 35vh;
     --spot-r: 350px; /* radius of the lit grid and the glow around the cursor */
     --grid-line: rgba(48, 59, 69, 0.075);
-    --grid-lit: rgba(237, 41, 71, 0.45);
-    --glow: rgba(237, 41, 71, 0.12);
+    /* Red reads far dimmer than the reference's amber at equal alpha, so these run hotter. */
+    --grid-lit: rgba(237, 41, 71, 0.6);
+    --glow: rgba(237, 41, 71, 0.16);
+    --glow-core: rgba(237, 41, 71, 0.24);
   }
   .dark .grid-stage {
     --grid-line: rgba(255, 255, 255, 0.045);
-    --grid-lit: rgba(255, 90, 115, 0.45);
-    --glow: rgba(237, 41, 71, 0.16);
+    --grid-lit: rgba(255, 70, 85, 0.8);
+    --glow: rgba(245, 45, 65, 0.24);
+    --glow-core: rgba(245, 45, 65, 0.38);
   }
 
   .aark-grid,
@@ -413,7 +416,7 @@
     width: calc(var(--spot-r) * 2);
     height: calc(var(--spot-r) * 2);
     transform: translate3d(calc(var(--mouse-x) - var(--spot-r)), calc(var(--mouse-y) - var(--spot-r)), 0);
-    background: radial-gradient(circle var(--spot-r) at center, var(--glow), transparent 80%);
+    background: radial-gradient(circle var(--spot-r) at center, var(--glow-core), var(--glow) 30%, transparent 80%);
   }
   .grid-stage:not([data-active]) .cursor-mask,
   .grid-stage:not([data-active]) .cursor-glow {
