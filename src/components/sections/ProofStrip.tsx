@@ -1,5 +1,86 @@
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { PlaceholderChip, SampleChip } from '@/components/ui/Placeholder';
-import { proofStats } from '@/data/proof';
+import { proofStats, type ProofStat } from '@/data/proof';
+
+/** "3,400+" → { target: 3400, prefix: '', suffix: '+' }; null when the value is not a number. */
+function parseStat(value: string) {
+  const match = /^(\D*)([\d,]+)(\D*)$/.exec(value.trim());
+  if (!match) return null;
+  return { prefix: match[1]!, target: Number(match[2]!.replace(/,/g, '')), suffix: match[3]! };
+}
+
+/** Counts up from 0 the first time the card scrolls into view (once; off with reduced motion). */
+function useCountUp(value: string, ref: React.RefObject<HTMLElement>) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const parsed = parseStat(value);
+    const el = ref.current;
+    if (!parsed || !el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const format = (n: number) => `${parsed.prefix}${Math.round(n).toLocaleString('en-US')}${parsed.suffix}`;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / 1400);
+          setShown(format(parsed.target * (1 - Math.pow(1 - t, 4))));
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        setShown(format(0));
+        raf = requestAnimationFrame(step);
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value, ref]);
+  return shown;
+}
+
+function StatCard({ stat }: { stat: ProofStat }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useCountUp(stat.value, ref);
+  // Cursor-lit glow inside the card (mouse/pen only; touch gets the press state instead).
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  };
+  return (
+    <div
+      ref={ref}
+      onPointerMove={stat.placeholder ? undefined : onMove}
+      className={`stat-card group relative rounded-xl bg-white/80 px-2.5 py-3 dark:bg-charcoal-800/70 sm:rounded-2xl sm:px-4 sm:py-4 ${
+        stat.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'stat-card-live border border-charcoal-900/10 dark:border-white/10'
+      }`}
+    >
+      {!stat.placeholder && (
+        <>
+          <span aria-hidden className="stat-card-glow pointer-events-none absolute inset-0 rounded-[inherit]" />
+          <span aria-hidden className="stat-card-ring pointer-events-none absolute -inset-px rounded-[inherit]" />
+        </>
+      )}
+      {stat.sample && <SampleChip className="absolute right-2 top-2 z-[2] sm:right-3 sm:top-3" />}
+      {stat.placeholder && <PlaceholderChip className="absolute -top-2 right-2 !px-1.5 !text-[0.5625rem] sm:right-3" />}
+      <dd className="stat-num relative z-[1] origin-left font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] tabular-nums text-charcoal-900 dark:text-white sm:text-[2rem]">
+        <span className="stat-num-base">{shown}</span>
+        <span aria-hidden className="stat-num-warm absolute inset-0">
+          {shown}
+        </span>
+      </dd>
+      <dt className="relative z-[1] mt-1.5 text-[0.6875rem] leading-snug text-charcoal-600 dark:text-charcoal-300 sm:text-[0.8125rem]">
+        {stat.label}
+        <span aria-hidden className="stat-line mt-1.5 block h-[2px] w-10 rounded-full bg-crimson" />
+      </dt>
+    </div>
+  );
+}
 
 /**
  * Headline numbers (src/data/proof.ts), shown in the hero. Placeholder values render in the
@@ -9,19 +90,7 @@ export function ProofStrip({ className = '' }: { className?: string }) {
   return (
     <dl aria-label="Aark in numbers" className={`grid grid-cols-3 gap-2 sm:gap-4 ${className}`}>
       {proofStats.map((s) => (
-        <div
-          key={s.id}
-          className={`relative rounded-xl bg-white/80 px-2.5 py-3 dark:bg-charcoal-800/70 sm:rounded-2xl sm:px-4 sm:py-4 ${
-            s.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'border border-charcoal-900/10 dark:border-white/10'
-          }`}
-        >
-          {s.sample && <SampleChip className="absolute right-2 top-2 sm:right-3 sm:top-3" />}
-          {s.placeholder && <PlaceholderChip className="absolute -top-2 right-2 !px-1.5 !text-[0.5625rem] sm:right-3" />}
-          <dd className="font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-[2rem]">
-            {s.value}
-          </dd>
-          <dt className="mt-1.5 text-[0.6875rem] leading-snug text-charcoal-600 dark:text-charcoal-300 sm:text-[0.8125rem]">{s.label}</dt>
-        </div>
+        <StatCard key={s.id} stat={s} />
       ))}
     </dl>
   );
