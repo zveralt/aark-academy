@@ -1,9 +1,9 @@
+import { CtaBand } from '@/components/ui/CtaBand';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { PageHero } from '@/components/pages/PageHero';
-import { ApplyBand } from '@/components/sections/ApplyBand';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
 import { chipClass } from '@/components/ui/chips';
 import { courses, courseSubjects, slugify } from '@/data/courses';
@@ -152,7 +152,13 @@ export function CoursesPage() {
         )}
       </section>
 
-      <ApplyBand className="mt-16 sm:mt-24" />
+      <CtaBand
+        className="mt-16 sm:mt-24"
+        eyebrow="Admissions open · May/June 2027"
+        headline="Pick your subjects. Start with Aark."
+        accent="Start"
+        body="Choose your level and subjects on the form. Admissions confirms your batch and fees."
+      />
     </div>
   );
 }

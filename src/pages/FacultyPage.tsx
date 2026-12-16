@@ -1,3 +1,4 @@
+import { CtaBand } from '@/components/ui/CtaBand';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
@@ -182,6 +183,14 @@ export function FacultyPage() {
           </div>
         )}
       </section>
+
+      <CtaBand
+        className="pb-24 pt-20 sm:pb-28 sm:pt-24"
+        eyebrow="Admissions open · May/June 2027"
+        headline="Learn from Karachi’s best."
+        accent="best"
+        body="Live online O Level and A Level classes, taught by the teachers on this page."
+      />
 
       <LazyFacultyOverlay member={active} onClose={requestClose} />
     </div>

@@ -1,3 +1,5 @@
+import { CtaBand } from '@/components/ui/CtaBand';
+import { whatsappHref } from '@/data/contact';
 import { useEffect } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { PageHero } from '@/components/pages/PageHero';
@@ -45,6 +47,15 @@ export function ContactPage() {
           <InquiryForm />
         </div>
       </div>
+      <CtaBand
+        className="pb-24 pt-20 sm:pb-28 sm:pt-24"
+        eyebrow="Admissions · WhatsApp"
+        headline="Rather chat? WhatsApp us."
+        accent="WhatsApp"
+        body="Send your level and subjects. Admissions replies with batch timings and fees."
+        primary={{ label: 'WhatsApp us', href: whatsappHref('Hi Aark, I want to know about classes and fees.'), external: true }}
+        secondary={null}
+      />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Users, Wallet } from 'lucide-react';
-import { ApplyBand } from '@/components/sections/ApplyBand';
+import { CtaBand } from '@/components/ui/CtaBand';
 import { TeacherAvatar } from '@/components/courses/CourseCard';
 import { PortraitPlaceholder } from '@/components/faculty/PortraitPlaceholder';
 import { Button } from '@/components/ui/Button';
@@ -245,12 +245,13 @@ export function CoursePage() {
         </section>
       )}
 
-      <ApplyBand
+      <CtaBand
         className="mt-20 sm:mt-24"
-        title={`Apply for ${course.levelLabel} ${course.subject}`}
-        level={course.level}
-        subject={course.subject}
-        teacher={picked ?? undefined}
+        eyebrow={`Admissions open · ${course.levelLabel}`}
+        headline={`Start ${course.subject} with Aark.`}
+        accent={course.subject}
+        body="Live online classes with Aark’s subject specialists. Admissions confirms your batch and fees."
+        primary={{ label: 'Apply now', href: applyHref({ level: course.level, subject: course.subject, teacher: picked ?? undefined }) }}
       />
     </div>
   );
