@@ -32,7 +32,7 @@ export function AdmissionsCTA() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <Button href={SIGNUP_HREF} variant="secondary">
-                  Create account
+                  Apply now
                 </Button>
                 <Button
                   href="/contact?topic=admissions"

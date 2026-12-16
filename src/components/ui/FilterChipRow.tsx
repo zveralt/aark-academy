@@ -30,4 +30,5 @@ export function FilterChipRow({
 }
 
 export const filterChipBase =
-  'inline-flex h-11 shrink-0 snap-start items-center whitespace-nowrap rounded-full px-3.5 text-[0.8125rem] font-medium transition-[transform,border-color,background-color,background-image,color,box-shadow] duration-300 ease-premium';
+  'hover-red inline-flex h-11 shrink-0 snap-start items-center whitespace-nowrap rounded-full px-3.5 text-[0.8125rem] font-medium transition-[transform,border-color,background-color,background-image,color,box-shadow] duration-300 ease-premium';
+

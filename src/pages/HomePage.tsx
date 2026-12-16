@@ -24,11 +24,11 @@ const AdmissionsCTA = lazy(() => import('@/components/sections/AdmissionsCTA').t
 const H = {
   About: [1573, 1257] as [number, number],
   AiTutorDemo: [903, 672] as [number, number],
-  SyllabusExplorer: [2960, 1725] as [number, number],
+  SyllabusExplorer: [3250, 1960] as [number, number],
   PathwayFinder: [957, 869] as [number, number],
   MayJune2027Campaign: [811, 699] as [number, number],
   LearningEcosystem: [1109, 881] as [number, number],
-  Faculty: [1734, 1535] as [number, number],
+  Faculty: [2020, 1770] as [number, number],
   ParentDashboard: [1662, 1085] as [number, number],
   HowToJoin: [1882, 983] as [number, number],
   FeesTimetable: [1139, 872] as [number, number],

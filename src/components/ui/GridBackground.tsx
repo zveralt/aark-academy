@@ -16,8 +16,9 @@ export function GridBackground() {
     // `lite` = low-end device / reduced motion (inline script in index.html): keep the static grid only.
     if (!fine || reduce || document.documentElement.classList.contains('lite')) return;
 
-    // The lit-grid spotlight is a small moving layer; it needs the stage width to keep its lines on the page grid.
-    const setWidth = () => el.style.setProperty('--stage-w', `${el.clientWidth}px`);
+    // The lit-grid spotlight is a small moving layer. Both grids share one whole-pixel offset (--grid-x) and the
+    // layer moves in whole pixels, so the lit lines land exactly on the base grid lines at any width.
+    const setWidth = () => el.style.setProperty('--grid-x', `${Math.round((el.clientWidth - 80) / 2) % 80}px`);
     setWidth();
     window.addEventListener('resize', setWidth, { passive: true });
 
@@ -32,8 +33,8 @@ export function GridBackground() {
     const tick = () => {
       cx += (tx - cx) * 0.14;
       cy += (ty - cy) * 0.14;
-      el.style.setProperty('--mouse-x', `${cx}px`);
-      el.style.setProperty('--mouse-y', `${cy}px`);
+      el.style.setProperty('--mouse-x', `${Math.round(cx)}px`);
+      el.style.setProperty('--mouse-y', `${Math.round(cy)}px`);
 
       if (lastEvent) {
         const target = (lastEvent.target as Element | null)?.closest?.('[data-spot]') as HTMLElement | null;

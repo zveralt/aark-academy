@@ -7,7 +7,7 @@ export function MayJune2027Campaign() {
   return (
     <section aria-labelledby="mj2027-headline" className="relative py-20 sm:py-24 lg:py-28">
       <div className="container-x">
-        <Reveal className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-charcoal-950 text-white shadow-[0_40px_120px_-60px_rgba(8,12,24,0.9)]">
+        <Reveal className="relative isolate overflow-hidden rounded-[1.75rem] border border-crimson-400/20 bg-[linear-gradient(135deg,#7a162c,#93152e_55%,#b41430)] text-white shadow-[0_40px_120px_-60px_rgba(8,12,24,0.9)]">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(30,77,140,0.35),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(237,41,71,0.22),transparent_50%)]" />
             <div className="absolute -right-16 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full border border-white/10" />
@@ -28,7 +28,7 @@ export function MayJune2027Campaign() {
                 className="mt-8 max-w-3xl font-display text-[2.35rem] font-bold leading-[1.05] tracking-[-0.045em] text-balance sm:text-5xl lg:text-[3.75rem]"
               >
                 Prepare for May/June 2027 with{' '}
-                <span className="accent-serif text-crimson">Aark Academy.</span>
+                <span className="accent-serif text-crimson-200">Aark Academy.</span>
               </h2>
               <p className="mt-6 max-w-2xl text-lede text-white/75">
                 Get structured academic support, explore our Cambridge programmes and take the next step towards your examinations — across O Level, IGCSE and AS & A Level subjects.

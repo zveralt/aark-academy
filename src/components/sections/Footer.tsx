@@ -38,7 +38,7 @@ export function Footer() {
     >
       <div aria-hidden className="h-[2px] bg-crimson" />
       <div className="container-x pt-20 lg:pt-28">
-        <div className="grid grid-cols-1 gap-12 border-b border-charcoal-900/10 pb-16 dark:border-white/10 lg:grid-cols-12 lg:gap-10 lg:pb-20">
+        <div className="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-12 lg:gap-10 lg:pb-20">
           <div className="lg:col-span-7">
             <Logo className="h-16 sm:h-20" />
             <p className="mt-10 max-w-2xl font-display text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-charcoal-900 text-balance dark:text-white sm:text-[2.75rem]">
@@ -115,7 +115,7 @@ export function Footer() {
             </div>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-4">
               <a href={LMS_LOGIN} className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
-                Log in to Learn360
+                Log in to Aark Portal
               </a>
               <Link to="/ai-tutor" className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
                 AI Tutor
@@ -130,7 +130,7 @@ export function Footer() {
         className="footer-watermark pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-charcoal-900/[0.04] dark:text-white/[0.04]"
       />
 
-      <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 py-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
+      <div className="container-x flex flex-col items-start justify-between gap-4 py-8 caption text-charcoal-500 dark:text-charcoal-400 sm:flex-row sm:items-center">
         <p suppressHydrationWarning>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
         <button

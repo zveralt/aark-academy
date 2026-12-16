@@ -58,7 +58,7 @@ export function FeesTimetable() {
   const panelId = `${uid}-panel`;
 
   return (
-    <section id="fees" aria-labelledby={`${uid}-heading`} className="section-y border-y border-charcoal-900/10 bg-white/55 dark:border-white/[0.06] dark:bg-charcoal-800/25">
+    <section id="fees" aria-labelledby={`${uid}-heading`} className="section-y bg-white/55 dark:bg-charcoal-800/25">
       <div className="container-x">
         {dev && (sampleFeesShown || campusUnconfirmed) && (
           <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
@@ -101,10 +101,10 @@ export function FeesTimetable() {
                   aria-controls={panelId}
                   tabIndex={i === levelIndex ? 0 : -1}
                   onClick={() => selectLevel(i)}
-                  className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold transition-colors ${focusRing} ${
+                  className={`hover-red min-h-11 shrink-0 whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold ${focusRing} ${
                     i === levelIndex
                       ? 'bg-crimson-600 text-white'
-                      : 'text-charcoal-700 hover:bg-charcoal-900/[0.05] hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:bg-white/[0.06] dark:hover:text-white'
+                      : 'text-charcoal-700 dark:text-charcoal-200'
                   }`}
                 >
                   {l.label}

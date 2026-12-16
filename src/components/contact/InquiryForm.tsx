@@ -3,12 +3,13 @@ import { useSearchParams } from 'react-router-dom';
 import { summaryFromParams } from '@/lib/pathwayFinder';
 import { Button } from '@/components/ui/Button';
 import { LightSelectField } from '@/components/ui/SelectField';
-import { programs } from '@/data/content';
+import { courses, slugify } from '@/data/courses';
+import { facultyBySlug, LEVEL_LABEL, levelFromSlug, LEVEL_SLUG, type FacultyLevel } from '@/data/faculty';
 import { inquiryTopics, validateInquiry, type InquiryTopic } from '../../../lib/inquiries/schema';
 
 const topicLabels: Record<InquiryTopic, string> = {
   admissions: 'Admissions',
-  programs: 'A programme',
+  programs: 'Joining a course',
   portal: 'Student portal',
   general: 'Something else',
 };
@@ -19,27 +20,53 @@ const fieldClass =
 export function InquiryForm() {
   const [params] = useSearchParams();
   const requestedTopic = params.get('topic');
-  const requestedProgram = params.get('program');
   const initialTopic = inquiryTopics.includes(requestedTopic as InquiryTopic)
     ? (requestedTopic as InquiryTopic)
     : 'admissions';
-  const initialProgram = programs.some((program) => program.slug === requestedProgram)
-    ? requestedProgram ?? ''
-    : '';
+  const initialLevel = levelFromSlug(params.get('level'));
+  const initialSubject =
+    courses.find((c) => (!initialLevel || c.level === initialLevel) && c.subjectSlug === params.get('subject'))?.subject ?? '';
+  const initialTeacher = facultyBySlug(params.get('teacher'))?.slug ?? '';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState<InquiryTopic>(initialTopic);
-  const [program, setProgram] = useState(initialProgram);
+  const [level, setLevel] = useState<FacultyLevel | ''>(initialLevel ?? '');
+  const [subject, setSubject] = useState(initialSubject);
+  const [teacher, setTeacher] = useState(initialTeacher);
+  const levelCourses = courses.filter((c) => !level || c.level === level);
+  const subjectOptions = [...new Set(levelCourses.map((c) => c.subject))];
+  const course = level ? courses.find((c) => c.level === level && c.subject === subject) : null;
+  const teacherOptions = course
+    ? course.teachers
+    : [...new Map(levelCourses.filter((c) => !subject || c.subject === subject).flatMap((c) => c.teachers).map((t) => [t.slug, t])).values()];
+  const teacherName = facultyBySlug(teacher)?.name;
+  const courseLine = [
+    level || subject ? `Course: ${[level ? LEVEL_LABEL[level] : '', subject].filter(Boolean).join(' ')}` : '',
+    teacherName ? `Teacher: ${teacherName}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const [message, setMessage] = useState(() => summaryFromParams(params));
   const [company, setCompany] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
 
   const payload = useMemo(
-    () => ({ name, email, phone, topic, program: topic === 'programs' ? program : '', message }),
-    [name, email, phone, topic, program, message]
+    () => {
+      // No DB column for course/teacher: they are folded into the stored message text.
+      const withCourse = topic === 'programs' && courseLine;
+      return {
+        name,
+        email,
+        phone,
+        topic,
+        program: topic === 'programs' && level ? `${LEVEL_SLUG[level]}${subject ? `/${slugify(subject)}` : ''}` : '',
+        message: withCourse ? `${courseLine}\n\n${message || 'I would like to apply.'}` : message,
+      };
+    },
+    [name, email, phone, topic, level, subject, courseLine, message]
   );
 
   async function onSubmit(event: FormEvent) {
@@ -85,7 +112,7 @@ export function InquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-[1.25rem] border border-charcoal-900/10 bg-white px-6 py-8 dark:border-white/10 dark:bg-charcoal-800/60 sm:px-10 sm:py-10">
+    <form id="inquiry" onSubmit={onSubmit} noValidate className="relative rounded-[1.25rem] border border-charcoal-900/10 bg-white px-6 py-8 dark:border-white/10 dark:bg-charcoal-800/60 sm:px-10 sm:py-10">
       <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         Company
         <input tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} />
@@ -115,18 +142,46 @@ export function InquiryForm() {
         </LightSelectField>
       </div>
       {topic === 'programs' && (
-        <LightSelectField
-          className="mt-5"
-          label="Programme"
-          name="program"
-          value={program}
-          onChange={(e) => setProgram(e.target.value)}
-        >
-          <option value="">Not sure yet</option>
-          {programs.map((item) => (
-            <option key={item.slug} value={item.slug}>{item.title}</option>
-          ))}
-        </LightSelectField>
+        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <LightSelectField
+            label="Level"
+            name="level"
+            value={level}
+            onChange={(e) => {
+              const next = e.target.value as FacultyLevel | '';
+              setLevel(next);
+              if (next && subject && !courses.some((c) => c.level === next && c.subject === subject)) setSubject('');
+              const still = courses.find((c) => c.level === next && c.subject === subject);
+              if (teacher && next && !still?.teachers.some((t) => t.slug === teacher)) setTeacher('');
+            }}
+          >
+            <option value="">Not sure yet</option>
+            <option value="O">O Level / IGCSE</option>
+            <option value="A">AS &amp; A Level</option>
+          </LightSelectField>
+          <LightSelectField
+            label="Subject (course)"
+            name="subject"
+            value={subject}
+            onChange={(e) => {
+              const next = e.target.value;
+              setSubject(next);
+              const c = courses.find((x) => (!level || x.level === level) && x.subject === next);
+              if (teacher && next && !c?.teachers.some((t) => t.slug === teacher)) setTeacher('');
+            }}
+          >
+            <option value="">Not sure yet</option>
+            {subjectOptions.map((item) => (
+              <option key={item} value={item}>{item}</option>
+            ))}
+          </LightSelectField>
+          <LightSelectField label="Preferred teacher" name="teacher" value={teacher} onChange={(e) => setTeacher(e.target.value)}>
+            <option value="">No preference</option>
+            {teacherOptions.map((t) => (
+              <option key={t.slug} value={t.slug}>{t.name}</option>
+            ))}
+          </LightSelectField>
+        </div>
       )}
       <label className="mt-5 block text-[0.875rem] font-medium text-charcoal-900 dark:text-white">
         Message
@@ -137,7 +192,7 @@ export function InquiryForm() {
       )}
       <div className="mt-8">
         <Button type="submit" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Sending…' : 'Send inquiry'}
+          {status === 'submitting' ? 'Sending…' : topic === 'programs' ? 'Apply now' : 'Send inquiry'}
         </Button>
       </div>
     </form>

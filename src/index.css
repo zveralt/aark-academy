@@ -380,7 +380,7 @@
   .aark-grid,
   .aark-grid-lit {
     background-size: 80px 80px;
-    background-position: center top;
+    background-position: var(--grid-x, center) 0;
   }
   .aark-grid {
     background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -408,7 +408,7 @@
     width: calc(var(--spot-r) * 2);
     height: calc(var(--spot-r) * 2);
     transform: translate3d(calc(var(--mouse-x) - var(--spot-r)), calc(var(--mouse-y) - var(--spot-r)), 0);
-    background-position: calc((var(--stage-w, 100vw) - 80px) / 2 - var(--mouse-x) + var(--spot-r)) calc(var(--spot-r) - var(--mouse-y));
+    background-position: calc(var(--grid-x, 0px) - var(--mouse-x) + var(--spot-r)) calc(var(--spot-r) - var(--mouse-y));
     -webkit-mask-image: radial-gradient(circle var(--spot-r) at center, #000, transparent 80%);
     mask-image: radial-gradient(circle var(--spot-r) at center, #000, transparent 80%);
   }
@@ -423,13 +423,44 @@
     display: none;
   }
 
-  /* Local grid variant for dark feature bands */
-  .band-grid {
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 85%);
-    mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 20%, transparent 85%);
+  /* One shared red-gradient hover for chips, pills, buttons and menu items. */
+  .hover-red {
+    transition-property: transform, border-color, background-color, background-image, color, box-shadow;
+    transition-duration: 300ms;
+  }
+  @media (hover: hover) {
+    .hover-red:hover,
+    .hover-red[aria-current='page']:hover {
+      background-image: linear-gradient(135deg, #ff5c63, #ed2947 55%, #b41430);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 14px 30px -16px rgba(237, 41, 71, 0.55);
+    }
+    .hover-red:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hover-red:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+  /* Solid chip surface: grid lines never show through. Active = crimson in both themes. */
+  .chip-solid {
+    background-color: #fff;
+    border: 1px solid rgba(17, 24, 39, 0.1);
+    color: #3f4652;
+  }
+  .dark .chip-solid {
+    background-color: #161b24;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #d1d5db;
+  }
+  .chip-active,
+  .dark .chip-active {
+    background-color: #d91a38;
+    border-color: transparent;
+    color: #fff;
   }
 
   /* ---------- Cursor spotlight (driven by GridBackground) ---------- */

@@ -17,13 +17,13 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-crimson-600 text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)] hover:bg-crimson-700 hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_40px_-14px_rgba(237,41,71,0.75)]',
+    'bg-crimson-600 text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)] hover:bg-crimson-700 hover:bg-[linear-gradient(135deg,#ed2947,#b41430_60%,#93152e)] hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_40px_-14px_rgba(237,41,71,0.75)] motion-safe:hover:-translate-y-0.5',
   secondary:
-    'bg-charcoal-900 text-white hover:bg-charcoal-700 dark:bg-white dark:text-charcoal-900 dark:hover:bg-charcoal-100',
+    'hover-red border border-crimson-600/35 bg-crimson-50 text-crimson-700 dark:border-crimson-400/35 dark:bg-crimson-500/10 dark:text-crimson-200',
   outline:
-    'border border-charcoal-900/15 text-charcoal-900 hover:border-charcoal-900/40 hover:bg-charcoal-900/[0.03] dark:border-white/15 dark:text-white dark:hover:border-white/40 dark:hover:bg-white/[0.04]',
+    'hover-red border border-charcoal-900/15 bg-white text-charcoal-900 dark:border-white/15 dark:bg-charcoal-900 dark:text-white',
   inverse:
-    'border border-white/20 text-white hover:border-white/50 hover:bg-white/[0.06]',
+    'hover-red border border-white/20 text-white',
   ghost:
     'px-0 pl-0 pr-0 text-charcoal-900 hover:text-crimson dark:text-white dark:hover:text-crimson-300',
 };

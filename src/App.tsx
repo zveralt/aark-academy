@@ -1,5 +1,5 @@
-import { Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Suspense, useEffect, useRef } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { FloatingActions } from '@/components/FloatingActions';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/sections/Footer';
@@ -15,6 +15,7 @@ const { about: AboutPage, courses: CoursesPage, course: CoursePage, faculty: Fac
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  const prevPath = useRef(pathname);
 
   useEffect(() => {
     if (hash) {
@@ -32,7 +33,11 @@ function ScrollManager() {
       go();
       return () => window.clearTimeout(timer);
     }
-    window.scrollTo(0, 0);
+    // Opening or closing a teacher profile (/faculty/teacher/<slug>) keeps the list's scroll position.
+    const isTeacher = (path: string) => path.startsWith('/faculty/teacher/');
+    const keep = isTeacher(pathname) || isTeacher(prevPath.current);
+    prevPath.current = pathname;
+    if (!keep) window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   useEffect(() => {
@@ -65,8 +70,12 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/courses" element={<CoursesPage />} />
-          <Route path="/courses/:slug" element={<CoursePage />} />
+          <Route path="/courses/:level/:subject" element={<CoursePage />} />
+          <Route path="/courses/:slug" element={<Navigate to="/courses" replace />} />
           <Route path="/faculty" element={<FacultyPage />} />
+          <Route path="/faculty/o-level" element={<FacultyPage />} />
+          <Route path="/faculty/a-level" element={<FacultyPage />} />
+          <Route path="/faculty/teacher/:slug" element={<FacultyPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/ai-tutor" element={<AiTutorPage />} />
           <Route path="/student-portal" element={<StudentPortalPage />} />

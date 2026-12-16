@@ -31,7 +31,7 @@ export const howToJoin = {
     },
     {
       title: 'You’re in',
-      body: 'Once admissions enrol you, log in to Learn360 for your classes and course material.',
+      body: 'Once admissions enrol you, your classes and course material appear in your Aark Portal.',
       art: 'portal',
     },
   ] satisfies JoinStep[],

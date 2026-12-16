@@ -298,7 +298,7 @@ export function PathwayFinder() {
               answers && (
                 <section
                   aria-labelledby="result-heading"
-                  className="pf-in relative overflow-clip rounded-[1.75rem] border border-white/10 bg-charcoal-950 p-6 text-white shadow-[0_40px_80px_-50px_rgba(237,41,71,0.6)] sm:p-9"
+                  className="pf-in relative overflow-clip rounded-[1.75rem] border border-crimson-400/20 bg-[linear-gradient(135deg,#7a162c,#93152e_55%,#b41430)] p-6 text-white shadow-[0_40px_80px_-50px_rgba(237,41,71,0.6)] sm:p-9"
                 >
                   <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-crimson/25 blur-3xl" />
                   <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-56 w-56 rounded-full bg-azure-500/10 blur-3xl" />
@@ -352,7 +352,7 @@ export function PathwayFinder() {
                     </dl>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                      <Button href={applyHref}>Create account</Button>
+                      <Button href={applyHref}>Apply now</Button>
                       <Button href={PATHWAYS[result.pathway].href} variant="inverse">
                         {result.pathway === 'subject-specific' ? 'Browse all courses' : `See ${PATHWAYS[result.pathway].title} courses`}
                       </Button>

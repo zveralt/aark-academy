@@ -108,12 +108,12 @@ export function answersToParams(answers: QuizAnswers, pathway: PathwayId) {
 }
 
 /** Link to the homepage registration form, pre-filled from the quiz (level, subjects, session). */
+/** "Apply now" from the quiz: the /contact lead form, with the answers written into the message. */
 export function registerHref(answers: QuizAnswers, pathway: PathwayId) {
-  const fromAnswer = { pre: 'o-level', 'o-level': 'o-level', igcse: 'igcse', 'post-o': 'as', 'a-level': 'as' } as const;
-  const level =
-    pathway === 'o-level' || pathway === 'igcse' ? pathway : pathway === 'as-a-level' ? 'as' : fromAnswer[answers.level];
-  const q = new URLSearchParams({ level, subjects: answers.subjects.join(','), session: answers.session });
-  return `/?${q.toString()}#register`;
+  const q = new URLSearchParams({ topic: 'programs', pathway, level: answers.level, session: answers.session });
+  if (answers.subjects.length) q.set('subjects', answers.subjects.join(','));
+  if (answers.goal) q.set('goal', answers.goal);
+  return `/contact?${q.toString()}#inquiry`;
 }
 
 const labelOf = <T extends string>(opts: { value: T; label: string }[], v: string | null) =>

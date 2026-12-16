@@ -1,17 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PRICE_TO_BE_LISTED, courseCardDescription, resolveCoursePresentation } from './courseDescriptions';
-import type { CatalogueCourse } from '@/lib/lmsCourses';
-
-const base = (overrides: Partial<CatalogueCourse>): CatalogueCourse => ({
-  courseId: '1',
-  courseTitle: 'Test',
-  slug: 'test-1',
-  qualification: 'o-level',
-  subject: 'Mathematics',
-  syllabusCode: '4024',
-  batches: [],
-  ...overrides,
-});
+const base = (o: { syllabusCode: string | null; qualification?: string }) => o;
 
 describe('courseDescriptions', () => {
   it('maps descriptions by syllabus code rather than array order', () => {

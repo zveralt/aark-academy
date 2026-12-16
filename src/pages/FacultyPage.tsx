@@ -3,25 +3,49 @@ import { Search } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
 import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
+import { chipClass } from '@/components/ui/chips';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  facultyBySlug,
   facultySubjects,
   filterFacultyGroups,
+  LEVEL_LABEL,
   OTHER_SUBJECTS_LABEL,
+  parseFacultyPath,
+  teacherPath,
   type FacultyMember,
 } from '@/data/faculty';
-import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
 
 export function FacultyPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('');
-  const [active, setActive] = useState<FacultyMember | null>(null);
-  const subjects = useMemo(() => facultySubjects(), []);
-  const closeProfile = useCallback(() => setActive(null), []);
-  const requestClose = useHistoryOverlay(active?.id ?? null, closeProfile);
+  const parsed = parseFacultyPath(location.pathname);
+  const active = facultyBySlug(parsed.teacher);
+  const from = (location.state as { from?: string } | null)?.from;
+  // Behind an open profile, keep the list the visitor came from.
+  const level = parsed.teacher ? parseFacultyPath(from ?? '/faculty').level : parsed.level;
+  const subjects = useMemo(() => facultySubjects(level), [level]);
+
+  const requestClose = useCallback(() => {
+    if (from) navigate(-1);
+    else navigate('/faculty', { replace: true });
+  }, [from, navigate]);
+  const open = (member: FacultyMember) =>
+    navigate(teacherPath(member), { state: { from: location.pathname }, replace: Boolean(parsed.teacher) });
 
   useEffect(() => {
-    document.title = 'Faculty — Aark Academy';
-  }, []);
+    document.title = active
+      ? `${active.name} — Faculty — Aark Academy`
+      : level
+        ? `${LEVEL_LABEL[level]} Faculty — Aark Academy`
+        : 'Faculty — Aark Academy';
+  }, [active, level]);
+
+  useEffect(() => {
+    if (subject && subject !== OTHER_SUBJECTS_LABEL && !subjects.includes(subject)) setSubject('');
+  }, [subject, subjects]);
 
   useEffect(() => {
     if (!active) return;
@@ -37,24 +61,38 @@ export function FacultyPage() {
     };
   }, [active, requestClose]);
 
-  const groups = useMemo(() => filterFacultyGroups(subject, query), [query, subject]);
-
-  const chipInactive =
-    'border border-charcoal-900/10 text-charcoal-600 [@media(hover:hover)]:hover:border-crimson/45 [@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,250,255,0.94))] [@media(hover:hover)]:hover:text-charcoal-900 dark:border-white/10 dark:text-charcoal-300 dark:[@media(hover:hover)]:hover:border-crimson/45 dark:[@media(hover:hover)]:hover:bg-[linear-gradient(180deg,rgba(25,31,42,0.96),rgba(17,24,39,0.96))] dark:[@media(hover:hover)]:hover:text-white [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:motion-safe:hover:shadow-[0_14px_30px_-20px_rgba(237,41,71,0.38)]';
-  const chipActive = 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900';
+  const groups = useMemo(() => filterFacultyGroups(subject, query, level), [query, subject, level]);
+  const chipItems = level ? subjects : [...subjects, OTHER_SUBJECTS_LABEL];
+  const tabs = [
+    { label: 'All faculty', href: '/faculty', on: !level },
+    { label: 'O Level faculty', href: '/faculty/o-level', on: level === 'O' },
+    { label: 'A Level faculty', href: '/faculty/a-level', on: level === 'A' },
+  ];
 
   return (
     <div className="pb-[calc(6rem+env(safe-area-inset-bottom))] pt-32 sm:pb-28 sm:pt-40 lg:pt-44">
       <header className="container-x">
-        <span className="eyebrow">OUR FACULTY</span>
+        <span className="eyebrow">{level ? `${LEVEL_LABEL[level].toUpperCase()} FACULTY` : 'OUR FACULTY'}</span>
         <h1 className="h-section mt-5 max-w-5xl sm:mt-6">
           Meet the Educators Who{' '}
           <span className="accent-serif text-crimson">Shape Your Journey.</span>
         </h1>
         <p className="mt-5 max-w-3xl text-lede text-charcoal-600 dark:text-charcoal-200 sm:mt-6">
           A dedicated team of educators supporting students across Cambridge O
-          Level, IGCSE and A Level programmes.
+          Level / IGCSE and AS &amp; A Level programmes.
         </p>
+        <nav aria-label="Faculty by level" className="mt-6 flex flex-wrap gap-2">
+          {tabs.map((tab) => (
+            <Link
+              key={tab.href}
+              to={tab.href}
+              aria-current={tab.on ? 'page' : undefined}
+              className={`${filterChipBase} ${chipClass(tab.on)} font-semibold`}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
       <section className="container-x mt-8 lg:mt-14">
@@ -75,16 +113,16 @@ export function FacultyPage() {
               <button
                 type="button"
                 onClick={() => setSubject('')}
-                className={`${filterChipBase} ${!subject ? chipActive : chipInactive}`}
+                className={`${filterChipBase} ${chipClass(!subject)}`}
               >
                 All Faculty
               </button>
-              {[...subjects, OTHER_SUBJECTS_LABEL].map((item) => (
+              {chipItems.map((item) => (
                 <button
                   key={item}
                   type="button"
-                  onClick={() => setSubject(item)}
-                  className={`${filterChipBase} ${subject === item ? chipActive : chipInactive}`}
+                  onClick={() => setSubject(subject === item ? '' : item)}
+                  className={`${filterChipBase} ${chipClass(subject === item)}`}
                 >
                   {item}
                 </button>
@@ -94,7 +132,7 @@ export function FacultyPage() {
         </div>
 
         {groups.length === 0 ? (
-          <div className="mt-8 rounded-[1.25rem] border border-charcoal-900/10 px-6 py-10 dark:border-white/10">
+          <div className="mt-8 rounded-[1.25rem] border border-charcoal-900/10 bg-white px-6 py-10 dark:border-white/10 dark:bg-charcoal-900">
             <h2 className="font-display text-2xl font-semibold text-charcoal-900 dark:text-white">No matching faculty</h2>
             <p className="mt-3 body-copy text-charcoal-600 dark:text-charcoal-400">
               Try another name or subject filter.
@@ -111,11 +149,11 @@ export function FacultyPage() {
             {groups.map((group, groupIndex) => (
               <section
                 key={group.id}
-                aria-labelledby={group.heading ? `faculty-${group.id}` : undefined}
-                aria-label={group.heading ? undefined : 'More faculty'}
+                aria-labelledby={group.heading && !level ? `faculty-${group.id}` : undefined}
+                aria-label={group.heading && !level ? undefined : group.heading ?? 'More faculty'}
                 className="mt-8 sm:mt-12"
               >
-                {group.heading && (
+                {group.heading && !level && (
                   <h2
                     id={`faculty-${group.id}`}
                     className="font-display text-2xl font-semibold tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-3xl"
@@ -125,7 +163,7 @@ export function FacultyPage() {
                 )}
                 <div
                   className={`grid grid-cols-2 items-stretch gap-2.5 sm:gap-5 lg:grid-cols-4 lg:gap-6 [perspective:1200px] ${
-                    group.heading ? 'mt-4 sm:mt-6' : ''
+                    group.heading && !level ? 'mt-4 sm:mt-6' : ''
                   }`}
                 >
                   {group.members.map((member, i) => (
@@ -134,7 +172,7 @@ export function FacultyPage() {
                       member={member}
                       headingLevel="h3"
                       priority={groupIndex === 0 && i < 4}
-                      onOpen={() => setActive(member)}
+                      onOpen={() => open(member)}
                     />
                   ))}
                 </div>

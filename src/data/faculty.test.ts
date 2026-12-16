@@ -1,63 +1,54 @@
 import { describe, expect, it } from 'vitest';
 import {
+  facultyBySlug,
   facultyGroups,
   facultyMembers,
-  facultySections,
   featuredFaculty,
   filterFacultyGroups,
   OTHER_SUBJECTS_LABEL,
-  unorderedFacultyIds,
+  subjectRank,
+  teacherCourses,
 } from './faculty';
 
-describe('faculty order', () => {
-  it('places every roster teacher exactly once', () => {
-    const ids = facultySections.flatMap((section) => section.memberIds);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(unorderedFacultyIds()).toEqual([]);
-    expect(facultyMembers).toHaveLength(ids.length);
-  });
-
-  it('opens with O2 (Islamiyat, Pakistan Studies, Urdu) and then O3 Science Line 1', () => {
-    expect(facultyMembers.slice(0, 8).map((member) => member.subject)).toEqual([
-      'Islamiyat',
-      'Pakistan Studies',
-      'Urdu',
-      'Urdu',
-      'Physics',
-      'Chemistry',
-      'Biology',
-      'Computer Science',
-    ]);
-  });
-
-  it('uses the O Level and A Level headings, with the unassigned teachers last', () => {
+describe('faculty groups', () => {
+  it('uses the O Level and A Level headings, with Kamran Ghulam alone in the untitled group', () => {
     expect(facultyGroups.map((group) => group.heading)).toEqual(['O Level', 'A Level', null]);
-    expect(facultyGroups[facultyGroups.length - 1]!.members.every((member) => member.subject === null)).toBe(true);
+    expect(facultyGroups[2]!.members.map((m) => m.id)).toEqual(['kamran-ghulam']);
   });
 
-  it('puts the A Level teachers in the client order', () => {
-    expect(facultySections[1]!.memberIds).toEqual([
-      'mahad-aamir',
-      'kashif-ismail',
-      'yahya-khan',
-      'rehan-rehman',
-      'ahmed-bawany',
-      'ali-hassan',
-      'usama-rasheed',
-      'sami-khatri',
-    ]);
+  it('lists every teacher once overall, and both-level teachers in both groups', () => {
+    expect(new Set(facultyMembers.map((m) => m.id)).size).toBe(facultyMembers.length);
+    expect(facultyMembers).toHaveLength(49);
+    const ids = (i: number) => facultyGroups[i]!.members.map((m) => m.id);
+    expect(ids(0)).toContain('adeel-paperwala');
+    expect(ids(1)).toContain('adeel-paperwala');
+    expect(ids(0)).not.toContain('yahya-khan');
+    expect(ids(1)).not.toContain('khurram-hussain');
   });
 
-  it('keeps teachers of the same subject next to each other within each level', () => {
-    const family = (subject: string | null) => (subject ?? '').replace(/^Additional /, '');
-    for (const group of facultyGroups) {
-      const runs = group.members.map((member) => family(member.subject)).filter((s, i, all) => s !== all[i - 1]);
-      expect(new Set(runs).size, `${group.id}: ${runs.join(', ')}`).toBe(runs.length);
+  it('orders teachers by subject within each group', () => {
+    for (const group of facultyGroups.slice(0, 2)) {
+      const ranks = group.members.map((m) => subjectRank(m.subjects[0]));
+      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
     }
   });
 
-  it('feeds the homepage strip from the start of the same order', () => {
+  it('opens with Islamiyat and feeds the homepage strip from the same order', () => {
+    expect(facultyMembers[0]!.id).toBe('khurram-hussain');
     expect(featuredFaculty()).toEqual(facultyMembers.slice(0, 8));
+  });
+
+  it('gives Sahar Jabeen Environmental Management at O Level only', () => {
+    const sahar = facultyBySlug('sahar-jabeen')!;
+    expect(teacherCourses(sahar)).toEqual([
+      { level: 'O', subject: 'Sociology' },
+      { level: 'O', subject: 'Environmental Management' },
+      { level: 'A', subject: 'Sociology' },
+    ]);
+  });
+
+  it('shows Dr. Yahya Khan with his title', () => {
+    expect(facultyBySlug('yahya-khan')!.name).toBe('Dr. Yahya Khan');
   });
 });
 
@@ -65,23 +56,20 @@ describe('filterFacultyGroups', () => {
   it('keeps headings only for groups with matches', () => {
     const groups = filterFacultyGroups('Psychology', '');
     expect(groups.map((group) => group.id)).toEqual(['a-level']);
-    expect(groups[0]!.members.map((member) => member.id)).toEqual(['rehan-rehman']);
+    expect(groups[0]!.members.map((member) => member.id)).toEqual(['rehan-rehman', 'bilal-hassan']);
   });
 
-  it('keeps display order within a subject across levels', () => {
-    const ids = filterFacultyGroups('Computer Science', '').flatMap((group) => group.members.map((m) => m.id));
-    expect(ids).toEqual(['zafar-ali-khan', 'zain-merchant', 'sami-khatri']);
+  it('narrows to one level page', () => {
+    const groups = filterFacultyGroups('', '', 'O');
+    expect(groups.map((group) => group.id)).toEqual(['o-level']);
   });
 
   it('matches teachers with no subject under the other-subjects chip', () => {
-    const groups = filterFacultyGroups(OTHER_SUBJECTS_LABEL, '');
-    expect(groups.map((group) => group.id)).toEqual(['more']);
+    expect(filterFacultyGroups(OTHER_SUBJECTS_LABEL, '').map((group) => group.id)).toEqual(['more']);
   });
 
   it('applies the name search', () => {
-    expect(filterFacultyGroups('', 'mahad').flatMap((group) => group.members.map((m) => m.id))).toEqual([
-      'mahad-aamir',
-    ]);
+    expect(filterFacultyGroups('', 'mahad').flatMap((group) => group.members.map((m) => m.id))).toEqual(['mahad-aamir']);
     expect(filterFacultyGroups('', 'nobody-by-this-name')).toEqual([]);
   });
 });

@@ -1,6 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import type { FacultyMember } from '@/data/faculty';
+import { Link } from 'react-router-dom';
+import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyMember } from '@/data/faculty';
+import { applyHref, courseFor } from '@/data/courses';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
 
@@ -32,15 +34,16 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
   const profile = resolveFacultyProfile(member.id, {
     introduction: member.introduction,
     teachingApproach: member.teachingApproach,
-    levels: member.levels,
+    levels: member.levels.map((l) => `${l}-Level`),
   });
+  const taught = teacherCourses(member);
   const yearsTarget = profile.years ?? 0;
   const credTarget = profile.credentials?.length ?? 0;
   const years = useCountUp(yearsTarget, 1100, Boolean(profile.years));
   const credCount = useCountUp(credTarget, 1000, credTarget > 0);
   const progress = profile.years ? Math.min(100, Math.round((profile.years / 20) * 100)) : undefined;
-  const subjectLabel = member.subject || 'Subject to be published';
-  const levelsLabel = (profile.levels || member.levels || []).join(' · ');
+  const subjectLabel = labelFor(member);
+  const levelsLabel = (profile.levels || []).join(' · ');
 
   const enter = reduce
     ? undefined
@@ -108,11 +111,11 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               {profile.years ? (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
                   {profile.years} yrs · Aark
                 </div>
               ) : (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur md:left-3 md:translate-x-0">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
                   Aark Faculty
                 </div>
               )}
@@ -165,24 +168,32 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               />
             </div>
 
-            {profile.credentials?.length ? (
-              <motion.ul
-                initial={reduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.42, duration: 0.35 }}
-                className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start"
-              >
-                {profile.credentials.map((c) => (
-                  <li
-                    key={c}
-                    className="inline-flex items-center gap-2 rounded-full border border-crimson/15 bg-crimson/[0.04] px-3 py-1.5 text-[0.75rem] font-medium text-charcoal-700 dark:bg-crimson/10 dark:text-charcoal-200"
+            <motion.div
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.42, duration: 0.35 }}
+              className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start"
+            >
+              {taught.map(({ level, subject }) => {
+                const course = courseFor(level, subject);
+                if (!course) return null;
+                return (
+                  <Link
+                    key={course.href}
+                    to={`${course.href}?teacher=${member.slug}`}
+                    className="hover-red inline-flex min-h-10 items-center rounded-full border border-crimson-600/30 bg-crimson-50 px-4 text-[0.8125rem] font-semibold text-crimson-700 dark:border-crimson-400/30 dark:bg-crimson-500/10 dark:text-crimson-200"
                   >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
-                    {c}
-                  </li>
-                ))}
-              </motion.ul>
-            ) : null}
+                    {LEVEL_LABEL[level]} {subject} course
+                  </Link>
+                );
+              })}
+              <Link
+                to={applyHref({ level: taught[0]?.level, subject: taught[0]?.subject, teacher: member.slug })}
+                className="inline-flex min-h-10 items-center rounded-full bg-crimson-600 px-5 text-[0.8125rem] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)] transition hover:bg-[linear-gradient(135deg,#ed2947,#b41430_60%,#93152e)] motion-safe:hover:-translate-y-0.5"
+              >
+                Apply now
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>

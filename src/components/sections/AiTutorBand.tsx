@@ -5,7 +5,7 @@ export function AiTutorBand() {
   return (
     <section className="pb-8">
       <div className="container-x">
-        <Reveal className="grid grid-cols-1 items-end gap-10 border-y border-charcoal-900/10 py-16 dark:border-white/10 lg:grid-cols-12 lg:py-24">
+        <Reveal className="grid grid-cols-1 items-end gap-10 py-16 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
             <span className="eyebrow">AI Tutor</span>
             <h2 className="h-section mt-6">

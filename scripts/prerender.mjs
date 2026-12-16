@@ -26,8 +26,8 @@ fs.writeFileSync(path.join(dist, 'app.html'), shell);
 const PAGE_SOURCES = [
   [/^\/about$/, 'src/pages/AboutPage.tsx'],
   [/^\/courses$/, 'src/pages/CoursesPage.tsx'],
-  [/^\/courses\/[^/]+$/, 'src/pages/CoursePage.tsx'],
-  [/^\/faculty$/, 'src/pages/FacultyPage.tsx'],
+  [/^\/courses\/(o-level|a-level)\/[^/]+$/, 'src/pages/CoursePage.tsx'],
+  [/^\/faculty(\/(o-level|a-level))?$/, 'src/pages/FacultyPage.tsx'],
   [/^\/contact$/, 'src/pages/ContactPage.tsx'],
   [/^\/past-papers$/, 'src/pages/PastPapersPage.tsx'],
 ];

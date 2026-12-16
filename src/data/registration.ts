@@ -16,10 +16,10 @@ export const registration = {
   eyebrow: 'Register',
   title: 'Create your',
   titleAccent: 'student account.',
-  lede: 'Set up your Learn360 login and tell us what you want to study. Once your account is ready, our admissions team confirms fees and adds you to your batch.',
+  lede: 'Set up your Aark Portal login and tell us what you want to study. Once your account is ready, our admissions team confirms fees and adds you to your batch.',
   privacyNote: 'We only use your number to arrange classes.',
   successTitle: 'Your account is ready.',
-  successBody: 'Our admissions team will contact you on WhatsApp to confirm fees and add you to your batch. Your classes will appear in Learn360 once you’re enrolled.',
+  successBody: 'Our admissions team will contact you on WhatsApp to confirm fees and add you to your batch. Your classes will appear in your Aark Portal once you’re enrolled.',
 
   who: [
     { id: 'student', label: 'I’m the student' },
@@ -49,6 +49,9 @@ export const registration = {
     'Islamiyat',
     'Pakistan Studies',
     'Sociology',
+    'Psychology',
+    'Law',
+    'Environmental Management',
   ],
 
   sessions: [

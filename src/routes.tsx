@@ -42,8 +42,9 @@ export function pageFor(pathname: string): Page | undefined {
   if (path === '/') return undefined;
   if (path === '/about') return pages.about;
   if (path === '/courses') return pages.courses;
-  if (/^\/courses\/[^/]+$/.test(path)) return pages.course;
-  if (path === '/faculty') return pages.faculty;
+  if (/^\/courses\/(o-level|a-level)\/[^/]+$/.test(path)) return pages.course;
+  if (/^\/courses\/[^/]+$/.test(path)) return pages.courses; // old links redirect to /courses
+  if (/^\/faculty(\/(o-level|a-level)|\/teacher\/[^/]+)?$/.test(path)) return pages.faculty;
   if (path === '/contact') return pages.contact;
   if (path === '/ai-tutor') return pages.aiTutor;
   if (path === '/student-portal') return pages.studentPortal;

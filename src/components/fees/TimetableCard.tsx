@@ -213,7 +213,7 @@ export function TimetableCard({ group }: Props) {
                       onClick={() => setPickedDay(d.id)}
                       className={`relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center rounded-xl px-2 text-[0.8125rem] font-semibold transition-colors ${focusRing} ${
                         day === d.id
-                          ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900'
+                          ? 'bg-crimson-600 text-white'
                           : 'bg-charcoal-900/[0.04] text-charcoal-700 dark:bg-white/[0.05] dark:text-charcoal-200'
                       }`}
                     >

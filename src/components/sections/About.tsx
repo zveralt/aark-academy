@@ -57,11 +57,11 @@ export function About({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
           </Reveal>
 
           <Reveal className="flex flex-col lg:col-span-5 lg:pl-6 lg:pt-24" delay={120}>
-            <ol className="border-t border-charcoal-900/10 dark:border-white/10">
+            <ol className="">
               {points.map((p, i) => (
                 <li
                   key={p.title}
-                  className="group grid grid-cols-[2.5rem_1fr] gap-x-2 border-b border-charcoal-900/10 py-7 dark:border-white/10"
+                  className="group grid grid-cols-[2.5rem_1fr] gap-x-2 py-7 "
                 >
                   <span className="pt-0.5 text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson-600 dark:text-crimson-400">
                     0{i + 1}

@@ -283,7 +283,7 @@ export function Register() {
           {/* Admission pass: first on mobile (above the form), right column on desktop. */}
           <aside aria-label="Admission pass preview" className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
             <div className="lg:sticky lg:top-28">
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-charcoal-950 p-6 text-white shadow-[0_40px_80px_-50px_rgba(237,41,71,0.55)] sm:p-7">
+              <div className="relative overflow-hidden rounded-[1.5rem] border border-crimson-400/20 bg-[linear-gradient(135deg,#7a162c,#93152e_55%,#b41430)] p-6 text-white shadow-[0_40px_80px_-50px_rgba(237,41,71,0.55)] sm:p-7">
                 <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-crimson/20 blur-3xl" />
                 <div className="relative flex items-start justify-between gap-4">
                   <div>
@@ -345,7 +345,7 @@ export function Register() {
                   </h3>
                   {createdUsername && (
                     <p className="mt-3 text-[0.9375rem] leading-7 text-charcoal-700 dark:text-charcoal-200">
-                      Log in to Learn360 with the username <strong className="font-semibold text-charcoal-900 dark:text-white">{createdUsername}</strong> and the password you chose.
+                      Log in to Aark Portal with the username <strong className="font-semibold text-charcoal-900 dark:text-white">{createdUsername}</strong> and the password you chose.
                     </p>
                   )}
                   <p className="mt-3 text-[0.9375rem] leading-7 text-charcoal-700 dark:text-charcoal-200">{copy.successBody}</p>
@@ -354,7 +354,7 @@ export function Register() {
                       href={LMS_LOGIN}
                       className={`inline-flex min-h-12 items-center justify-center rounded-full bg-crimson-600 px-6 text-[0.875rem] font-medium text-white hover:bg-crimson-700 ${focusRing}`}
                     >
-                      Log in to Learn360
+                      Log in to Aark Portal
                     </a>
                     <button
                       type="button"
@@ -442,7 +442,7 @@ export function Register() {
                             Choose a password
                           </label>
                           <p id="reg-password-hint" className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
-                            At least {PASSWORD_MIN} characters. You’ll use it to log in to Learn360.
+                            At least {PASSWORD_MIN} characters. You’ll use it to log in to Aark Portal.
                           </p>
                           <div className="relative mt-2">
                             <input
@@ -469,13 +469,13 @@ export function Register() {
                         {taken && (
                           <p className="text-[0.875rem] text-charcoal-700 dark:text-charcoal-200">
                             Already have an account?{' '}
-                            <a href={LMS_LOGIN} className="font-medium text-crimson-700 underline underline-offset-4 dark:text-crimson-300">Log in to Learn360</a>
+                            <a href={LMS_LOGIN} className="font-medium text-crimson-700 underline underline-offset-4 dark:text-crimson-300">Log in to Aark Portal</a>
                             {' '}or{' '}
                             <a href={LMS_FORGOT_PASSWORD} className="font-medium text-crimson-700 underline underline-offset-4 dark:text-crimson-300">reset your password</a>.
                           </p>
                         )}
                         <p className="text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
-                          Already registered? <a href={LMS_LOGIN} className="font-medium text-charcoal-900 underline underline-offset-4 dark:text-white">Log in to Learn360</a>
+                          Already registered? <a href={LMS_LOGIN} className="font-medium text-charcoal-900 underline underline-offset-4 dark:text-white">Log in to Aark Portal</a>
                         </p>
                       </>
                     )}
@@ -606,14 +606,14 @@ export function Register() {
                         </>
                       ) : (
                         <>
-                          Create account <UserPlus className="h-4 w-4" aria-hidden />
+                          Create my Aark Portal login <UserPlus className="h-4 w-4" aria-hidden />
                         </>
                       )}
                     </button>
                   </div>
                 </form>
               )}
-              <p className="mt-6 border-t border-charcoal-900/10 pt-4 text-[0.875rem] text-charcoal-600 dark:border-white/10 dark:text-charcoal-300">
+              <p className="mt-6 pt-4 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
                 {copy.privacyNote}
               </p>
             </div>

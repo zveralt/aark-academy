@@ -3,20 +3,24 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
-import { courseCategoryLinks, navLinks } from '@/data/content';
+import { courseCategoryLinks, facultyLinks, navLinks, type NavLink } from '@/data/content';
 import { LMS_LOGIN, SIGNUP_HREF } from '@/data/lms';
-import { useRegisterJump } from '@/components/fees/useRegisterJump';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 };
 
+/** Dropdowns: the first item is the "All …" link. */
+const SUBMENUS: Record<string, NavLink[]> = {
+  '/courses': [{ label: 'All courses', href: '/courses' }, ...courseCategoryLinks],
+  '/faculty': facultyLinks,
+};
+
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
-  const jumpToSignup = useRegisterJump();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [coursesOpen, setCoursesOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<string | null>(null);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -41,7 +45,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   useEffect(() => {
     setOpen(false);
-    setCoursesOpen(false);
+    setMenuOpen(null);
   }, [pathname, hash]);
 
   useEffect(() => {
@@ -75,13 +79,19 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            if (link.href === '/courses') {
+            const submenu = SUBMENUS[link.href];
+            if (submenu) {
+              const coursesOpen = menuOpen === link.href;
               return (
                 <li
                   key={link.href}
                   className="relative"
-                  onMouseEnter={() => setCoursesOpen(true)}
-                  onMouseLeave={() => setCoursesOpen(false)}
+                  onMouseEnter={() => setMenuOpen(link.href)}
+                  onMouseLeave={() => setMenuOpen(null)}
+                  onFocus={() => setMenuOpen(link.href)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenuOpen(null);
+                  }}
                 >
                   <Link
                     to={link.href}
@@ -112,19 +122,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     }`}
                   >
                     <ul className="min-w-[17rem] rounded-2xl border border-charcoal-900/10 bg-offwhite p-2 shadow-[0_24px_60px_-40px_rgba(16,20,24,0.55)] dark:border-white/10 dark:bg-charcoal-900">
-                      <li>
-                        <Link
-                          to="/courses"
-                          className="block rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium text-charcoal-900 transition-colors hover:bg-charcoal-900/[0.04] dark:text-white dark:hover:bg-white/[0.05]"
-                        >
-                          All courses
-                        </Link>
-                      </li>
-                      {courseCategoryLinks.map((item) => (
+                      {submenu.map((item, i) => (
                         <li key={item.href}>
                           <Link
                             to={item.href}
-                            className="block rounded-xl px-3.5 py-2.5 text-[0.875rem] text-charcoal-600 transition-colors hover:bg-charcoal-900/[0.04] hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:bg-white/[0.05] dark:hover:text-white"
+                            className={`hover-red block rounded-xl px-3.5 py-2.5 text-[0.875rem] ${i === 0 ? 'font-medium text-charcoal-900 dark:text-white' : 'text-charcoal-600 dark:text-charcoal-300'}`}
                           >
                             {item.label}
                           </Link>
@@ -175,8 +177,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             Log in
           </a>
 
-          <Button type="button" onClick={() => jumpToSignup(SIGNUP_HREF)} className="hidden !h-10 sm:inline-flex">
-            Create account
+          <Button href={SIGNUP_HREF} className="hidden !h-10 sm:inline-flex">
+            Apply now
           </Button>
 
           <button
@@ -219,9 +221,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   </span>
                   <span className="leading-none">{link.label}</span>
                 </Link>
-                {link.href === '/courses' && (
-                  <ul className="mb-2 space-y-1 border-b border-charcoal-900/[0.07] pb-4 dark:border-white/[0.06]">
-                    {courseCategoryLinks.map((item) => (
+                {SUBMENUS[link.href] && (
+                  <ul className="mb-2 space-y-1 pb-4">
+                    {SUBMENUS[link.href]!.slice(1).map((item) => (
                       <li key={item.href}>
                         <Link
                           to={item.href}
@@ -237,15 +239,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               </li>
             ))}
             <li className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button
-                type="button"
-                className="w-full sm:w-auto"
-                onClick={() => {
-                  setOpen(false);
-                  jumpToSignup(SIGNUP_HREF);
-                }}
-              >
-                Create account
+              <Button href={SIGNUP_HREF} className="w-full sm:w-auto">
+                Apply now
               </Button>
               <Button href={LMS_LOGIN} variant="outline" className="w-full sm:w-auto">
                 Log in

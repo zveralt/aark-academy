@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type K
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Atom, Calculator, ChevronDown, Cpu, Dna, FileText, FlaskConical, Languages, Search, Sparkles, TrendingUp, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { ApplyBand } from '@/components/sections/ApplyBand';
 import { Reveal } from '@/components/ui/Reveal';
 import { programs } from '@/data/content';
 import { subjectSpecificSlug, syllabus, type LevelSyllabus, type SubjectTheme, type SyllabusSubject, type SyllabusTopic } from '@/data/syllabus';
@@ -601,7 +602,7 @@ export function SyllabusExplorer() {
           {program && (
             <div key={`${level.id}-${subject.id}`} className="syl-in lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
               <div className="rounded-2xl bg-gradient-to-b from-crimson/60 via-white/10 to-white/[0.04] p-px shadow-[0_24px_60px_-24px_rgba(10,14,20,0.6)]">
-              <div className="overflow-hidden rounded-[calc(1rem-1px)] bg-charcoal-950 text-white dark:bg-charcoal-800/95">
+              <div className="overflow-hidden rounded-[calc(1rem-1px)] bg-[linear-gradient(135deg,#7a162c,#93152e_55%,#b41430)] text-white">
                 <div className="relative aspect-[16/9]">
                   <PathwayArt theme={subject.theme} />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent dark:from-charcoal-800" />
@@ -833,7 +834,7 @@ export function SyllabusExplorer() {
               </div>
             )}
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-charcoal-900/10 pt-5 dark:border-white/10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               {subject.syllabusUrl ? (
                 <a href={subject.syllabusUrl} target="_blank" rel="noopener noreferrer" className={`${footBtn} ${focusRing}`}>
                   <FileText className="h-4 w-4" aria-hidden /> Download syllabus (PDF)
@@ -865,6 +866,7 @@ export function SyllabusExplorer() {
           </div>
         )}
       </div>
+      <ApplyBand className="mt-14 sm:mt-20" title="Found your subject?" body="Apply for O Level or A Level classes and choose your teacher. Admissions will confirm fees and class times." />
     </section>
   );
 }

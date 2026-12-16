@@ -24,12 +24,12 @@ describe('fees', () => {
     expect(formatPKR(12000)).toBe('PKR 12,000');
     expect(formatPKR(null)).toBeNull();
   });
-  it('shows the published O2 and O3 per-subject fees', () => {
+  it('shows the O2 fees and the flyer fees for O3 (6,000) and AS/A2 (9,000)', () => {
     const show = (id: 'o2' | 'o3') => subjectFees[id]?.map((f) => `${f.subjects.join(', ')}: ${formatRsRange(f.min, f.max)}`);
     expect(show('o2')).toEqual(['Islamiyat: Rs 10,000–15,000', 'Pakistan Studies: Rs 5,000', 'Urdu: Rs 5,000']);
-    expect(show('o3')).toEqual(['Math, Physics, Chemistry, Biology, Accounts, Business Studies: Rs 3,500–5,000']);
-    expect(subjectFees.as).toBeUndefined();
-    expect(subjectFees.a2).toBeUndefined();
+    expect(show('o3')).toEqual(['Math, Physics, Chemistry, Biology, Accounts, Business Studies: Rs 6,000']);
+    expect(subjectFees.as).toEqual([{ subjects: [], min: 9000 }]);
+    expect(subjectFees.a2).toEqual([{ subjects: [], min: 9000 }]);
   });
   it('ships with no invented fees', () => {
     expect(hasAnyFee(fees)).toBe(false);

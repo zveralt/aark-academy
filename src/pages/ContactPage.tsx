@@ -29,9 +29,9 @@ export function ContactPage() {
       />
       <div className="container-x grid grid-cols-1 gap-12 pb-28 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
-          <ul className="border-t border-charcoal-900/10 dark:border-white/10">
+          <ul className="">
             {details.map(({ icon: Icon, label, value }) => (
-              <li key={label} className="flex gap-4 border-b border-charcoal-900/10 py-5 dark:border-white/10">
+              <li key={label} className="flex gap-4 py-5 ">
                 <Icon className="mt-0.5 h-4 w-4 text-crimson" strokeWidth={1.75} />
                 <span>
                   <span className="label-caps text-charcoal-600 dark:text-charcoal-400">{label}</span>

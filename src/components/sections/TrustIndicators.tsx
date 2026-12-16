@@ -9,16 +9,16 @@ const indicators = [
 
 const cellBorders = [
   'sm:pl-0',
-  'border-t sm:border-l sm:border-t-0',
-  'border-t sm:pl-0 lg:border-l lg:border-t-0 lg:pl-8',
-  'border-t sm:border-l lg:border-t-0',
+  '',
+  ' sm:pl-0 lg:pl-8',
+  '',
 ];
 
 export function TrustIndicators() {
   return (
     <section
       aria-label="Aark at a glance"
-      className="border-y border-charcoal-900/10 bg-white/70 dark:border-white/[0.07] dark:bg-charcoal-800/40"
+      className="bg-white/70 dark:bg-charcoal-800/40"
     >
       <Reveal className="container-x grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {indicators.map(({ title, sub }, i) => (

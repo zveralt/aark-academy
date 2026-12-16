@@ -302,7 +302,7 @@ export function PaperHub() {
   const countText = `${results.length} ${results.length === 1 ? 'paper' : 'papers'} · ${levelLabel} · ${scopeLabel}${year ? ` · ${year}` : ''}`;
   const tabCls = (on: boolean) =>
     `min-h-11 rounded-full px-4 text-[0.875rem] font-semibold transition-colors ${focusRing} ${
-      on ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-700 hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:text-white'
+      on ? 'bg-crimson-600 text-white' : 'hover-red text-charcoal-700 dark:text-charcoal-200'
     }`;
 
   return (

@@ -135,7 +135,7 @@ export function HowToJoin() {
       id="how-to-join"
       ref={sectionRef}
       aria-labelledby="how-to-join-heading"
-      className="section-y border-y border-charcoal-900/10 bg-white/55 dark:border-white/[0.06] dark:bg-charcoal-800/25"
+      className="section-y bg-white/55 dark:bg-charcoal-800/25"
     >
       <div className="container-x">
         <Reveal className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">

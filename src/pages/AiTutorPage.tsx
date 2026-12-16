@@ -221,12 +221,12 @@ export function AiTutorPage() {
           </div>
           {topic && <p className="mt-3 caption text-charcoal-600 dark:text-charcoal-400">{topic.summary}</p>}
 
-          <dl className="mt-6 border-t border-charcoal-900/10 dark:border-white/10">
-            <div className="flex items-center justify-between border-b border-charcoal-900/10 py-3 dark:border-white/10">
+          <dl className="mt-6 ">
+            <div className="flex items-center justify-between py-3 ">
               <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Text</dt>
               <dd className="text-[0.875rem] font-medium">{session ? 'In session' : qualification?.chat ? 'Ready' : 'Not configured'}</dd>
             </div>
-            <div className="flex items-center justify-between border-b border-charcoal-900/10 py-3 dark:border-white/10">
+            <div className="flex items-center justify-between py-3 ">
               <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Voice</dt>
               <dd className="text-[0.875rem] font-medium">{qualification?.voice ? voiceLabel : 'Not configured'}</dd>
             </div>
@@ -284,7 +284,7 @@ export function AiTutorPage() {
               <div key={message.id} className={`flex min-w-0 ${message.role === 'student' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`min-w-0 max-w-[42rem] rounded-2xl px-4 py-3 sm:px-5 ${
                   message.role === 'student'
-                    ? 'max-w-[36rem] whitespace-pre-wrap break-words rounded-br-md bg-charcoal-900 text-[0.9375rem] leading-7 text-white dark:bg-white dark:text-charcoal-900'
+                    ? 'max-w-[36rem] whitespace-pre-wrap break-words rounded-br-md bg-crimson-600 text-[0.9375rem] leading-7 text-white'
                     : 'w-full rounded-bl-md border border-charcoal-900/10 bg-offwhite dark:border-white/10 dark:bg-charcoal-900'
                 }`}>
                   {message.role === 'student' ? message.content : <TutorMessage content={message.content} />}

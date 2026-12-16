@@ -1,5 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react';
-import type { FacultyMember } from '@/data/faculty';
+import { Link } from 'react-router-dom';
+import { subjectLabel as labelFor, teacherCourses, type FacultyMember } from '@/data/faculty';
+import { applyHref } from '@/data/courses';
 import { useFinePointer } from '@/hooks/useFinePointer';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
@@ -11,6 +13,8 @@ type FacultyCardProps = {
   priority?: boolean;
   /** Opens the faculty profile panel. */
   onOpen?: () => void;
+  /** Show the small Apply now link under the card (default true). */
+  showApply?: boolean;
 };
 
 type PortraitFrameVars = CSSProperties & {
@@ -38,9 +42,11 @@ export function FacultyCard({
   headingLevel = 'h2',
   priority = false,
   onOpen,
+  showApply = true,
 }: FacultyCardProps) {
   const Heading = headingLevel;
-  const subjectLabel = member.subject || 'Subject to be published';
+  const subjectLabel = labelFor(member);
+  const firstCourse = teacherCourses(member)[0];
   const frame = member.frame;
   const fine = useFinePointer();
   const reduce = usePrefersReducedMotion();
@@ -82,6 +88,7 @@ export function FacultyCard({
   };
 
   return (
+    <div className="flex h-full flex-col">
     <button
       ref={cardRef}
       type="button"
@@ -127,19 +134,28 @@ export function FacultyCard({
         </Heading>
         <p
           className={`mt-1 line-clamp-2 text-[0.75rem] leading-snug sm:text-[0.82rem] ${
-            member.subject
+            member.subjects.length
               ? 'text-charcoal-600 dark:text-charcoal-300'
               : 'text-charcoal-600 dark:text-charcoal-400'
           }`}
         >
           {subjectLabel}
         </p>
-        {member.levels?.length ? (
+        {member.levels.length ? (
           <p className="mt-auto pt-1.5 text-[0.75rem] font-medium uppercase tracking-[0.08em] text-charcoal-400 dark:text-charcoal-400 sm:pt-2 sm:text-[0.75rem]">
-            {member.levels.join(' · ')}
+            {member.levels.map((l) => `${l} Level`).join(' · ')}
           </p>
         ) : null}
       </div>
     </button>
+    {showApply && (
+      <Link
+        to={applyHref({ level: firstCourse?.level, subject: firstCourse?.subject, teacher: member.slug })}
+        className="hover-red mt-2 inline-flex min-h-9 items-center justify-center self-start rounded-full border border-crimson-600/30 bg-white px-3.5 text-[0.75rem] font-semibold text-crimson-700 dark:bg-charcoal-900 dark:text-crimson-200"
+      >
+        Apply now<span className="sr-only"> with {member.name}</span>
+      </Link>
+    )}
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { feesCopy as copy, type FeePlan, type LevelFacts, type SubjectFee } from '@/data/fees';
+import { feesCopy as copy, flyerFees, type FeePlan, type LevelFacts, type SubjectFee } from '@/data/fees';
 import type { LevelId, ModeId, PlanId } from '@/data/registration';
 import { formatPKR, formatRsRange, registerHref, savingPercent, sessionTotal } from '@/lib/fees';
 import { focusRing, glassCard } from './styles';
@@ -92,7 +92,7 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
                 <label
                   key={m}
                   className={`relative inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[0.875rem] font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-crimson ${
-                    mode === m ? 'bg-charcoal-900 text-white dark:bg-white dark:text-charcoal-900' : 'text-charcoal-700 dark:text-charcoal-200'
+                    mode === m ? 'bg-crimson-600 text-white' : 'text-charcoal-700 dark:text-charcoal-200'
                   }`}
                 >
                   <input type="radio" name={`${uid}-mode`} value={m} checked={mode === m} onChange={() => onModeChange(m)} className="sr-only" />
@@ -144,16 +144,16 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
                 </span>
                 <span className="text-[0.9375rem] text-charcoal-600 dark:text-charcoal-300">/ {copy.perSubject}</span>
               </p>
-              <ul aria-label="Subjects" className="mt-4 flex flex-wrap gap-2">
+              {subjectFees[0].subjects.length > 0 && <ul aria-label="Subjects" className="mt-4 flex flex-wrap gap-2">
                 {subjectFees[0].subjects.map((s) => (
                   <li key={s} className="rounded-full border border-charcoal-900/10 bg-charcoal-900/[0.03] px-3 py-1 text-[0.875rem] font-medium text-charcoal-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-charcoal-100">
                     {s}
                   </li>
                 ))}
-              </ul>
+              </ul>}
             </>
           ) : subjectFees?.length ? (
-            <dl className="mt-3 divide-y divide-charcoal-900/10 dark:divide-white/10">
+            <dl className="mt-3 space-y-1">
               {subjectFees.map((f) => (
                 <div key={f.subjects.join()} className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
                   <dt className="text-[1rem] font-medium text-charcoal-800 dark:text-charcoal-100">{f.subjects.join(', ')}</dt>
@@ -191,6 +191,12 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
           )}
         </div>
 
+        {subjectFees && (
+          <p className="mt-4 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
+            Registration {formatPKR(flyerFees.registration)}, one-time. {flyerFees.discountNote}
+          </p>
+        )}
+
         {factItems.length > 0 && (
           <dl className={`mt-6 grid gap-3 ${factItems.length > 1 ? 'sm:grid-cols-2' : ''}`}>
             {factItems.map(({ icon: Icon, label, value }) => (
@@ -208,7 +214,7 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
         {included.length > 0 && (
           <>
             <h4 className="sr-only">Included</h4>
-            <ul className="mt-6 grid gap-x-6 gap-y-2.5 border-t border-charcoal-900/10 pt-5 dark:border-white/10 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-6 gap-y-2.5 pt-2 sm:grid-cols-2">
               {included.map((item) => (
                 <li key={item} className="flex gap-2.5 text-[0.9375rem] text-charcoal-800 dark:text-charcoal-100">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-crimson-600 dark:text-crimson-300" aria-hidden />

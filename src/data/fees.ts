@@ -50,7 +50,6 @@ export type SubjectFee = {
 
 /**
  * Groups priced per subject (see data/groups). These replace the monthly plan on the fees card.
- * Groups without an entry here (AS Level, A2 Level) use the level plans in `fees` above.
  * TODO: confirm with admissions what period these cover (per month, per session…); the card
  * says "per subject" only until it is known.
  */
@@ -60,7 +59,18 @@ export const subjectFees: Partial<Record<GroupId, SubjectFee[]>> = {
     { subjects: ['Pakistan Studies'], min: 5000 },
     { subjects: ['Urdu'], min: 5000 },
   ],
-  o3: [{ subjects: ['Math', 'Physics', 'Chemistry', 'Biology', 'Accounts', 'Business Studies'], min: 3500, max: 5000 }],
+  // From Aark's March 2026 flyer: O Level PKR 6,000 and A Level PKR 9,000 per subject.
+  o3: [{ subjects: ['Math', 'Physics', 'Chemistry', 'Biology', 'Accounts', 'Business Studies'], min: 6000 }],
+  as: [{ subjects: [], min: 9000 }],
+  a2: [{ subjects: [], min: 9000 }],
+};
+
+/** Flyer fees (March 2026), used by course pages and cards. The flyer gives no period: "per subject". */
+export const flyerFees = {
+  registration: 3000,
+  oLevelPerSubject: 6000,
+  aLevelPerSubject: 9000,
+  discountNote: '10% discount for Sa’adat (Syeds) and Huffaz-ul-Quran. Discounted packages for multiple subjects.',
 };
 
 /** TODO: confirm per level. null facts are not shown. */

@@ -60,9 +60,9 @@ export function Testimonials() {
               </blockquote>
               <figcaption
                 key={`c-${index}`}
-                className="mt-12 flex animate-fade-in items-center gap-4 border-t border-charcoal-900/10 pt-6 dark:border-white/10"
+                className="mt-12 flex animate-fade-in items-center gap-4 pt-6 "
               >
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-charcoal-900 font-display text-sm font-bold text-white dark:bg-white dark:text-charcoal-900">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-crimson-600 font-display text-sm font-bold text-white">
                   {t.name.charAt(0)}
                 </span>
                 <span>

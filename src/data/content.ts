@@ -9,14 +9,18 @@ export const navLinks: NavLink[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-/** Qualification-level shortcuts used under Courses discovery surfaces. */
+/** Courses submenu (desktop hover and mobile). */
 export const courseCategoryLinks: NavLink[] = [
   { label: 'O Level', href: '/courses?level=o-level' },
-  { label: 'IGCSE', href: '/courses?level=igcse' },
-  { label: 'AS & A Level', href: '/courses?level=a-level' },
-  { label: 'May/June 2027', href: '/courses?session=mj2027' },
-  { label: 'Past Papers', href: '/past-papers' },
+  { label: 'A Level', href: '/courses?level=a-level' },
   { label: 'Find your pathway', href: '/#find-your-pathway' },
+];
+
+/** Faculty submenu (desktop hover and mobile). */
+export const facultyLinks: NavLink[] = [
+  { label: 'All faculty', href: '/faculty' },
+  { label: 'O Level faculty', href: '/faculty/o-level' },
+  { label: 'A Level faculty', href: '/faculty/a-level' },
 ];
 
 export type Program = {
@@ -43,7 +47,7 @@ export const programs: Program[] = [
       'A structured Cambridge O-Level programme built for conceptual clarity and exam confidence across core and elective subjects.',
     image:
       '/img/program-o-level-800.jpg',
-    href: '/courses/o-level',
+    href: '/courses?level=o-level',
     code: 'O',
     stage: 2,
     stageLabel: 'Secondary',
@@ -57,7 +61,7 @@ export const programs: Program[] = [
       'Globally recognised IGCSE qualifications with flexible subject combinations and engaging online instruction from expert educators.',
     image:
       '/img/program-igcse-800.jpg',
-    href: '/courses/igcse',
+    href: '/courses?level=o-level',
     code: 'IG',
     stage: 2,
     stageLabel: 'Secondary · International',
@@ -71,7 +75,7 @@ export const programs: Program[] = [
       'Comprehensive AS & A Level preparation with focused mentoring, past-paper practice and university readiness support.',
     image:
       '/img/program-gce-800.jpg',
-    href: '/courses/gce',
+    href: '/courses?level=a-level',
     code: 'A',
     stage: 3,
     stageLabel: 'Advanced',
@@ -85,7 +89,7 @@ export const programs: Program[] = [
       'Targeted support in individual subjects — Mathematics, Sciences, Languages and more — designed around each student’s goals.',
     image:
       '/img/program-subject-800.jpg',
-    href: '/courses/subject-specific',
+    href: '/courses',
     code: 'S+',
     stage: 0,
     stageLabel: 'Every stage',

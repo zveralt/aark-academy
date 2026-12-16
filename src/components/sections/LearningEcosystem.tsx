@@ -34,10 +34,9 @@ export function LearningEcosystem() {
   return (
     <section
       data-spot="section"
-      className="grain relative isolate overflow-hidden bg-charcoal-800 text-white dark:border-y dark:border-white/[0.06]"
+      className="grain relative isolate overflow-hidden bg-charcoal-800 text-white "
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="band-grid absolute inset-0" />
         <div className="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-crimson/[0.12] blur-[140px]" />
       </div>
 
@@ -54,11 +53,11 @@ export function LearningEcosystem() {
               so every lesson is part of a connected learning experience.
             </p>
 
-            <ol className="mt-10 border-t border-white/10">
+            <ol className="mt-10 ">
               {pillars.map((p, i) => {
                 const on = i === active;
                 return (
-                  <li key={p.title} className="border-b border-white/10">
+                  <li key={p.title} className="">
                     <button
                       type="button"
                       onMouseEnter={() => setActive(i)}

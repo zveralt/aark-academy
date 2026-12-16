@@ -12,7 +12,7 @@ export function Hero() {
       </div>
 
       <div className="container-x">
-        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4 border-b border-charcoal-900/10 pb-6 dark:border-white/10">
+        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-4 pb-6 ">
           <span className="eyebrow">Online Academy · Pakistan</span>
           <a
             href="#admissions"
@@ -54,11 +54,11 @@ export function Hero() {
               </Button>
             </div>
 
-            <ul className="mt-12 border-t border-charcoal-900/10 dark:border-white/10 lg:mt-auto">
+            <ul className="mt-12 lg:mt-auto">
               {meta.map((item, i) => (
                 <li
                   key={item}
-                  className="flex items-center gap-4 border-b border-charcoal-900/10 py-4 text-[0.875rem] font-medium text-charcoal-700 dark:border-white/10 dark:text-charcoal-200"
+                  className="flex items-center gap-4 py-4 text-[0.875rem] font-medium text-charcoal-700 dark:text-charcoal-200"
                 >
                   <span className="text-xs font-semibold tabular-nums tracking-[0.04em] text-crimson-600 dark:text-crimson-400">
                     0{i + 1}
