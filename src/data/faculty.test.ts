@@ -17,7 +17,7 @@ describe('faculty groups', () => {
   });
 
   it('shows Kamran Ghulam right after Bilal Zindani on the faculty page', () => {
-    const last = filterFacultyGroups('', '').at(-1)!.members.map((m) => m.id);
+    const last = filterFacultyGroups('', '').slice(-1)[0]!.members.map((m) => m.id);
     expect(last.slice(-2)).toEqual(['bilal-zindani', 'kamran-ghulam']);
   });
 

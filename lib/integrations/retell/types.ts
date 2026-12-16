@@ -5,6 +5,8 @@ export type TutorMessage = {
 
 export type VoiceConnection = {
   callId: string;
+  /** Signed call id for reading this call's live transcript. */
+  callToken: string;
   accessToken: string;
   transport?: 'gateway' | 'livekit';
   iceServers: Array<{ urls: string | string[]; username?: string; credential?: string }>;

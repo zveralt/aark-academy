@@ -92,6 +92,20 @@ export function reviewStudentText(value: unknown) {
   return text;
 }
 
+/** Optional recap of a voice call the text session continues from (last ~4000 characters). */
+export function reviewRecap(value: unknown) {
+  if (value === undefined || value === null || value === '') return undefined;
+  if (typeof value !== 'string') throw new RetellError('The call recap could not be read.', 400);
+  const text = [...value]
+    .filter((char) => {
+      const code = char.charCodeAt(0);
+      return code === 10 || (code > 31 && code !== 127);
+    })
+    .join('')
+    .trim();
+  return text ? text.slice(-4000) : undefined;
+}
+
 export function requireSelection(qualificationId: unknown, topicId: unknown) {
   if (typeof qualificationId !== 'string' || !getQualification(qualificationId)) {
     throw new RetellError('Choose one of the listed mathematics qualifications.', 400);
@@ -152,7 +166,7 @@ export async function startChat(qualificationId: unknown, topicId: unknown) {
   };
 }
 
-export async function completeChat(token: string, content: string): Promise<TutorMessage[]> {
+export async function completeChat(token: string, content: string, recap?: string): Promise<TutorMessage[]> {
   const chat = await openChat(token);
   const qualification = getQualification(chat.qualificationId)!;
   const topic = getTopic(chat.qualificationId, chat.topicId)!;
@@ -160,7 +174,15 @@ export async function completeChat(token: string, content: string): Promise<Tuto
     method: 'POST',
     body: JSON.stringify({
       chat_id: chat.chatId,
-      content: `${sessionContext(qualification, topic)}\n\nStudent message:\n${content}`,
+      content: [
+        sessionContext(qualification, topic),
+        recap
+          ? `[The student just had a voice call with you on this topic. Transcript of that call (for context only, do not repeat it):\n${recap}]`
+          : '',
+        `Student message:\n${content}`,
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
     }),
   })) as { messages?: unknown } | null;
   if (!data || !Array.isArray(data.messages)) {
@@ -201,6 +223,53 @@ function iceServers(value: unknown): VoiceConnection['iceServers'] {
   });
 }
 
+/** Signed call id: the browser can read the transcript of the call it started, and no other. */
+async function sealCall(callId: string) {
+  const apiKey = getRetellApiKey();
+  if (!apiKey) throw new RetellError('Retell is not configured.', 503);
+  return `${callId}.${await hmac(`call:${callId}`, apiKey)}`;
+}
+
+export async function openCall(token: unknown) {
+  const apiKey = getRetellApiKey();
+  if (!apiKey) throw new RetellError('Retell is not configured.', 503);
+  if (typeof token !== 'string') throw new RetellError('There is no voice call to read.', 400);
+  const dot = token.lastIndexOf('.');
+  const callId = token.slice(0, dot);
+  if (dot < 8 || !/^call_[a-zA-Z0-9]+$/.test(callId) || !sameHex(token.slice(dot + 1), await hmac(`call:${callId}`, apiKey))) {
+    throw new RetellError('This voice call is not valid.', 403);
+  }
+  return callId;
+}
+
+export type CallTranscript = {
+  ended: boolean;
+  transcript: { role: 'agent' | 'user'; content: string }[];
+  tools: { id: string; name: string; arguments: string }[];
+};
+
+/** The live (or finished) transcript of the student's own call, plus diagram tool calls. */
+export async function voiceTranscript(token: unknown): Promise<CallTranscript> {
+  const callId = await openCall(token);
+  const data = (await retellRequest(`/v2/get-call/${encodeURIComponent(callId)}`, { method: 'GET' })) as {
+    call_status?: unknown;
+    transcript_object?: unknown;
+    transcript_with_tool_calls?: unknown;
+  } | null;
+  const items = (value: unknown) => (Array.isArray(value) ? (value as Record<string, unknown>[]) : []);
+  const transcript = items(data?.transcript_object).flatMap((u) =>
+    (u.role === 'agent' || u.role === 'user') && typeof u.content === 'string' && u.content.trim()
+      ? [{ role: u.role as 'agent' | 'user', content: u.content }]
+      : []
+  );
+  const tools = items(data?.transcript_with_tool_calls).flatMap((u) =>
+    u.role === 'tool_call_invocation' && typeof u.tool_call_id === 'string' && typeof u.name === 'string'
+      ? [{ id: u.tool_call_id, name: u.name, arguments: typeof u.arguments === 'string' ? u.arguments : '{}' }]
+      : []
+  );
+  return { ended: data?.call_status === 'ended' || data?.call_status === 'error', transcript, tools };
+}
+
 export async function startVoice(qualificationId: unknown, topicId: unknown): Promise<VoiceConnection> {
   const { qualification, topic } = requireSelection(qualificationId, topicId);
   const agents = agentsFor(qualification.id);
@@ -231,6 +300,7 @@ export async function startVoice(qualificationId: unknown, topicId: unknown): Pr
   const transport = data.transport === 'gateway' || data.transport === 'livekit' ? data.transport : undefined;
   return {
     callId: data.call_id,
+    callToken: await sealCall(data.call_id),
     accessToken: data.access_token,
     transport,
     iceServers: iceServers(data.ice_servers),
