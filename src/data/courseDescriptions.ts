@@ -94,8 +94,6 @@ export const coursePresentations: Record<string, CoursePresentation> = {
   },
 };
 
-export const PRICE_TO_BE_LISTED = 'To Be Listed';
-
 export function resolveCoursePresentation(course: {
   syllabusCode: string | null;
   qualification: QualificationLevelId;

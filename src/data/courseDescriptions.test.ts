@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRICE_TO_BE_LISTED, courseCardDescription, resolveCoursePresentation } from './courseDescriptions';
+import { courseCardDescription, resolveCoursePresentation } from './courseDescriptions';
 import type { CatalogueCourse } from '@/lib/lmsCourses';
 
 const base = (overrides: Partial<CatalogueCourse>): CatalogueCourse => ({
@@ -30,7 +30,4 @@ describe('courseDescriptions', () => {
     expect(new Set([o, ig, a]).size).toBe(3);
   });
 
-  it('keeps the pricing label honest', () => {
-    expect(PRICE_TO_BE_LISTED).toBe('To Be Listed');
-  });
 });

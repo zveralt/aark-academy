@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
+import { coursePriceLabel } from '@/lib/fees';
 import { ArrowUpRight } from 'lucide-react';
-import { PRICE_TO_BE_LISTED, courseCardDescription } from '@/data/courseDescriptions';
+import { courseCardDescription } from '@/data/courseDescriptions';
 import { isMayJune2027, qualificationLevels, type CatalogueCourse, type QualificationLevelId } from '@/lib/lmsCourses';
 
 function levelLabel(id: QualificationLevelId) {
@@ -81,7 +82,7 @@ export function CourseCard({ course, highlight = false }: CourseCardProps) {
           <div className="flex items-center justify-between gap-4 border-b border-white/10 py-3">
             <span className="text-white/45">Price</span>
             <span className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[0.75rem] font-semibold tracking-[0.04em] text-white/85">
-              {PRICE_TO_BE_LISTED}
+              {coursePriceLabel(course.qualification)}
             </span>
           </div>
           {(lead?.starts || lead?.ends) && (

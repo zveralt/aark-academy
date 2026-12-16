@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { coursePriceLabel } from '@/lib/fees';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import { PRICE_TO_BE_LISTED, courseDetailCopy } from '@/data/courseDescriptions';
+import { courseDetailCopy } from '@/data/courseDescriptions';
 import { getProgram } from '@/data/content';
 import { LMS_LOGIN } from '@/data/lms';
 import {
@@ -172,7 +173,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
               <dt className="label-caps text-charcoal-600 dark:text-charcoal-400">Price</dt>
               <dd className="mt-2">
                 <span className="inline-flex items-center rounded-full border border-charcoal-900/10 bg-charcoal-900/[0.03] px-3 py-1 text-[0.8125rem] font-semibold tracking-[0.04em] text-charcoal-800 dark:border-white/15 dark:bg-white/[0.04] dark:text-white">
-                  {PRICE_TO_BE_LISTED}
+                  {coursePriceLabel(course.qualification)}
                 </span>
               </dd>
             </div>
@@ -217,7 +218,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
           Available batches
         </h2>
         <p className="mt-3 max-w-2xl body-copy text-charcoal-600 dark:text-charcoal-400">
-          Schedules and availability come from Learn360. Pricing is shown as To Be Listed until Aark publishes fees.
+          Schedules and availability come from Learn360. Fees are per subject per month, plus a one-time registration fee.
         </p>
         <ul className="mt-10 divide-y divide-charcoal-900/10 border-y border-charcoal-900/10 dark:divide-white/10 dark:border-white/10">
           {batches.map((batch) => (
@@ -246,7 +247,7 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
                   <dt className="text-charcoal-400">Price</dt>
                   <dd className="mt-1">
                     <span className="inline-flex items-center rounded-full border border-charcoal-900/10 px-2.5 py-0.5 text-[0.75rem] font-semibold tracking-[0.04em] text-charcoal-800 dark:border-white/15 dark:text-white">
-                      {PRICE_TO_BE_LISTED}
+                      {coursePriceLabel(course.qualification)}
                     </span>
                   </dd>
                 </div>

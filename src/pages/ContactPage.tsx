@@ -25,7 +25,7 @@ export function ContactPage() {
             <span className="accent-serif text-crimson">directly.</span>
           </>
         }
-        lede="Admissions and programme questions come through this form. The phone number on the site is a placeholder until Aark publishes the live line."
+        lede="Admissions and programme questions come through this form."
       />
       <div className="container-x grid grid-cols-1 gap-12 pb-28 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">

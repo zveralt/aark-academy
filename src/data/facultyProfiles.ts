@@ -9,11 +9,21 @@ export type FacultyProfileDetails = {
   credentials?: string[];
   bio?: string;
   levels?: string[];
+  /** Where and how long they have taught, e.g. "18 years · Karachi Grammar School, Nixor College". Verified only. */
+  background?: string;
+  /** Verified results, e.g. "42 A* · May/June 2026". */
+  results?: string;
+  /** True while `background` / `results` are owner-to-fill placeholders. */
+  placeholder?: boolean;
 };
 
 /** Profiles keyed by faculty member id. */
 export const facultyProfiles: Record<string, FacultyProfileDetails> = {
   'khurram-hussain': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 18,
     focus: '2058',
     levels: ['O-Level'],
@@ -21,6 +31,10 @@ export const facultyProfiles: Record<string, FacultyProfileDetails> = {
     bio: 'Islamiyat specialist focused on rigorous written practice and exam-ready discipline for Cambridge cohorts.',
   },
   'zain-merchant': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 10,
     focus: '2210',
     levels: ['O-Level'],
@@ -28,6 +42,10 @@ export const facultyProfiles: Record<string, FacultyProfileDetails> = {
     bio: 'Builds algorithm intuition, practical fluency, and examiner-aligned problem solving from day one.',
   },
   'adeel-paperwala': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 12,
     focus: '7707 / 9706',
     levels: ['O-Level', 'A-Level'],
@@ -35,6 +53,10 @@ export const facultyProfiles: Record<string, FacultyProfileDetails> = {
     bio: 'Drills double-entry mastery and examiner-style precision across O & A Level Accounting cohorts.',
   },
   'saeed-surti': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 11,
     focus: '7115 / 9609',
     levels: ['O-Level', 'A-Level'],
@@ -49,6 +71,10 @@ export const facultyProfiles: Record<string, FacultyProfileDetails> = {
     bio: 'Maps economic theory onto high-band essays and data-response technique for CAIE papers.',
   },
   'yousuf-panwala': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 12,
     focus: '4024 / 9709',
     levels: ['O-Level', 'A-Level'],
@@ -77,6 +103,10 @@ export const facultyProfiles: Record<string, FacultyProfileDetails> = {
     bio: 'Breaks chemistry down to first principles, then rebuilds it into examiner-ready answers.',
   },
   'babar-hussain': {
+    // TODO(owner): replace with the real background and results, then drop `placeholder`.
+    background: '[Years teaching · schools/colleges taught at]',
+    results: '[A* count · session]',
+    placeholder: true,
     years: 12,
     focus: '5054 / 9702',
     levels: ['O-Level', 'A-Level'],

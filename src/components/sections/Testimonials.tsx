@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
+import { PlaceholderChip } from '@/components/ui/Placeholder';
 import { testimonials } from '@/data/testimonials';
 
 export function Testimonials() {
@@ -9,7 +10,7 @@ export function Testimonials() {
   const go = (dir: number) =>
     setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
 
-  // Hidden until real, consented testimonials are added to src/data/testimonials.ts.
+  // Renders while src/data/testimonials.ts has entries; placeholder cards carry the PLACEHOLDER chip.
   if (testimonials.length === 0) return null;
 
   const navBtn =
@@ -43,8 +44,11 @@ export function Testimonials() {
           <Reveal className="lg:col-span-8" delay={100}>
             <figure
               data-spot
-              className="relative rounded-[1.15rem] border border-charcoal-900/10 bg-white p-5 dark:border-white/[0.08] dark:bg-charcoal-800/50 sm:rounded-[1.25rem] sm:p-12 lg:p-16"
+              className={`relative rounded-[1.15rem] bg-white p-5 dark:bg-charcoal-800/50 sm:rounded-[1.25rem] sm:p-12 lg:p-16 ${
+                t.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'border border-charcoal-900/10 dark:border-white/[0.08]'
+              }`}
             >
+              {t.placeholder && <PlaceholderChip className="absolute -top-2.5 right-5" />}
               <span
                 aria-hidden
                 className="block h-9 select-none font-serif text-[5rem] leading-[0.9] text-crimson sm:h-12 sm:text-[6rem]"

@@ -2,9 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { feesCopy as copy, type FeePlan, type LevelFacts, type SubjectFee } from '@/data/fees';
+import { discounts, feesCopy as copy, packagesNote, registrationFee, type FeePlan, type LevelFacts, type SubjectFee } from '@/data/fees';
 import type { LevelId, ModeId, PlanId } from '@/data/registration';
-import { formatPKR, formatRsRange, registerHref, savingPercent, sessionTotal } from '@/lib/fees';
+import { whatsappHref } from '@/data/contact';
+import { feeExample, formatPKR, formatRsRange, registerHref, savingPercent, sessionTotal } from '@/lib/fees';
 import { focusRing, glassCard } from './styles';
 import { prefersReducedMotion, useRegisterJump } from './useRegisterJump';
 
@@ -45,9 +46,12 @@ type Props = {
   subjectFees?: SubjectFee[];
   facts: LevelFacts | undefined;
   included: string[];
+  /** Level name for the worked example, e.g. "O Level" or "AS Level". */
+  levelName: string;
 };
 
-export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, plan, subjectFees, facts, included }: Props) {
+export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, plan, subjectFees, facts, included, levelName }: Props) {
+  const example = feeExample(levelName, subjectFees, registrationFee);
   const uid = useId();
   const jump = useRegisterJump();
   const [wantSession, setWantSession] = useState(false);
@@ -144,13 +148,13 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
                 </span>
                 <span className="text-[0.9375rem] text-charcoal-600 dark:text-charcoal-300">/ {copy.perSubject}</span>
               </p>
-              <ul aria-label="Subjects" className="mt-4 flex flex-wrap gap-2">
+              {subjectFees[0].subjects.length > 0 && <ul aria-label="Subjects" className="mt-4 flex flex-wrap gap-2">
                 {subjectFees[0].subjects.map((s) => (
                   <li key={s} className="rounded-full border border-charcoal-900/10 bg-charcoal-900/[0.03] px-3 py-1 text-[0.875rem] font-medium text-charcoal-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-charcoal-100">
                     {s}
                   </li>
                 ))}
-              </ul>
+              </ul>}
             </>
           ) : subjectFees?.length ? (
             <dl className="mt-3 divide-y divide-charcoal-900/10 dark:divide-white/10">
@@ -188,6 +192,31 @@ export function PricingCard({ levelId, levelLabel, modes, mode, onModeChange, pl
             </>
           ) : (
             <p className="font-display text-3xl font-bold tracking-tight text-charcoal-900 dark:text-white">{copy.feeTba}</p>
+          )}
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-charcoal-900/10 bg-charcoal-900/[0.025] p-4 dark:border-white/10 dark:bg-white/[0.04]">
+          <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-charcoal-600 dark:text-charcoal-300">What you pay</h4>
+          <ul className="mt-2.5 space-y-1.5 text-[0.9375rem] text-charcoal-800 dark:text-charcoal-100">
+            <li>+ {formatRsRange(registrationFee)} one-time registration</li>
+            {discounts.map((d) => (
+              <li key={d.label}>{d.label}</li>
+            ))}
+            <li>
+              <a
+                href={whatsappHref(packagesNote.whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-crimson-700 underline underline-offset-4 hover:text-crimson-800 dark:text-crimson-300"
+              >
+                {packagesNote.label}
+              </a>
+            </li>
+          </ul>
+          {example && (
+            <p className="mt-3 text-[0.875rem] font-semibold text-charcoal-900 dark:text-white">
+              Example: <span className="tabular-nums">{example.text}</span>
+            </p>
           )}
         </div>
 

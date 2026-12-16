@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fees, subjectFees } from '@/data/fees';
-import { batchHref, formatPKR, formatRsRange, hasAnyFee, registerHref, savingPercent, sessionTotal } from './fees';
+import { fees, feesCopy, subjectFees } from '@/data/fees';
+import { batchHref, coursePriceLabel, feeExample, formatPKR, formatRsRange, hasAnyFee, registerHref, savingPercent, sessionTotal } from './fees';
 import { draftFromParams } from './registration';
 import { classesFor } from './timetable';
 
@@ -24,12 +24,12 @@ describe('fees', () => {
     expect(formatPKR(12000)).toBe('PKR 12,000');
     expect(formatPKR(null)).toBeNull();
   });
-  it('shows the published O2 and O3 per-subject fees', () => {
+  it('shows the O2 fees, O3 at Rs 6,000 and AS/A2 at Rs 9,000 per subject', () => {
     const show = (id: 'o2' | 'o3') => subjectFees[id]?.map((f) => `${f.subjects.join(', ')}: ${formatRsRange(f.min, f.max)}`);
     expect(show('o2')).toEqual(['Islamiyat: Rs 10,000–15,000', 'Pakistan Studies: Rs 5,000', 'Urdu: Rs 5,000']);
-    expect(show('o3')).toEqual(['Math, Physics, Chemistry, Biology, Accounts, Business Studies: Rs 3,500–5,000']);
-    expect(subjectFees.as).toBeUndefined();
-    expect(subjectFees.a2).toBeUndefined();
+    expect(show('o3')).toEqual(['Math, Physics, Chemistry, Biology, Accounts, Business Studies: Rs 6,000']);
+    expect(subjectFees.as).toEqual([{ subjects: [], min: 9000 }]);
+    expect(subjectFees.a2).toEqual([{ subjects: [], min: 9000 }]);
   });
   it('ships with no invented fees', () => {
     expect(hasAnyFee(fees)).toBe(false);
@@ -39,5 +39,16 @@ describe('fees', () => {
     const href = batchHref(b);
     const params = new URLSearchParams(href.slice(href.indexOf('?') + 1, href.indexOf('#')));
     expect(draftFromParams(params)).toMatchObject({ level: 'o-level', mode: 'online', subjects: ['Physics'], batch: 'O3 Physics · Sat · 8:00–9:00 PM' });
+  });
+  it('computes the worked example from the data', () => {
+    expect(feeExample('O Level', subjectFees.o3, 3000)?.text).toBe('3 O Level subjects = Rs 18,000 / month + Rs 3,000 once');
+    expect(feeExample('AS Level', subjectFees.as, 3000)?.text).toBe('3 AS Level subjects = Rs 27,000 / month + Rs 3,000 once');
+    expect(feeExample('O Level', subjectFees.o2, 3000)?.text).toBe('Pakistan Studies + Urdu = Rs 10,000 / month + Rs 3,000 once');
+    expect(feeExample('O Level', undefined, 3000)).toBeNull();
+  });
+  it('labels every per-subject fee per month', () => {
+    expect(feesCopy.perSubject).toBe('per subject / month');
+    expect(coursePriceLabel('igcse')).toBe('Rs 6,000 per subject / month');
+    expect(coursePriceLabel('a-level')).toBe('Rs 9,000 per subject / month');
   });
 });

@@ -1,7 +1,9 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, MessageCircle } from 'lucide-react';
-import { WHATSAPP_NUMBER, timetableCopy as copy, type DayId, type SubLevel } from '@/data/timetable';
+import { Placeholder } from '@/components/ui/Placeholder';
+import type { GroupId } from '@/data/groups';
+import { WHATSAPP_NUMBER, batchStarts, formatBatchDate, timetableCopy as copy, type DayId, type SubLevel } from '@/data/timetable';
 import { batchHref } from '@/lib/fees';
 import { DAYS, axisSegments, classesFor, compactRange, displayName, hourLabel, layoutDay, timeRange, todayId, type ValidBatch } from '@/lib/timetable';
 import { focusRing, glassCard } from './styles';
@@ -66,6 +68,7 @@ export function TimetableCard({ group }: Props) {
         <p className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-charcoal-300">
           {group.label} · {mode === 'online' ? 'Online' : 'On campus'} · Pakistan time
         </p>
+        <BatchStartLine id={group.id} />
       </div>
 
       <div>
@@ -282,3 +285,23 @@ export function TimetableCard({ group }: Props) {
 }
 
 const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-full text-[0.875rem] font-semibold text-crimson-700 underline-offset-4 hover:underline dark:text-crimson-300 ${focusRing}`;
+
+/** "Next batch starts: 12 Jan · 8 seats left"; a marked placeholder until admissions publish the date. */
+function BatchStartLine({ id }: { id: string }) {
+  const start = batchStarts[id as GroupId];
+  if (!start) return null;
+  const seats = typeof start.seatsLeft === 'number' ? ` · ${start.seatsLeft} seats left` : '';
+  return (
+    <p className="mt-3 text-[0.875rem] font-medium text-charcoal-800 dark:text-charcoal-100">
+      Next batch starts:{' '}
+      {start.date && !start.placeholder ? (
+        <span className="font-semibold text-crimson-700 dark:text-crimson-300">
+          {formatBatchDate(start.date)}
+          {seats}
+        </span>
+      ) : (
+        <Placeholder inline>[date]</Placeholder>
+      )}
+    </p>
+  );
+}

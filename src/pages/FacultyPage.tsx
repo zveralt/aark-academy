@@ -4,11 +4,13 @@ import { FacultyCard } from '@/components/faculty/FacultyCard';
 import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { FilterChipRow, filterChipBase } from '@/components/ui/FilterChipRow';
 import {
+  facultyMembers,
   facultySubjects,
   filterFacultyGroups,
   OTHER_SUBJECTS_LABEL,
   type FacultyMember,
 } from '@/data/faculty';
+import { useSearchParams } from 'react-router-dom';
 import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
 
 export function FacultyPage() {
@@ -22,6 +24,14 @@ export function FacultyPage() {
   useEffect(() => {
     document.title = 'Faculty — Aark Academy';
   }, []);
+
+  // /faculty?teacher=<slug> (hero faces) opens that teacher's profile.
+  const [params] = useSearchParams();
+  const requested = params.get('teacher');
+  useEffect(() => {
+    const member = requested ? facultyMembers.find((m) => m.slug === requested) : undefined;
+    if (member) setActive(member);
+  }, [requested]);
 
   useEffect(() => {
     if (!active) return;

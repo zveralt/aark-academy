@@ -1,13 +1,13 @@
 /**
- * Fees (homepage #fees). All amounts in PKR.
+ * Fees (homepage #fees). All amounts in PKR, and every fee is PER MONTH (source: Aark's flyer and the owner).
  *
  * HONESTY: never invent amounts, discounts or features.
- * - `monthly: null` renders "Fee to be announced".
+ * - `monthly: null` renders "To be announced".
  * - Full-session total = monthly × sessionMonths × (1 − sessionDiscountPercent / 100), computed in lib/fees.
  *   The "save X%" chip is computed from that total — never typed in as text.
  * - A level with no `campus` entry hides the "On campus" toggle for that level.
- * - `sampleFees` is shown on the site while real fees are missing, always under a visible
- *   "Sample figures for review" banner. Filling `fees` replaces it.
+ * - `sampleFees` / `sampleLevelFacts` are for local development only (import.meta.env.DEV); production
+ *   never shows them: a missing figure reads "To be announced".
  */
 import type { GroupId } from './groups';
 import type { LevelId, ModeId } from './registration';
@@ -48,19 +48,32 @@ export type SubjectFee = {
   max?: number;
 };
 
-/**
- * Groups priced per subject (see data/groups). These replace the monthly plan on the fees card.
- * Groups without an entry here (AS Level, A2 Level) use the level plans in `fees` above.
- * TODO: confirm with admissions what period these cover (per month, per session…); the card
- * says "per subject" only until it is known.
- */
+/** Groups priced per subject per month (see data/groups). These replace the level plan on the fees card. */
 export const subjectFees: Partial<Record<GroupId, SubjectFee[]>> = {
   o2: [
     { subjects: ['Islamiyat'], min: 10000, max: 15000 },
     { subjects: ['Pakistan Studies'], min: 5000 },
     { subjects: ['Urdu'], min: 5000 },
   ],
-  o3: [{ subjects: ['Math', 'Physics', 'Chemistry', 'Biology', 'Accounts', 'Business Studies'], min: 3500, max: 5000 }],
+  o3: [{ subjects: ['Math', 'Physics', 'Chemistry', 'Biology', 'Accounts', 'Business Studies'], min: 6000 }],
+  // AS and A2: every subject, so no subject chips.
+  as: [{ subjects: [], min: 9000 }],
+  a2: [{ subjects: [], min: 9000 }],
+};
+
+/** Per-subject monthly fee by level, from the flyer. Course pages reuse these. */
+export const levelSubjectFee = { oLevel: 6000, aLevel: 9000 } as const;
+
+/** One-time registration fee (PKR). */
+export const registrationFee = 3000;
+
+/** Published discounts. */
+export const discounts: { label: string; percent: number }[] = [{ label: '10% off for Syeds & Huffaz', percent: 10 }];
+
+/** Multi-subject packages: discounted, priced on request. */
+export const packagesNote = {
+  label: 'Multi-subject packages: ask on WhatsApp',
+  whatsappText: 'Hi Aark, I want a package price for …',
 };
 
 /** TODO: confirm per level. null facts are not shown. */
@@ -85,8 +98,8 @@ export const feesCopy = {
   eyebrow: 'Fees & timetable',
   title: 'Simple fees.',
   titleAccent: 'Clear timings.',
-  feeTba: 'Fee to be announced',
-  perSubject: 'per subject',
+  feeTba: 'To be announced',
+  perSubject: 'per subject / month',
   timingsTba: 'Timings to be announced',
   customPlanLabel: 'Contact us for a custom plan',
   customPlanHref: '/contact?topic=admissions',
