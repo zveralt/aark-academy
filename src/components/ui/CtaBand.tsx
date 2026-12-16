@@ -73,19 +73,19 @@ export function CtaBand({
   const headingId = `${id ?? eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-cta`;
   const band = (
     <Reveal className="cta-band relative isolate overflow-hidden rounded-[1.5rem] text-white">
-      <div className="grid items-center gap-9 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-20">
+      <div className="grid items-center gap-7 px-6 py-10 sm:px-12 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-14">
         <div className="lg:col-span-8">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-crimson/45 px-3.5 py-1.5">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-crimson/45 px-3 py-1">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-crimson shadow-[0_0_10px_rgba(237,41,71,0.8)]" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-crimson">{eyebrow}</span>
           </span>
           <h2
             id={headingId}
-            className="mt-6 max-w-4xl font-condensed text-[3.25rem] uppercase leading-[0.9] tracking-[0.005em] text-white sm:text-[4.5rem] lg:text-[5.5rem]"
+            className="mt-5 max-w-3xl font-condensed text-[clamp(1.75rem,7vw,2.25rem)] uppercase leading-[1.05] tracking-[0.01em] text-white sm:text-[clamp(2rem,4vw,3.25rem)]"
           >
             <Accented text={headline} accent={accent} />
           </h2>
-          {body && <p className="mt-5 max-w-[55ch] text-[1rem] leading-relaxed text-white/60 sm:text-[1.0625rem]">{body}</p>}
+          {body && <p className="mt-4 max-w-[55ch] text-[0.9375rem] leading-relaxed text-white/60 sm:text-[1rem]">{body}</p>}
         </div>
 
         <div className="flex flex-col items-stretch gap-3 lg:col-span-4 lg:items-center">
