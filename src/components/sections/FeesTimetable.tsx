@@ -5,19 +5,16 @@ import { TimetableCard } from '@/components/fees/TimetableCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { fees, feesCopy as copy, included, levelFacts, sampleFees, sampleLevelFacts } from '@/data/fees';
 import { registration, type ModeId } from '@/data/registration';
-import { batches, sampleBatches } from '@/data/timetable';
 import { hasAnyFee } from '@/lib/fees';
 
 export function FeesTimetable() {
   const uid = useId();
   const dev = import.meta.env.DEV;
-  // Until real fees / batches are added, the sample figures are shown (always under the "Sample figures" banner).
-  // Real data in src/data/fees.ts and src/data/timetable.ts replaces them automatically.
+  // Until real fees are added, the sample figures are shown (always under the "Sample figures" banner).
+  // Real data in src/data/fees.ts replaces them automatically.
   const sampleFeesShown = !hasAnyFee(fees);
-  const sampleBatchesShown = batches.length === 0;
   const table = sampleFeesShown ? sampleFees : fees;
   const facts = sampleFeesShown ? sampleLevelFacts : levelFacts;
-  const allBatches = sampleBatchesShown ? sampleBatches : batches;
   const includedItems = included.filter((i) => i.enabled).map((i) => i.label);
   const campusUnconfirmed = !registration.modes.find((m) => m.id === 'campus')?.enabled;
 
@@ -57,24 +54,22 @@ export function FeesTimetable() {
   return (
     <section id="fees" aria-labelledby={`${uid}-heading`} className="section-y border-y border-charcoal-900/10 bg-white/55 dark:border-white/[0.06] dark:bg-charcoal-800/25">
       <div className="container-x">
-        {!dev && (sampleFeesShown || sampleBatchesShown) && (
+        {!dev && sampleFeesShown && (
           <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
-            <strong>Sample figures for review:</strong> the fees, class details and timetable below are illustrative
-            placeholders to show the layout, not final prices or timings.
+            <strong>Sample figures for review:</strong> the fees and class details below are illustrative
+            placeholders to show the layout, not final prices.
           </p>
         )}
-        {dev && (sampleFeesShown || sampleBatchesShown || campusUnconfirmed) && (
+        {dev && (sampleFeesShown || campusUnconfirmed) && (
           <p className="mb-8 rounded-xl border border-dashed border-crimson/50 bg-crimson/[0.06] px-4 py-3 text-[0.875rem] text-charcoal-800 dark:text-charcoal-100">
             <strong>Development preview:</strong>{' '}
             {[
               sampleFeesShown && 'fees and level facts are sample figures',
-              sampleBatchesShown && 'batches are a sample timetable',
               campusUnconfirmed && 'on-campus mode is unconfirmed',
             ]
               .filter(Boolean)
               .join('; ')}
-            . The live site shows these samples under a “Sample figures” banner until <code>src/data/fees.ts</code> and{' '}
-            <code>src/data/timetable.ts</code> are filled in.
+            . The live site shows these samples under a “Sample figures” banner until <code>src/data/fees.ts</code> is filled in.
           </p>
         )}
 
@@ -134,7 +129,7 @@ export function FeesTimetable() {
           </div>
 
           <div className="lg:col-span-7">
-            <TimetableCard levelId={level.id} mode={activeMode} batches={allBatches} />
+            <TimetableCard mode={activeMode} />
           </div>
         </div>
       </div>
