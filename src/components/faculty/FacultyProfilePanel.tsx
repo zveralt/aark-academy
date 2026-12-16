@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyMember } from '@/data/faculty';
-import { courseFor } from '@/data/courses';
+import { applyHref, courseFor } from '@/data/courses';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
 
@@ -187,6 +187,12 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
                   </Link>
                 );
               })}
+              <Link
+                to={applyHref({ level: taught[0]?.level, subject: taught[0]?.subject, teacher: member.slug })}
+                className="btn-red inline-flex min-h-10 items-center rounded-full px-5 text-[0.8125rem] font-semibold shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)]"
+              >
+                Apply now
+              </Link>
             </motion.div>
           </div>
         </div>
