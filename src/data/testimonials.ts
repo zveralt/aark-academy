@@ -12,10 +12,13 @@
  *
  * Never invent quotes, names or grades here.
  */
+import { DEMO_CONTENT, demoTestimonials } from './demoContent';
 export type Testimonial = {
   quote: string;
   name: string;
   role: string;
+  /** Grade achieved, e.g. "A*" (verified only). */
+  grade?: string;
   /** True until replaced by a real, consented testimonial. */
   placeholder?: boolean;
 };
@@ -27,4 +30,7 @@ const placeholderEntry: Testimonial = {
   placeholder: true,
 };
 
-export const testimonials: Testimonial[] = [placeholderEntry, { ...placeholderEntry }, { ...placeholderEntry }];
+/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample quotes; see demoContent.ts. */
+export const testimonials: Testimonial[] = DEMO_CONTENT
+  ? demoTestimonials
+  : [placeholderEntry, { ...placeholderEntry }, { ...placeholderEntry }];

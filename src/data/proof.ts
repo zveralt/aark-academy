@@ -5,6 +5,7 @@
  * style until the owner fills in the real value. Keep `source` as an internal note of where the
  * number comes from (e.g. "Learn360 enrolments, Jun 2026") so it can be audited.
  */
+import { DEMO_CONTENT, demoProofStats } from './demoContent';
 export type ProofStat = {
   id: string;
   value: string;
@@ -15,7 +16,7 @@ export type ProofStat = {
   placeholder?: boolean;
 };
 
-export const proofStats: ProofStat[] = [
+const placeholderStats: ProofStat[] = [
   // TODO(owner): number of A* / A grades in May/June 2026, from the results sheet.
   { id: 'grades', value: '[ ## ]', label: 'A* / A grades · May/June 2026', source: 'TODO', placeholder: true },
   // TODO(owner): students taught, and the year counting starts from.
@@ -23,3 +24,6 @@ export const proofStats: ProofStat[] = [
   // TODO(owner): combined (or typical) years of teaching of the senior faculty.
   { id: 'years', value: '[ ## ]', label: 'Years of the senior faculty', source: 'TODO', placeholder: true },
 ];
+
+/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample values; see demoContent.ts. */
+export const proofStats: ProofStat[] = DEMO_CONTENT ? demoProofStats : placeholderStats;

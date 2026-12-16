@@ -1,3 +1,4 @@
+import { DEMO_CONTENT, demoTeacherFacts } from './demoContent';
 /**
  * Optional rich profile fields for the faculty detail panel.
  * Only include verified experience / syllabus focus — never invent org titles.
@@ -234,4 +235,11 @@ export function resolveFacultyProfile(
       fallback?.teachingApproach ||
       'Faculty profile details will be published soon.',
   };
+}
+
+// Demo builds (VITE_DEMO_CONTENT=true) show invented sample facts; see demoContent.ts.
+if (DEMO_CONTENT) {
+  for (const [id, facts] of Object.entries(demoTeacherFacts)) {
+    if (facultyProfiles[id]) Object.assign(facultyProfiles[id], facts, { placeholder: false });
+  }
 }
