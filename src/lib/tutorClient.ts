@@ -13,9 +13,10 @@ export type Qualification = {
   topics: Topic[];
 };
 
-export async function tutorRequest(body?: Record<string, unknown>, method: 'GET' | 'POST' = 'POST') {
+export async function tutorRequest(body?: Record<string, unknown>, method: 'GET' | 'POST' = 'POST', signal?: AbortSignal) {
   const response = await fetch('/api/tutor', {
     method,
+    signal,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -28,6 +29,10 @@ export async function tutorRequest(body?: Record<string, unknown>, method: 'GET'
     topic?: string;
     messages?: { role: 'tutor' | 'student'; content: string }[];
     callId?: string;
+    callToken?: string;
+    ended?: boolean;
+    transcript?: { role: 'agent' | 'user'; content: string }[];
+    tools?: { id: string; name: string; arguments: string }[];
     accessToken?: string;
     transport?: 'gateway' | 'livekit';
     iceServers?: StartCallConfig['iceServers'];

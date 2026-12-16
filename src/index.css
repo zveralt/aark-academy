@@ -1150,3 +1150,108 @@
 @media (prefers-reduced-motion: reduce) {
   .pill-field { transition: none; }
 }
+
+/* ---------- AI Tutor: thinking state, reply fade-in, live voice caret, step lists ---------- */
+.tutor-in {
+  animation: tutor-in 300ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes tutor-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.tutor-think-mark {
+  animation: tutor-think 1.8s cubic-bezier(.16, 1, .3, 1) infinite;
+  filter: drop-shadow(0 0 6px rgb(237 41 71 / 0.45));
+}
+@keyframes tutor-think {
+  0%, 100% { opacity: 0.55; transform: scale(0.86) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.06) rotate(45deg); }
+}
+.tutor-think-text {
+  animation: tutor-in 300ms cubic-bezier(.16, 1, .3, 1) both;
+}
+/* Blinking caret after the words the tutor is still saying. */
+.tutor-live > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: #ed2947;
+  animation: tutor-caret 1s steps(1) infinite;
+}
+@keyframes tutor-caret {
+  50% { opacity: 0; }
+}
+/* Numbered steps: Aark red step numbers. */
+.tutor-copy ol {
+  list-style: none;
+  counter-reset: tutor-step;
+  padding-left: 0;
+}
+.tutor-copy ol > li {
+  position: relative;
+  counter-increment: tutor-step;
+  padding-left: 2.1rem;
+}
+.tutor-copy ol > li::before {
+  content: counter(tutor-step);
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: rgb(237 41 71 / 0.1);
+  color: #d81e3c;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.dark .tutor-copy ol > li::before {
+  background: rgb(237 41 71 / 0.18);
+  color: #ff8a9b;
+}
+.tutor-jump {
+  animation: tutor-in 300ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutor-in,
+  .tutor-think-text,
+  .tutor-jump { animation: none; }
+  .tutor-think-mark { animation: none; opacity: 1; }
+  .tutor-live > :last-child::after { animation: none; }
+}
+/* Call bar: three bars that move while the tutor speaks, breathe while it listens. */
+.tutor-call-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.tutor-call-dot i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #ed2947;
+  transition: height 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.tutor-call-dot.is-speaking i { animation: tutor-bar 0.9s cubic-bezier(.16, 1, .3, 1) infinite; }
+.tutor-call-dot.is-speaking i:nth-child(2) { animation-delay: 0.15s; }
+.tutor-call-dot.is-speaking i:nth-child(3) { animation-delay: 0.3s; }
+.tutor-call-dot.is-listening i { animation: tutor-breathe 1.6s ease-in-out infinite; }
+@keyframes tutor-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+@keyframes tutor-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutor-call-dot i { animation: none !important; height: 10px; }
+}

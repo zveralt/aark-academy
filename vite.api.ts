@@ -4,6 +4,7 @@ import type { Plugin } from 'vite';
 import { handleInquiry } from './lib/inquiries/store';
 import { handlePortal } from './lib/lms/portal';
 import { handleBatches, handleCategories, handleRegister } from './lib/lms/catalog';
+import { handleTutorLive } from './lib/integrations/retell/live';
 import { handleTutor } from './lib/integrations/retell/handler';
 import { handleReadiness } from './lib/readiness';
 
@@ -37,6 +38,8 @@ export function apiDevPlugin(): Plugin {
             ? await handleInquiry(request)
               : url === '/api/tutor'
               ? await handleTutor(request)
+              : url === '/api/tutor-live'
+              ? await handleTutorLive(request)
               : url === '/api/readiness'
                 ? handleReadiness(request)
               : url === '/api/lms/portal'
@@ -58,6 +61,14 @@ export function apiDevPlugin(): Plugin {
             res.setHeader(key, value);
           });
           if (setCookies.length) res.setHeader('set-cookie', setCookies);
+          if (response.body && (response.headers.get('content-type') ?? '').startsWith('text/event-stream')) {
+            // Stream Server-Sent Events as they come (the live tutor transcript).
+            const reader = response.body.getReader();
+            req.on('close', () => void reader.cancel());
+            for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) res.write(chunk.value);
+            res.end();
+            return;
+          }
           res.end(Buffer.from(await response.arrayBuffer()));
         } catch {
           res.statusCode = 500;
