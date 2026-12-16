@@ -423,28 +423,78 @@
     display: none;
   }
 
-  /* One shared red-gradient hover for chips, pills, buttons and menu items. */
-  .hover-red {
-    transition-property: transform, border-color, background-color, background-image, color, box-shadow;
-    transition-duration: 300ms;
+  /* One shared red-gradient hover for chips, pills, buttons and menu items.
+     The gradient is a pseudo-element that fades in (opacity), the element lifts 1px (transform)
+     and gains a soft red glow (box-shadow): no layout or background repaint on every frame.
+     .btn-red = solid red button whose hover deepens through the same mechanism. */
+  .hover-red,
+  .btn-red {
+    position: relative;
+    isolation: isolate;
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-red::before,
+  .btn-red::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(135deg, #ff5c63, #ed2947 55%, #b41430);
+    opacity: 0;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-red {
+    background-color: #d91a38;
+    color: #fff;
+  }
+  .btn-red::before {
+    background-image: linear-gradient(135deg, #ed2947, #b41430 60%, #93152e);
+  }
+  /* Selected chips and pills: the gradient stays on, text stays white. */
+  .hover-red.chip-active::before,
+  .hover-red[aria-current='page']::before {
+    opacity: 1;
   }
   @media (hover: hover) {
-    .hover-red:hover,
-    .hover-red[aria-current='page']:hover {
-      background-image: linear-gradient(135deg, #ff5c63, #ed2947 55%, #b41430);
-      border-color: transparent;
+    .hover-red:not(:disabled):hover,
+    .btn-red:not(:disabled):hover {
       color: #fff;
-      box-shadow: 0 14px 30px -16px rgba(237, 41, 71, 0.55);
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -14px rgba(237, 41, 71, 0.6);
     }
-    .hover-red:hover:not(:disabled) {
-      transform: translateY(-2px);
+    .hover-red:not(:disabled):hover::before,
+    .btn-red:not(:disabled):hover::before {
+      opacity: 1;
     }
+  }
+  .hover-red:focus-visible::before,
+  .btn-red:focus-visible::before {
+    opacity: 1;
+  }
+  .hover-red:focus-visible,
+  .btn-red:focus-visible {
+    color: #fff;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hover-red:hover:not(:disabled) {
-      transform: none;
+    .hover-red,
+    .btn-red,
+    .hover-red::before,
+    .btn-red::before {
+      transition: none;
+    }
+    .hover-red:hover,
+    .btn-red:hover {
+      transform: none !important;
     }
   }
+
   /* Solid chip surface: grid lines never show through. Active = crimson in both themes. */
   .chip-solid {
     background-color: #fff;

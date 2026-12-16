@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { markHasAccount } from '@/hooks/useHasAccount';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2, Pencil, UserPlus } from 'lucide-react';
 import { ChoiceOption } from '@/components/ui/ChoiceOption';
@@ -229,6 +230,7 @@ export function Register() {
     setCreatedUsername(draft.username.trim());
     setDraft((d) => ({ ...d, password: '' }));
     setStatus('sent');
+    markHasAccount();
     try {
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {

@@ -13,11 +13,11 @@ type ButtonProps = {
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 const base =
-  'group relative inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2.5 overflow-hidden rounded-full pl-6 pr-5 text-[0.875rem] font-medium tracking-[-0.003em] transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-premium active:scale-[0.98] disabled:opacity-60';
+  'group relative inline-flex h-12 shrink-0 items-center whitespace-nowrap justify-center gap-2.5 overflow-hidden rounded-full pl-6 pr-5 text-[0.875rem] font-medium tracking-[-0.003em] active:scale-[0.98] disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-crimson-600 text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)] hover:bg-crimson-700 hover:bg-[linear-gradient(135deg,#ed2947,#b41430_60%,#93152e)] hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_40px_-14px_rgba(237,41,71,0.75)] motion-safe:hover:-translate-y-0.5',
+    'btn-red shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_30px_-12px_rgba(237,41,71,0.6)]',
   secondary:
     'hover-red border border-crimson-600/35 bg-crimson-50 text-crimson-700 dark:border-crimson-400/35 dark:bg-crimson-500/10 dark:text-crimson-200',
   outline:

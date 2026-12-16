@@ -55,7 +55,7 @@ export function CourseCard({ course }: { course: Course }) {
         <div className="relative z-[1] flex items-center gap-2">
           <Link
             to={applyHref({ level: course.level, subject: course.subject })}
-            className="inline-flex min-h-10 items-center rounded-full bg-crimson-600 px-4 text-[0.8125rem] font-semibold text-white transition hover:bg-[linear-gradient(135deg,#ed2947,#b41430_60%,#93152e)] motion-safe:hover:-translate-y-0.5"
+            className="btn-red inline-flex min-h-10 items-center rounded-full px-4 text-[0.8125rem] font-semibold"
           >
             Apply now<span className="sr-only"> for {course.levelLabel} {course.subject}</span>
           </Link>

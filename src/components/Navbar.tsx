@@ -5,11 +5,17 @@ import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { courseCategoryLinks, facultyLinks, navLinks, type NavLink } from '@/data/content';
 import { LMS_LOGIN, SIGNUP_HREF } from '@/data/lms';
+import { useHasAccount } from '@/hooks/useHasAccount';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 };
+
+/** Visitors without an account: the website's create-an-account form (homepage #register). */
+const SIGN_UP_HREF = '/#register';
+const authLinkClass =
+  'hidden h-10 items-center px-2 text-[0.875rem] font-medium text-charcoal-700 transition-colors duration-300 ease-premium hover:text-crimson-700 dark:text-charcoal-200 dark:hover:text-crimson-300 sm:inline-flex';
 
 /** Dropdowns: the first item is the "All …" link. */
 const SUBMENUS: Record<string, NavLink[]> = {
@@ -18,6 +24,7 @@ const SUBMENUS: Record<string, NavLink[]> = {
 };
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const hasAccount = useHasAccount();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState<string | null>(null);
@@ -170,12 +177,15 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <a
-            href={LMS_LOGIN}
-            className="hidden h-10 items-center px-2 text-[0.875rem] font-medium text-charcoal-700 transition-colors hover:text-charcoal-900 dark:text-charcoal-200 dark:hover:text-white sm:inline-flex"
-          >
-            Log in
-          </a>
+          {hasAccount ? (
+            <a href={LMS_LOGIN} className={authLinkClass}>
+              Log in
+            </a>
+          ) : (
+            <Link to={SIGN_UP_HREF} className={authLinkClass}>
+              Sign up
+            </Link>
+          )}
 
           <Button href={SIGNUP_HREF} className="hidden !h-10 sm:inline-flex">
             Apply now
@@ -242,8 +252,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               <Button href={SIGNUP_HREF} className="w-full sm:w-auto">
                 Apply now
               </Button>
-              <Button href={LMS_LOGIN} variant="outline" className="w-full sm:w-auto">
-                Log in
+              <Button href={hasAccount ? LMS_LOGIN : SIGN_UP_HREF} variant="outline" className="w-full sm:w-auto">
+                {hasAccount ? 'Log in' : 'Sign up'}
               </Button>
             </li>
           </ul>

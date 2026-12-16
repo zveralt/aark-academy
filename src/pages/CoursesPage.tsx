@@ -71,32 +71,43 @@ export function CoursesPage() {
       />
 
       <section className="container-x mt-6 lg:mt-8">
-        <div className="rounded-[1.15rem] border border-charcoal-900/10 bg-white p-4 dark:border-white/10 dark:bg-charcoal-900 sm:rounded-[1.35rem] sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <FilterChipRow aria-label="Filter by level">
-              {LEVELS.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={level === l}
-                  onClick={() => pickLevel(l)}
-                  className={`${filterChipBase} ${chipClass(level === l)} px-5 font-semibold`}
-                >
-                  {LEVEL_LABEL[l]}
-                </button>
-              ))}
-            </FilterChipRow>
-            <div className="relative w-full lg:max-w-sm">
-              <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => update({ q: event.target.value })}
-                placeholder="Search subjects or teachers"
-                className="h-11 w-full rounded-full border border-charcoal-900/10 bg-white pl-11 pr-4 text-[0.9375rem] text-charcoal-900 outline-none focus-visible:border-crimson/40 focus-visible:ring-2 focus-visible:ring-crimson/15 dark:border-white/10 dark:bg-charcoal-950 dark:text-white"
-                aria-label="Search courses"
-              />
-            </div>
+        <div
+          role="group"
+          aria-label="Level"
+          className="relative mx-auto grid w-full max-w-md grid-cols-2 rounded-full border border-charcoal-900/10 bg-white p-1.5 shadow-[0_18px_40px_-30px_rgba(17,24,39,0.45)] dark:border-white/10 dark:bg-charcoal-900 sm:mx-0"
+        >
+          <span
+            aria-hidden
+            className={`absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] shadow-[0_12px_26px_-12px_rgba(237,41,71,0.7)] transition-[transform,opacity] duration-[400ms] ease-premium motion-reduce:transition-none ${
+              level ? 'opacity-100' : 'opacity-0'
+            } ${level === 'A' ? 'translate-x-full' : 'translate-x-0'}`}
+          />
+          {LEVELS.map((l) => (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={level === l}
+              onClick={() => pickLevel(l)}
+              className={`relative z-[1] h-12 rounded-full text-[1rem] font-semibold tracking-[-0.01em] transition-colors duration-300 ease-premium sm:h-14 sm:text-[1.0625rem] ${
+                level === l ? 'text-white' : 'text-charcoal-700 hover:text-crimson-700 dark:text-charcoal-200 dark:hover:text-crimson-300'
+              }`}
+            >
+              {LEVEL_LABEL[l]}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-5 rounded-[1.15rem] border border-charcoal-900/10 bg-white p-4 dark:border-white/10 dark:bg-charcoal-900 sm:rounded-[1.35rem] sm:p-6">
+          <div className="relative w-full lg:max-w-md">
+            <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => update({ q: event.target.value })}
+              placeholder="Search subjects or teachers"
+              className="h-11 w-full rounded-full border border-charcoal-900/10 bg-white pl-11 pr-4 text-[0.9375rem] text-charcoal-900 outline-none focus-visible:border-crimson/40 focus-visible:ring-2 focus-visible:ring-crimson/15 dark:border-white/10 dark:bg-charcoal-950 dark:text-white"
+              aria-label="Search courses"
+            />
           </div>
 
           <FilterChipRow aria-label="Filter by subject" className="mt-4">
