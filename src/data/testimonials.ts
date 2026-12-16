@@ -12,7 +12,7 @@
  *
  * Never invent quotes, names or grades here.
  */
-import { DEMO_CONTENT, demoTestimonials } from './demoContent';
+import { TAG_SAMPLES, USE_SAMPLES, demoTestimonials } from './demoContent';
 export type Testimonial = {
   quote: string;
   name: string;
@@ -27,6 +27,8 @@ export type Testimonial = {
   scores?: { label: string; value: number }[];
   /** True until replaced by a real, consented testimonial. */
   placeholder?: boolean;
+  /** Invented sample review: rendered with a visible "Sample" tag. */
+  sample?: boolean;
 };
 
 const placeholderEntry: Testimonial = {
@@ -36,7 +38,7 @@ const placeholderEntry: Testimonial = {
   placeholder: true,
 };
 
-/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample quotes; see demoContent.ts. */
-export const testimonials: Testimonial[] = DEMO_CONTENT
-  ? demoTestimonials
+/** Sample reviews (tagged "Sample" on the live site) until real ones are added; see demoContent.ts. */
+export const testimonials: Testimonial[] = USE_SAMPLES
+  ? demoTestimonials.map((t) => ({ ...t, sample: TAG_SAMPLES }))
   : [placeholderEntry, { ...placeholderEntry }, { ...placeholderEntry }];

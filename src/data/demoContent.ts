@@ -1,16 +1,27 @@
 /**
- * DEMO CONTENT: invented sample values for client presentations ONLY.
+ * SAMPLE CONTENT: invented values, not real grades, quotes, names, dates or seat counts.
  *
- * Shown only when the site is built with VITE_DEMO_CONTENT=true (e.g. `npm run build:demo`).
- * Never set that variable on Vercel: none of these grades, quotes, names, dates or seat
- * counts are real. Production shows the PLACEHOLDER versions until the owner fills in
- * verified values in proof.ts, testimonials.ts, facultyProfiles.ts and timetable.ts.
+ * - Live site (normal build): shown with a visible "Sample" tag on every item while
+ *   LABELLED_SAMPLES is true. Set it to false to show the PLACEHOLDER boxes instead.
+ * - Demo build (`npm run build:demo`, VITE_DEMO_CONTENT=true): shown without tags, for client
+ *   presentations only. Never set that variable on Vercel.
+ *
+ * Replace with verified values in proof.ts, testimonials.ts, facultyProfiles.ts and timetable.ts.
  */
 import type { ProofStat } from './proof';
 import type { Testimonial } from './testimonials';
 import type { GroupId } from './groups';
 
 export const DEMO_CONTENT = import.meta.env.VITE_DEMO_CONTENT === 'true';
+
+/** Live site shows the sample content, each item tagged "Sample". false → placeholders. */
+export const LABELLED_SAMPLES = true;
+
+/** Use the sample content at all. */
+export const USE_SAMPLES = DEMO_CONTENT || LABELLED_SAMPLES;
+
+/** Sample items carry the visible "Sample" tag everywhere except the demo build. */
+export const TAG_SAMPLES = !DEMO_CONTENT;
 
 export const demoProofStats: ProofStat[] = [
   { id: 'grades', value: '212', label: 'A* / A grades · May/June 2026', source: 'DEMO' },

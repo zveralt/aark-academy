@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, MessageCircle } from 'lucide-react';
-import { Placeholder } from '@/components/ui/Placeholder';
+import { Placeholder, SampleChip } from '@/components/ui/Placeholder';
 import type { GroupId } from '@/data/groups';
 import { WHATSAPP_NUMBER, batchStarts, formatBatchDate, timetableCopy as copy, type DayId, type SubLevel } from '@/data/timetable';
 import { batchHref } from '@/lib/fees';
@@ -298,6 +298,7 @@ function BatchStartLine({ id }: { id: string }) {
         <span className="font-semibold text-crimson-700 dark:text-crimson-300">
           {formatBatchDate(start.date)}
           {seats}
+          {start.sample && <SampleChip className="ml-2 align-middle" />}
         </span>
       ) : (
         <Placeholder inline>[date]</Placeholder>

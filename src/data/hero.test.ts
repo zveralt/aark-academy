@@ -17,16 +17,20 @@ describe('hero data', () => {
     expect(heroFaculty).toHaveLength(6);
   });
 
-  it('shows the batch line as a placeholder until a real date is set', () => {
-    expect(heroBatchLine()).toEqual({ placeholder: true, date: '[date]', seats: '[n] seats left' });
+  it('shows the sample batch line with the Sample tag on the live build', () => {
+    expect(heroBatchLine()).toEqual({ placeholder: false, sample: true, date: '12 Jan', seats: '8 seats left' });
   });
 });
 
-describe('placeholders are flagged in data', () => {
-  it('marks every unfilled proof, testimonial, batch start and teacher background', () => {
-    expect(proofStats.filter((s) => s.placeholder)).toHaveLength(3);
-    expect(testimonials.filter((t) => t.placeholder)).toHaveLength(3);
-    expect(Object.values(batchStarts).filter((b) => b.placeholder)).toHaveLength(4);
+describe('invented content is always tagged on the live build', () => {
+  it('marks every sample proof stat, testimonial and batch start', () => {
+    expect(proofStats.length).toBeGreaterThan(0);
+    expect(proofStats.every((s) => s.sample || s.placeholder)).toBe(true);
+    expect(testimonials.every((t) => t.sample || t.placeholder)).toBe(true);
+    expect(Object.values(batchStarts).every((b) => b.sample || b.placeholder)).toBe(true);
+  });
+
+  it('keeps the six hero teachers’ background/results as placeholders (not shown)', () => {
     expect(heroFacultyIds.every((id) => facultyProfiles[id]?.placeholder)).toBe(true);
   });
 });

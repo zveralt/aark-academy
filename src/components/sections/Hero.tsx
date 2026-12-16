@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { PlaceholderChip } from '@/components/ui/Placeholder';
+import { PlaceholderChip, SampleChip } from '@/components/ui/Placeholder';
 import { ProofStrip } from '@/components/sections/ProofStrip';
 import { whatsappHref } from '@/data/contact';
 import type { FacultyMember } from '@/data/faculty';
@@ -47,6 +47,9 @@ export function Hero() {
                 May/June 2027 batches start {batch.date}
                 {batch.seats ? ` · ${batch.seats}` : ''}
               </span>
+            )}
+            {!batch.placeholder && batch.sample && (
+              <SampleChip />
             )}
           </a>
         </div>

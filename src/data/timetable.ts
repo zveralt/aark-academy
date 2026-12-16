@@ -9,7 +9,7 @@
  * "Timetable coming soon"; add its real classes here when they are published.
  */
 import type { GroupId } from './groups';
-import { DEMO_CONTENT, demoBatchStarts } from './demoContent';
+import { TAG_SAMPLES, USE_SAMPLES, demoBatchStarts } from './demoContent';
 import type { LevelId, ModeId } from './registration';
 
 export type DayId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -80,6 +80,8 @@ export type BatchStart = {
   seatsLeft: number | null;
   /** True while the owner still has to fill this in: renders the PLACEHOLDER style. */
   placeholder?: boolean;
+  /** Invented sample date: rendered with a visible "Sample" tag. */
+  sample?: boolean;
 };
 
 /** Next batch start per group (timetable card and hero). TODO(owner): fill date and seats, drop `placeholder`. */
@@ -90,9 +92,9 @@ export const batchStarts: Record<GroupId, BatchStart> = {
   a2: { date: null, seatsLeft: null, placeholder: true },
 };
 
-// Demo builds (VITE_DEMO_CONTENT=true) show invented sample dates; see demoContent.ts.
-if (DEMO_CONTENT) {
-  for (const [id, demo] of Object.entries(demoBatchStarts)) batchStarts[id as GroupId] = { ...demo, placeholder: false };
+// Sample dates (tagged "Sample" on the live site) until admissions publish real ones; see demoContent.ts.
+if (USE_SAMPLES) {
+  for (const [id, demo] of Object.entries(demoBatchStarts)) batchStarts[id as GroupId] = { ...demo, placeholder: false, sample: TAG_SAMPLES };
 }
 
 /** "12 Jan" from "2027-01-12". */
