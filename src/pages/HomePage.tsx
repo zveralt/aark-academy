@@ -17,7 +17,6 @@ const HowToJoin = lazy(() => import('@/components/sections/HowToJoin').then((m) 
 const FeesTimetable = lazy(() => import('@/components/sections/FeesTimetable').then((m) => ({ default: m.FeesTimetable })));
 const Register = lazy(() => import('@/components/sections/Register').then((m) => ({ default: m.Register })));
 const Testimonials = lazy(() => import('@/components/sections/Testimonials').then((m) => ({ default: m.Testimonials })));
-const AiTutorBand = lazy(() => import('@/components/sections/AiTutorBand').then((m) => ({ default: m.AiTutorBand })));
 const AdmissionsCTA = lazy(() => import('@/components/sections/AdmissionsCTA').then((m) => ({ default: m.AdmissionsCTA })));
 
 /** Reserved heights [below lg, lg+] in px, measured from the rendered sections. */
@@ -26,7 +25,7 @@ const H = {
   AiTutorDemo: [903, 672] as [number, number],
   SyllabusExplorer: [2960, 1725] as [number, number],
   PathwayFinder: [957, 869] as [number, number],
-  MayJune2027Campaign: [811, 699] as [number, number],
+  MayJune2027Campaign: [727, 640] as [number, number],
   LearningEcosystem: [1109, 881] as [number, number],
   Faculty: [1734, 1535] as [number, number],
   ParentDashboard: [1662, 1085] as [number, number],
@@ -34,8 +33,7 @@ const H = {
   FeesTimetable: [1139, 872] as [number, number],
   Register: [1685, 1334] as [number, number],
   Testimonials: [0, 0] as [number, number],
-  AiTutorBand: [522, 401] as [number, number],
-  AdmissionsCTA: [703, 576] as [number, number],
+  AdmissionsCTA: [613, 535] as [number, number],
 };
 
 export function HomePage() {
@@ -56,7 +54,6 @@ export function HomePage() {
       <LazySection component={FeesTimetable} height={H.FeesTimetable} />
       <LazySection component={Register} height={H.Register} />
       <LazySection component={Testimonials} height={H.Testimonials} />
-      <LazySection component={AiTutorBand} height={H.AiTutorBand} />
       <LazySection component={AdmissionsCTA} height={H.AdmissionsCTA} />
     </>
   );

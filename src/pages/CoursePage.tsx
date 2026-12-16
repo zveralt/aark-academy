@@ -1,3 +1,4 @@
+import { CtaBand } from '@/components/ui/CtaBand';
 import { useEffect, useState } from 'react';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { Link, useParams } from 'react-router-dom';
@@ -15,6 +16,11 @@ import {
   type CatalogueCourse,
 } from '@/lib/lmsCourses';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+
+/** Band copy names only O Level or A Level (O Level courses also prepare for IGCSE). */
+function bandLevel(key: string) {
+  return /^(gce|a-level|as)/.test(key) ? 'A Level' : 'O Level';
+}
 
 function StaticProgramPage({ slug }: { slug: string }) {
   const program = getProgram(slug);
@@ -103,6 +109,15 @@ function StaticProgramPage({ slug }: { slug: string }) {
           </ul>
         </section>
       </div>
+      <CtaBand
+        contained={false}
+        className="mt-20"
+        eyebrow={`Admissions · ${bandLevel(slug)}`}
+        headline="Ready for"
+        accent={`${bandLevel(slug)}?`}
+        body="Join live online classes with Aark’s subject specialists. Admissions confirms your batch, timings and fees on WhatsApp."
+        secondary={{ label: 'Meet the faculty', href: '/faculty' }}
+      />
     </article>
   );
 }
@@ -303,6 +318,15 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
           )}
         </div>
       </section>
+      <CtaBand
+        contained={false}
+        className="mt-20"
+        eyebrow={`Admissions · ${bandLevel(course.qualification)}`}
+        headline="Ready for"
+        accent={`${[bandLevel(course.qualification), course.subject].filter(Boolean).join(' ')}?`}
+        body="Join live online classes with Aark’s subject specialists. Admissions confirms your batch, timings and fees on WhatsApp."
+        secondary={{ label: 'Meet the faculty', href: '/faculty' }}
+      />
     </article>
   );
 }
