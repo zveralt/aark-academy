@@ -1060,6 +1060,9 @@
       radial-gradient(ellipse 65% 80% at 100% 100%, rgba(122, 22, 40, 0.5), transparent 62%),
       linear-gradient(135deg, #0b1220 0%, #0a0a0c 48%, #3a0f18 100%);
     box-shadow: 0 40px 100px -60px rgba(8, 12, 24, 0.9);
+  }
+}
+
 /* ── CTA band (src/components/ui/CtaBand.tsx): one near-black contrast card, same in light and dark mode ── */
 @layer components {
   .cta-band {
