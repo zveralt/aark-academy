@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fees } from '@/data/fees';
 import { batchHref, formatPKR, hasAnyFee, registerHref, savingPercent, sessionTotal } from './fees';
 import { draftFromParams } from './registration';
-import { hourBounds, layoutDay, timeRange, validBatches } from './timetable';
+import { classesFor } from './timetable';
 
 describe('fees', () => {
   it('computes the session total and saving from the data, not text', () => {
@@ -27,30 +27,10 @@ describe('fees', () => {
   it('ships with no invented fees', () => {
     expect(hasAnyFee(fees)).toBe(false);
   });
-  it('batch links pre-fill the register form', () => {
-    const [b] = validBatches([{ id: 'x', level: 'igcse', mode: 'online', subject: 'Physics', days: ['fri', 'tue'], start: '16:30', end: '18:00' }]);
+  it('class links pre-fill the register form', () => {
+    const [b] = classesFor({ id: 'o3', label: 'O3', level: 'o-level', mode: 'online', classes: [{ subject: 'Physics', day: 'sat', start: '20:00', end: '21:00' }] });
     const href = batchHref(b);
     const params = new URLSearchParams(href.slice(href.indexOf('?') + 1, href.indexOf('#')));
-    expect(draftFromParams(params)).toMatchObject({ level: 'igcse', mode: 'online', subjects: ['Physics'], batch: 'Physics · Tue & Fri · 4:30–6:00 pm' });
-  });
-});
-
-describe('timetable', () => {
-  it('hides batches without complete timing data', () => {
-    expect(validBatches([{ id: 'x', level: 'as', mode: 'online', subject: 'Mathematics', days: ['mon'], start: null, end: '18:00' }])).toHaveLength(0);
-    expect(validBatches([{ id: 'y', level: 'as', mode: 'online', subject: 'Mathematics', days: [], start: '17:00', end: '18:00' }])).toHaveLength(0);
-  });
-  it('formats ranges and derives the axis from the data', () => {
-    expect(timeRange(11 * 60, 12 * 60 + 30)).toBe('11:00 am–12:30 pm');
-    const list = validBatches([{ id: 'z', level: 'as', mode: 'online', subject: 'Mathematics', days: ['mon'], start: '15:30', end: '18:15' }]);
-    expect(hourBounds(list)).toEqual({ from: 15, to: 19 });
-    expect(hourBounds([])).toEqual({ from: 14, to: 21 });
-  });
-  it('puts overlapping batches in separate lanes', () => {
-    const list = validBatches([
-      { id: 'a', level: 'as', mode: 'online', subject: 'Mathematics', days: ['mon'], start: '17:00', end: '18:30' },
-      { id: 'b', level: 'a2', mode: 'online', subject: 'Mathematics', days: ['mon'], start: '18:00', end: '19:00' },
-    ]);
-    expect(layoutDay(list).lanes).toBe(2);
+    expect(draftFromParams(params)).toMatchObject({ level: 'o-level', mode: 'online', subjects: ['Physics'], batch: 'O3 Physics · Sat · 8:00–9:00 PM' });
   });
 });

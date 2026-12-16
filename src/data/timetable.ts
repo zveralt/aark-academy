@@ -1,36 +1,103 @@
 /**
- * "This week's classes" (homepage #fees). Clicking a batch pre-fills the #register form
+ * "This week's classes" (homepage #fees). Clicking a class pre-fills the #register form
  * with its level, mode, subject and batch label.
  *
- * HONESTY: never invent a timetable, campus or seat count.
- * TODO: add the real published batches to `batches`. While it is empty the card shows
- * "Timings to be announced". A batch missing days/start/end is hidden.
- * `sampleBatches` is used ONLY in development, under a visible "Sample" banner.
+ * Structure: level tab → sub-level pill → classes. Every class is ONE meeting on ONE day:
+ * a subject that meets on several days has one entry per day.
+ *
+ * HONESTY: never invent a timetable, campus or seat count. A sub-level with no classes shows
+ * "Timetable coming soon"; add its real classes here when they are published.
  */
 import type { LevelId, ModeId } from './registration';
 
 export type DayId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
-export type Batch = {
-  id: string;
-  level: LevelId;
-  mode: ModeId;
+export type ClassSlot = {
   /** Must match a subject in registration.subjects so the form can tick it. */
   subject: string;
-  /** Optional display name, e.g. "Evening batch". Defaults to the subject. */
+  /** Optional display name when it differs from the form's subject, e.g. "Accounts". */
   name?: string;
-  days: DayId[];
+  day: DayId;
   /** 24-hour "HH:MM", Pakistan time. */
-  start: string | null;
-  end: string | null;
-  /** Campus name for on-campus batches; online batches show "Zoom" unless set. */
+  start: string;
+  end: string;
+  /** Campus name for on-campus classes; online classes show "Zoom" unless set. */
   location?: string;
   /** Only when admissions has published it. Never estimate. */
   seatsLeft?: number;
 };
 
-export const batches: Batch[] = [
-  // TODO: e.g. { id: 'ol-maths-mw-17', level: 'o-level', mode: 'online', subject: 'Mathematics', days: ['mon', 'wed'], start: '17:00', end: '18:30' },
+export type SubLevel = {
+  id: string;
+  /** Pill label, e.g. "O2". */
+  label: string;
+  /** Level the registration form is pre-filled with. */
+  level: LevelId;
+  mode: ModeId;
+  classes: ClassSlot[];
+};
+
+export type TimetableLevel = {
+  id: 'o-level' | 'a-level';
+  /** Tab label. */
+  label: string;
+  subLevels: SubLevel[];
+};
+
+export const timetable: TimetableLevel[] = [
+  {
+    id: 'o-level',
+    label: 'O Level',
+    subLevels: [
+      {
+        id: 'o2',
+        label: 'O2',
+        level: 'o-level',
+        mode: 'online',
+        classes: [
+          { subject: 'Pakistan Studies', day: 'tue', start: '18:30', end: '19:45' },
+          { subject: 'Pakistan Studies', day: 'thu', start: '18:30', end: '19:45' },
+          { subject: 'Urdu', day: 'fri', start: '19:00', end: '20:00' },
+          { subject: 'Urdu', day: 'sat', start: '18:00', end: '19:00' },
+          { subject: 'Islamiyat', day: 'sat', start: '20:45', end: '23:00' },
+          { subject: 'Islamiyat', day: 'sun', start: '20:45', end: '23:00' },
+        ],
+      },
+      {
+        id: 'o3',
+        label: 'O3',
+        level: 'o-level',
+        mode: 'online',
+        classes: [
+          { subject: 'Biology', day: 'mon', start: '10:45', end: '11:45' },
+          { subject: 'Mathematics', name: 'Math', day: 'mon', start: '21:00', end: '22:00' },
+          { subject: 'Biology', day: 'tue', start: '10:45', end: '11:45' },
+          { subject: 'Chemistry', day: 'tue', start: '20:00', end: '21:00' },
+          { subject: 'Biology', day: 'wed', start: '10:45', end: '11:45' },
+          { subject: 'Mathematics', name: 'Math', day: 'wed', start: '22:00', end: '23:00' },
+          { subject: 'Biology', day: 'thu', start: '10:45', end: '11:45' },
+          { subject: 'Chemistry', day: 'thu', start: '20:00', end: '21:00' },
+          { subject: 'Biology', day: 'fri', start: '10:45', end: '11:45' },
+          { subject: 'Accounting', name: 'Accounts', day: 'fri', start: '18:00', end: '19:00' },
+          { subject: 'Business Studies', day: 'fri', start: '20:00', end: '21:00' },
+          { subject: 'Accounting', name: 'Accounts', day: 'sat', start: '18:00', end: '19:00' },
+          { subject: 'Physics', day: 'sat', start: '20:00', end: '21:00' },
+          { subject: 'Business Studies', day: 'sat', start: '20:00', end: '21:00' },
+          { subject: 'Mathematics', name: 'Math', day: 'sat', start: '21:00', end: '22:00' },
+          { subject: 'Physics', day: 'sun', start: '20:00', end: '21:00' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a-level',
+    label: 'A Level',
+    subLevels: [
+      // TODO: add the published AS and A2 classes; until then the widget shows "Timetable coming soon".
+      { id: 'as', label: 'AS Level', level: 'as', mode: 'online', classes: [] },
+      { id: 'a2', label: 'A2 Level', level: 'a2', mode: 'online', classes: [] },
+    ],
+  },
 ];
 
 export { WHATSAPP_NUMBER } from './contact';
@@ -41,15 +108,6 @@ export const timetableCopy = {
   otherTiming: 'Contact us for another timing',
   otherTimingFallbackHref: '/contact?topic=admissions',
   emptyDay: 'No classes on this day.',
+  comingSoonTitle: 'Timetable coming soon',
+  comingSoonBody: 'Class times for this level will be published here shortly. Register your interest and we’ll share them with you first.',
 };
-
-/** DEV ONLY — illustrative batches for reviewing the interaction. Not a real timetable. */
-export const sampleBatches: Batch[] = [
-  { id: 's1', level: 'o-level', mode: 'online', subject: 'Mathematics', days: ['mon', 'wed'], start: '17:00', end: '18:30' },
-  { id: 's2', level: 'o-level', mode: 'online', subject: 'Physics', days: ['tue', 'thu'], start: '18:00', end: '19:30' },
-  { id: 's3', level: 'o-level', mode: 'campus', subject: 'Chemistry', days: ['sat'], start: '15:00', end: '17:00', location: 'Sample campus' },
-  { id: 's4', level: 'igcse', mode: 'online', subject: 'Mathematics', days: ['tue', 'fri'], start: '16:30', end: '18:00' },
-  { id: 's5', level: 'as', mode: 'online', subject: 'Mathematics', days: ['mon', 'thu'], start: '19:00', end: '20:30', seatsLeft: 4 },
-  { id: 's6', level: 'a2', mode: 'online', subject: 'Mathematics', days: ['wed', 'sat'], start: '19:00', end: '21:00' },
-  { id: 's7', level: 'igcse', mode: 'online', subject: 'Physics', days: ['mon'], start: '17:30', end: '19:00' },
-];
