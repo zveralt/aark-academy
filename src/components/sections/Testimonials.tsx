@@ -113,45 +113,60 @@ export function Testimonials() {
             }`}
           >
             {t.placeholder && <PlaceholderChip className="absolute right-5 top-4" />}
-            <div key={`${audience}-${index}`} className="animate-fade-in px-6 pt-10 sm:px-14 sm:pt-14">
-              <div className="flex justify-center">
-                <span className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.28em] text-white/75">
-                  #{audienceOf(t) === 'parent' ? 'ParentReview' : 'StudentReview'}
-                  {t.grade ? ` · Grade ${t.grade}` : ''}
-                </span>
-              </div>
-              <blockquote aria-live="polite" className="mx-auto mt-7 max-w-2xl text-center text-[1.3rem] font-light leading-snug text-white [text-wrap:pretty] sm:text-[1.75rem]">
-                <span className="text-crimson/80">“</span>
-                {t.quote}
-                <span className="text-crimson/80">”</span>
-              </blockquote>
-              <figcaption className="mt-8 text-center">
-                <span className="block font-display text-xl font-bold uppercase tracking-[-0.01em] sm:text-2xl">{t.name}</span>
-                <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-[0.22em] text-white/55">{t.role}</span>
-              </figcaption>
-              {t.rating !== undefined && (
-                <div className="mt-8 flex flex-col items-center">
-                  <span className="font-display text-6xl font-bold tracking-[-0.04em]">{t.rating.toFixed(1)}</span>
-                  <Stars rating={t.rating} />
-                </div>
-              )}
-              {t.scores?.length ? (
-                <dl className="-mx-6 mt-11 grid grid-cols-2 border-t border-white/10 sm:-mx-14 sm:grid-cols-4">
-                  {t.scores.map((s, i) => (
-                    <div
-                      key={s.label}
-                      className={`px-3 py-5 text-center sm:py-6 ${i % 2 === 0 ? 'border-r border-white/10' : ''} ${i < 2 ? 'border-b border-white/10 sm:border-b-0' : ''} ${
-                        i === 1 ? 'sm:border-r' : ''
-                      }`}
-                    >
-                      <dt className="text-[0.625rem] uppercase tracking-[0.22em] text-white/50">{s.label}</dt>
-                      <dd className="mt-2 font-display text-2xl font-bold tracking-[-0.02em]">{s.value.toFixed(1)}</dd>
+            {/* Every review sits in the same grid cell, so the card keeps the tallest one's height. */}
+            <div className="grid">
+              {testimonials.map((item, i) => {
+                const on = item === t;
+                return (
+                  <div
+                    key={i}
+                    aria-hidden={!on}
+                    className={`flex flex-col px-6 pt-10 transition-opacity duration-500 ease-premium [grid-area:1/1] sm:px-14 sm:pt-14 ${
+                      on ? 'opacity-100' : 'pointer-events-none invisible opacity-0'
+                    }`}
+                  >
+                  <div className="flex justify-center">
+                    <span className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.28em] text-white/75">
+                      #{audienceOf(item) === 'parent' ? 'ParentReview' : 'StudentReview'}
+                      {item.grade ? ` · Grade ${item.grade}` : ''}
+                    </span>
+                  </div>
+                  <blockquote className="mx-auto mt-7 max-w-2xl text-center text-[1.3rem] font-light leading-snug text-white [text-wrap:pretty] sm:text-[1.75rem]">
+                    <span className="text-crimson/80">“</span>
+                    {item.quote}
+                    <span className="text-crimson/80">”</span>
+                  </blockquote>
+                  <figcaption className="mt-8 text-center">
+                    <span className="block font-display text-xl font-bold uppercase tracking-[-0.01em] sm:text-2xl">{item.name}</span>
+                    <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-[0.22em] text-white/55">{item.role}</span>
+                  </figcaption>
+                  {item.rating !== undefined && (
+                    <div className="mt-8 flex flex-col items-center">
+                      <span className="font-display text-6xl font-bold tracking-[-0.04em]">{item.rating.toFixed(1)}</span>
+                      <Stars rating={item.rating} />
                     </div>
-                  ))}
-                </dl>
-              ) : (
-                <div className="h-10 sm:h-14" />
-              )}
+                  )}
+                  <div className="h-11 shrink-0" />
+                  {item.scores?.length ? (
+                    <dl className="-mx-6 mt-auto grid grid-cols-2 border-t border-white/10 sm:-mx-14 sm:grid-cols-4">
+                      {item.scores.map((s, i) => (
+                        <div
+                          key={s.label}
+                          className={`px-3 py-5 text-center sm:py-6 ${i % 2 === 0 ? 'border-r border-white/10' : ''} ${i < 2 ? 'border-b border-white/10 sm:border-b-0' : ''} ${
+                            i === 1 ? 'sm:border-r' : ''
+                          }`}
+                        >
+                          <dt className="text-[0.625rem] uppercase tracking-[0.22em] text-white/50">{s.label}</dt>
+                          <dd className="mt-2 font-display text-2xl font-bold tracking-[-0.02em]">{s.value.toFixed(1)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <div className="h-10 sm:h-14" />
+                  )}
+                  </div>
+                );
+              })}
             </div>
           </figure>
         </Reveal>
