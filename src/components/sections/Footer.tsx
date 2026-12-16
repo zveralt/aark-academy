@@ -56,11 +56,17 @@ function ColumnTitle({ children }: { children: string }) {
 /** Newsletter sign-up: saved as a general inquiry (same store as the contact form). */
 function StayInTheLoop() {
   const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [state, setState] = useState<'idle' | 'invalid' | 'sending' | 'done' | 'error'>('idle');
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (state === 'sending') return;
+    // Our own message instead of the browser's validation bubble (noValidate on the form).
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setState('invalid');
+      document.getElementById('footer-email')?.focus();
+      return;
+    }
     setState('sending');
     try {
       const res = await fetch('/api/inquiries', {
@@ -86,7 +92,7 @@ function StayInTheLoop() {
       <p className="mt-6 text-[0.9375rem] leading-relaxed text-charcoal-500 dark:text-charcoal-400">
         Batch dates, results and exam tips. No spam.
       </p>
-      <form onSubmit={submit} className="mt-5 flex items-center gap-1 rounded-full border border-charcoal-900/15 bg-white/70 p-1 pl-5 transition-colors focus-within:border-crimson dark:border-white/15 dark:bg-white/[0.04]">
+      <form noValidate onSubmit={submit} className="pill-field mt-5 flex items-center gap-1 rounded-full border border-charcoal-900/15 bg-white/70 p-1 pl-5 dark:border-white/15 dark:bg-white/[0.04]">
         <label htmlFor="footer-email" className="sr-only">
           Email address
         </label>
@@ -95,10 +101,15 @@ function StayInTheLoop() {
           type="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (state === 'invalid') setState('idle');
+          }}
+          aria-invalid={state === 'invalid' || undefined}
+          aria-describedby="footer-email-status"
           placeholder="Your email"
           autoComplete="email"
-          className="min-w-0 flex-1 bg-transparent text-[0.9375rem] text-charcoal-900 outline-none placeholder:text-charcoal-400 dark:text-white"
+          className="min-w-0 flex-1 text-[0.9375rem] text-charcoal-900 placeholder:text-charcoal-400 dark:text-white"
         />
         <button
           type="submit"
@@ -109,7 +120,8 @@ function StayInTheLoop() {
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
       </form>
-      <p aria-live="polite" className="mt-2.5 min-h-[1.25rem] text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">
+      <p id="footer-email-status" aria-live="polite" className="mt-2.5 min-h-[1.25rem] text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">
+        {state === 'invalid' && 'Please enter a valid email address.'}
         {state === 'done' && 'Thanks, you’re on the list.'}
         {state === 'error' && 'That didn’t go through. Please try again or WhatsApp us.'}
       </p>
