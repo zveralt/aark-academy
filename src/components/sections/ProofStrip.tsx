@@ -1,4 +1,4 @@
-import { PlaceholderChip } from '@/components/ui/Placeholder';
+import { PlaceholderChip, SampleChip } from '@/components/ui/Placeholder';
 import { proofStats } from '@/data/proof';
 
 /**
@@ -15,6 +15,7 @@ export function ProofStrip({ className = '' }: { className?: string }) {
             s.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'border border-charcoal-900/10 dark:border-white/10'
           }`}
         >
+          {s.sample && <SampleChip className="absolute right-2 top-2 sm:right-3 sm:top-3" />}
           {s.placeholder && <PlaceholderChip className="absolute -top-2 right-2 !px-1.5 !text-[0.5625rem] sm:right-3" />}
           <dd className="font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-[2rem]">
             {s.value}

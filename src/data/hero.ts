@@ -28,6 +28,7 @@ export function heroBatchLine() {
   if (!real?.date) return { placeholder: true as const, date: '[date]', seats: '[n] seats left' };
   return {
     placeholder: false as const,
+    sample: Boolean(real.sample),
     date: formatBatchDate(real.date),
     seats: typeof real.seatsLeft === 'number' ? `${real.seatsLeft} seats left` : null,
   };

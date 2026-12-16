@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
-import { PlaceholderChip } from '@/components/ui/Placeholder';
+import { PlaceholderChip, SampleChip } from '@/components/ui/Placeholder';
 import { testimonials, type Testimonial } from '@/data/testimonials';
 
 type Audience = 'parent' | 'student';
@@ -113,6 +113,7 @@ export function Testimonials() {
             }`}
           >
             {t.placeholder && <PlaceholderChip className="absolute right-5 top-4" />}
+            {t.sample && <SampleChip className="absolute right-5 top-4 z-10 !text-white/70" />}
             {/* Every review sits in the same grid cell, so the card keeps the tallest one's height. */}
             <div className="grid">
               {testimonials.map((item, i) => {

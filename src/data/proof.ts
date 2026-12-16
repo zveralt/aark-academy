@@ -5,7 +5,7 @@
  * style until the owner fills in the real value. Keep `source` as an internal note of where the
  * number comes from (e.g. "Learn360 enrolments, Jun 2026") so it can be audited.
  */
-import { DEMO_CONTENT, demoProofStats } from './demoContent';
+import { TAG_SAMPLES, USE_SAMPLES, demoProofStats } from './demoContent';
 export type ProofStat = {
   id: string;
   value: string;
@@ -14,6 +14,8 @@ export type ProofStat = {
   source: string;
   /** True until the owner fills in a verified value. */
   placeholder?: boolean;
+  /** Invented sample value: rendered with a visible "Sample" tag. */
+  sample?: boolean;
 };
 
 const placeholderStats: ProofStat[] = [
@@ -25,5 +27,7 @@ const placeholderStats: ProofStat[] = [
   { id: 'years', value: '[ ## ]', label: 'Years of the senior faculty', source: 'TODO', placeholder: true },
 ];
 
-/** Demo builds (VITE_DEMO_CONTENT=true) show invented sample values; see demoContent.ts. */
-export const proofStats: ProofStat[] = DEMO_CONTENT ? demoProofStats : placeholderStats;
+/** Sample values (tagged "Sample" on the live site) until real ones are added; see demoContent.ts. */
+export const proofStats: ProofStat[] = USE_SAMPLES
+  ? demoProofStats.map((s) => ({ ...s, sample: TAG_SAMPLES }))
+  : placeholderStats;
