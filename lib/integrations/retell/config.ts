@@ -1,5 +1,5 @@
-import { readEnv } from '../../env';
-import { getQualification, qualifications, type QualificationId } from '../../tutor/syllabus';
+import { readEnv } from '../../env.js';
+import { getQualification, qualifications, type QualificationId } from '../../tutor/syllabus.js';
 
 export type QualificationAgents = {
   id: QualificationId;

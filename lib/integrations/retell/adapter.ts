@@ -1,8 +1,8 @@
-import { agentsFor, getRetellApiKey } from './config';
-import { retellRequest } from './client';
-import { RetellError } from './errors';
-import type { TutorMessage, VoiceConnection } from './types';
-import { getQualification, getTopic, type QualificationId, type TutorQualification, type TutorTopic } from '../../tutor/syllabus';
+import { agentsFor, getRetellApiKey } from './config.js';
+import { retellRequest } from './client.js';
+import { RetellError } from './errors.js';
+import type { TutorMessage, VoiceConnection } from './types.js';
+import { getQualification, getTopic, type QualificationId, type TutorQualification, type TutorTopic } from '../../tutor/syllabus.js';
 
 function sameHex(left: string, right: string) {
   if (left.length !== right.length) return false;
