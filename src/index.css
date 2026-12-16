@@ -1255,3 +1255,107 @@
 @media (prefers-reduced-motion: reduce) {
   .tutor-call-dot i { animation: none !important; height: 10px; }
 }
+
+/* ---------- Hero stat cards: lift, warm border, cursor-lit glow, red number, growing line ---------- */
+.stat-card {
+  --sx: 50%;
+  --sy: 50%;
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.stat-card-glow {
+  background: radial-gradient(160px circle at var(--sx) var(--sy), rgb(237 41 71 / 0.14), rgb(237 41 71 / 0.04) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.dark .stat-card-glow {
+  background: radial-gradient(170px circle at var(--sx) var(--sy), rgb(237 41 71 / 0.2), rgb(237 41 71 / 0.06) 45%, transparent 72%);
+}
+/* The warm border: a 1px Aark red ring at ~35% that fades in over the card's own border. */
+.stat-card-ring {
+  border: 1px solid rgb(237 41 71 / 0.35);
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.stat-num {
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.stat-num-warm {
+  background: linear-gradient(100deg, #fff 20%, #ff6b81 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
+}
+html:not(.dark) .stat-num-warm {
+  background-image: linear-gradient(100deg, #101418 15%, #d81e3c 100%);
+}
+.stat-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat-card-live:hover { transform: translateY(-3px); }
+  .stat-card-live:hover .stat-card-glow,
+  .stat-card-live:hover .stat-card-ring,
+  .stat-card-live:hover .stat-num-warm { opacity: 1; }
+  .stat-card-live:hover .stat-num { transform: scale(1.02); }
+  .stat-card-live:hover .stat-line { transform: scaleX(1); }
+}
+/* Touch: no hover, a gentle press instead. */
+@media (hover: none) {
+  .stat-card-live:active { transform: scale(0.98); }
+  .stat-card-live:active .stat-card-ring { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .stat-num,
+  .stat-line { transition: none; }
+  .stat-card-live:hover,
+  .stat-card-live:active { transform: none; }
+}
+
+/* ---------- 01–04 feature slideshow ---------- */
+.feature-slide {
+  opacity: 0;
+  transform: translateX(24px);
+  pointer-events: none;
+  transition:
+    opacity 300ms cubic-bezier(.16, 1, .3, 1),
+    transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.feature-slide[data-state='before'] { transform: translateX(-24px); }
+.feature-slide[data-state='active'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 80ms;
+}
+.feature-numeral {
+  font-size: clamp(4.5rem, 16vw, 9.5rem);
+  color: transparent;
+  -webkit-text-stroke: 2px #ed2947;
+  paint-order: stroke fill;
+}
+.feature-slides:focus-visible {
+  box-shadow: 0 0 0 3px rgb(237 41 71 / 0.35);
+}
+.feature-progress {
+  transform: scaleX(0);
+  animation-name: feature-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.feature-progress.is-static {
+  animation: none;
+  transform: scaleX(1);
+}
+@keyframes feature-progress {
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-slide,
+  .feature-slide[data-state='before'] { transition: none; transform: none; }
+}
