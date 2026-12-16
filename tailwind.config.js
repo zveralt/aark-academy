@@ -52,6 +52,7 @@ export default {
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
         display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        condensed: ['"Bebas Neue"', '"Arial Narrow"', 'sans-serif'],
       },
       transitionTimingFunction: {
         premium: 'cubic-bezier(0.22, 1, 0.36, 1)',

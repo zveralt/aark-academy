@@ -5,11 +5,10 @@ export function MayJune2027Campaign() {
     <CtaBand
       id="mj2027"
       className="py-20 sm:py-24 lg:py-28"
-      eyebrow="Cambridge examination session · May/June 2027"
-      headline="Prepare for May/June 2027 with"
-      accent="Aark Academy."
-      body="Live online O Level and A Level classes with structured notes and past-paper practice. O Level courses also prepare students for IGCSE."
-      secondary={{ label: 'Browse all courses', href: '/courses' }}
+      eyebrow="Cambridge session · May/June 2027"
+      headline="Prepare for May/June 2027 with Aark."
+      accent="May/June 2027"
+      body="Live online O Level and A Level classes. O Level courses also prepare students for IGCSE."
     />
   );
 }

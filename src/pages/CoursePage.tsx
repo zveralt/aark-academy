@@ -112,11 +112,10 @@ function StaticProgramPage({ slug }: { slug: string }) {
       <CtaBand
         contained={false}
         className="mt-20"
-        eyebrow={`Admissions · ${bandLevel(slug)}`}
-        headline="Ready for"
-        accent={`${bandLevel(slug)}?`}
-        body="Join live online classes with Aark’s subject specialists. Admissions confirms your batch, timings and fees on WhatsApp."
-        secondary={{ label: 'Meet the faculty', href: '/faculty' }}
+        eyebrow={`Admissions open · ${bandLevel(slug)}`}
+        headline={`Start ${bandLevel(slug)} with Aark.`}
+        accent={bandLevel(slug)}
+        body="Live online classes with Aark’s subject specialists. Admissions confirms your batch and fees."
       />
     </article>
   );
@@ -321,11 +320,10 @@ function LiveCoursePage({ course }: { course: CatalogueCourse }) {
       <CtaBand
         contained={false}
         className="mt-20"
-        eyebrow={`Admissions · ${bandLevel(course.qualification)}`}
-        headline="Ready for"
-        accent={`${[bandLevel(course.qualification), course.subject].filter(Boolean).join(' ')}?`}
-        body="Join live online classes with Aark’s subject specialists. Admissions confirms your batch, timings and fees on WhatsApp."
-        secondary={{ label: 'Meet the faculty', href: '/faculty' }}
+        eyebrow={`Admissions open · ${bandLevel(course.qualification)}`}
+        headline={`Start ${course.subject || bandLevel(course.qualification)} with Aark.`}
+        accent={course.subject || bandLevel(course.qualification)}
+        body="Live online classes with Aark’s subject specialists. Admissions confirms your batch and fees."
       />
     </article>
   );

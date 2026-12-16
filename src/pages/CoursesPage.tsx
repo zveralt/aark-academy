@@ -1,5 +1,4 @@
 import { CtaBand } from '@/components/ui/CtaBand';
-import { whatsappHref } from '@/data/contact';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
@@ -270,11 +269,10 @@ export function CoursesPage() {
       </div>
       <CtaBand
         className="pb-24 sm:pb-28"
-        eyebrow="Admissions · O Level & A Level"
-        headline="Found the right subjects?"
-        accent="Let’s get you started."
-        body="Choose your level and subjects on the form. Admissions confirms your batch, timings and fees on WhatsApp."
-        secondary={{ label: 'Ask us on WhatsApp', href: whatsappHref('Hi Aark, I need help choosing subjects.'), external: true }}
+        eyebrow="Admissions open · May/June 2027"
+        headline="Pick your subjects. Start with Aark."
+        accent="Start"
+        body="Choose your level and subjects on the form. Admissions confirms your batch and fees."
       />
     </>
   );

@@ -1,32 +1,119 @@
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
-import { navLinks, programs } from '@/data/content';
 import { LMS_LOGIN } from '@/data/lms';
-import { PHONE_DISPLAY } from '@/data/contact';
+import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '@/data/contact';
 
-const socials = [
-  // TODO: add real profile URLs; icons with an empty href are not rendered.
-  { icon: Facebook, label: 'Facebook', href: '' },
-  { icon: Instagram, label: 'Instagram', href: '' },
-  { icon: Linkedin, label: 'LinkedIn', href: '' },
-  { icon: Youtube, label: 'YouTube', href: '' },
-];
+const EMAIL = 'info@aarkacademy.edu.pk';
 
 const contact = [
-  { icon: Mail, label: 'info@aarkacademy.edu.pk' },
-  { icon: Phone, label: PHONE_DISPLAY },
-  { icon: MapPin, label: 'Online-first · Serving Pakistan' },
+  { icon: MapPin, label: 'Karachi · Live online across Pakistan' },
+  { icon: Phone, label: PHONE_DISPLAY, href: `tel:+${WHATSAPP_NUMBER}` },
+  { icon: Mail, label: EMAIL, href: `mailto:${EMAIL}` },
+];
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'Academics',
+    links: [
+      { label: 'O Level', href: '/courses?level=o-level' },
+      { label: 'A Level', href: '/courses?level=a-level' },
+      { label: 'Faculty', href: '/faculty' },
+      { label: 'Timetable', href: '/#fees' },
+    ],
+  },
+  {
+    title: 'Admissions',
+    links: [
+      { label: 'Apply now', href: '/contact?topic=admissions' },
+      { label: 'Fees', href: '/#fees' },
+      { label: 'Pathway finder', href: '/#find-your-pathway' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Students',
+    links: [
+      { label: 'Aark Portal', href: LMS_LOGIN, external: true },
+      { label: 'AI Tutor', href: '/ai-tutor' },
+      { label: 'Results', href: '/#results' },
+      // TODO: point at a real FAQ page once one exists.
+      { label: 'FAQ', href: '/contact' },
+    ],
+  },
 ];
 
 const linkCls =
-  'link-underline tap-target text-[0.9375rem] text-charcoal-600 transition-colors duration-300 hover:text-charcoal-900 dark:text-charcoal-300 dark:hover:text-white';
+  'tap-target text-[0.9375rem] text-charcoal-500 transition-colors duration-300 ease-[cubic-bezier(.16,1,.3,1)] hover:text-charcoal-900 dark:text-charcoal-400 dark:hover:text-white';
 
 function ColumnTitle({ children }: { children: string }) {
+  return <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-crimson">{children}</h4>;
+}
+
+/** Newsletter sign-up: saved as a general inquiry (same store as the contact form). */
+function StayInTheLoop() {
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (state === 'sending') return;
+    setState('sending');
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Newsletter sign-up',
+          email,
+          topic: 'general',
+          message: 'Please add this email to Aark Academy updates (footer sign-up).',
+        }),
+      });
+      setState(res.ok ? 'done' : 'error');
+      if (res.ok) setEmail('');
+    } catch {
+      setState('error');
+    }
+  }
+
   return (
-    <h4 className="label-caps text-charcoal-600 dark:text-charcoal-400">
-      {children}
-    </h4>
+    <div>
+      <ColumnTitle>Stay in the loop</ColumnTitle>
+      <p className="mt-6 text-[0.9375rem] leading-relaxed text-charcoal-500 dark:text-charcoal-400">
+        Batch dates, results and exam tips. No spam.
+      </p>
+      <form onSubmit={submit} className="mt-5 flex items-center gap-1 rounded-full border border-charcoal-900/15 bg-white/70 p-1 pl-5 transition-colors focus-within:border-crimson dark:border-white/15 dark:bg-white/[0.04]">
+        <label htmlFor="footer-email" className="sr-only">
+          Email address
+        </label>
+        <input
+          id="footer-email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Your email"
+          autoComplete="email"
+          className="min-w-0 flex-1 bg-transparent text-[0.9375rem] text-charcoal-900 outline-none placeholder:text-charcoal-400 dark:text-white"
+        />
+        <button
+          type="submit"
+          aria-label="Subscribe"
+          disabled={state === 'sending'}
+          className="group grid h-11 w-11 shrink-0 place-items-center rounded-full bg-crimson text-white shadow-[0_8px_22px_-8px_rgba(237,41,71,0.8)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-px hover:shadow-[0_12px_28px_-8px_rgba(237,41,71,0.95)] disabled:opacity-60"
+        >
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </button>
+      </form>
+      <p aria-live="polite" className="mt-2.5 min-h-[1.25rem] text-[0.8125rem] text-charcoal-500 dark:text-charcoal-400">
+        {state === 'done' && 'Thanks, you’re on the list.'}
+        {state === 'error' && 'That didn’t go through. Please try again or WhatsApp us.'}
+      </p>
+    </div>
   );
 }
 
@@ -34,93 +121,69 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-white text-charcoal-600 dark:bg-charcoal-950 dark:text-charcoal-300"
+      className="footer-grid relative overflow-hidden bg-white text-charcoal-600 dark:bg-charcoal-950 dark:text-charcoal-300"
     >
       <div aria-hidden className="h-[2px] bg-crimson" />
-      <div className="container-x pt-20 lg:pt-28">
-        <div className="grid grid-cols-1 gap-12 border-b border-charcoal-900/10 pb-16 dark:border-white/10 lg:grid-cols-12 lg:gap-10 lg:pb-20">
-          <div className="lg:col-span-7">
-            <Logo className="h-16 sm:h-20" />
-            <p className="mt-10 max-w-2xl font-display text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-charcoal-900 text-balance dark:text-white sm:text-[2.75rem]">
-              Accessible, engaging and high-quality education —{' '}
-              <span className="accent-serif text-crimson dark:text-crimson-400">for every student</span>{' '}
-              in Pakistan.
-            </p>
-          </div>
-          <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end">
-            <Link
-              to="/contact?topic=admissions"
-              className="group inline-flex items-center gap-4 font-display text-xl font-semibold tracking-tight text-charcoal-900 dark:text-white"
-            >
-              <span className="link-underline">Begin your application</span>
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-crimson text-white transition-transform duration-500 ease-premium group-hover:rotate-45">
-                <ArrowUpRight className="h-5 w-5" />
+      <div className="container-x pt-20 lg:pt-24">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 pb-16 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.45fr] lg:gap-x-10 lg:pb-20">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <Link to="/" aria-label="Aark Academy home" className="inline-flex items-center gap-3.5">
+              <Logo className="h-12" />
+              <span className="font-condensed text-[2rem] leading-none tracking-[0.02em] text-charcoal-900 dark:text-white">
+                Aark <span className="text-crimson">Academy</span>
               </span>
             </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-4 lg:py-20">
-          <div>
-            <ColumnTitle>Navigate</ColumnTitle>
-            <ul className="mt-6 space-y-4">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link to={link.href} className={linkCls}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-charcoal-500 dark:text-charcoal-400">
+              Karachi’s top O &amp; A Level teachers, live online.
+            </p>
+            <ul className="mt-7 space-y-3">
+              {contact.map(({ icon: Icon, label, href }) => {
+                const row = (
+                  <>
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-crimson/40 text-crimson">
+                      <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </span>
+                    {label}
+                  </>
+                );
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a href={href} className={`flex items-center gap-3 ${linkCls}`}>
+                        {row}
+                      </a>
+                    ) : (
+                      <span className="flex items-center gap-3 text-[0.9375rem] text-charcoal-500 dark:text-charcoal-400">{row}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          <div>
-            <ColumnTitle>Programs</ColumnTitle>
-            <ul className="mt-6 space-y-4">
-              {programs.map((p) => (
-                <li key={p.title}>
-                  <Link to={p.href} className={linkCls}>
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-span-2 md:col-span-1">
-            <ColumnTitle>Contact</ColumnTitle>
-            <ul className="mt-6 space-y-3.5">
-              {contact.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3 text-[0.9375rem] text-charcoal-600 dark:text-charcoal-300">
-                  <Icon className="h-4 w-4 shrink-0 text-crimson dark:text-crimson-400" strokeWidth={1.75} />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-span-2 md:col-span-1">
-            <ColumnTitle>Connect</ColumnTitle>
-            <div className="mt-6 flex gap-2.5">
-              {socials.filter((s) => s.href).map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-white dark:border-white/15 dark:text-charcoal-300"
-                >
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
-                </a>
-              ))}
+          {columns.map((col) => (
+            <div key={col.title}>
+              <ColumnTitle>{col.title}</ColumnTitle>
+              <ul className="mt-6 space-y-3.5">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    {link.external ? (
+                      <a href={link.href} className={linkCls}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link to={link.href} className={linkCls}>
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-4">
-              <a href={LMS_LOGIN} className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
-                Log in to Learn360
-              </a>
-              <Link to="/ai-tutor" className={`${linkCls} font-semibold text-charcoal-900 dark:text-white`}>
-                AI Tutor
-              </Link>
-            </div>
+          ))}
+
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <StayInTheLoop />
           </div>
         </div>
       </div>

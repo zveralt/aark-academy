@@ -50,11 +50,11 @@ export function ContactPage() {
       <CtaBand
         className="pb-24 pt-20 sm:pb-28 sm:pt-24"
         eyebrow="Admissions · WhatsApp"
-        headline="Prefer to chat? Message us"
-        accent="on WhatsApp."
-        body="Send your level and subjects, and admissions will reply with batch timings and fees."
+        headline="Rather chat? WhatsApp us."
+        accent="WhatsApp"
+        body="Send your level and subjects. Admissions replies with batch timings and fees."
         primary={{ label: 'WhatsApp us', href: whatsappHref('Hi Aark, I want to know about classes and fees.'), external: true }}
-        secondary={{ label: 'Browse courses', href: '/courses' }}
+        secondary={null}
       />
     </>
   );

@@ -147,11 +147,10 @@ export function FacultyPage() {
 
       <CtaBand
         className="pb-24 pt-20 sm:pb-28 sm:pt-24"
-        eyebrow="Aark faculty · O Level & A Level"
-        headline="Learn from Karachi’s"
-        accent="top teachers."
+        eyebrow="Admissions open · May/June 2027"
+        headline="Learn from Karachi’s best."
+        accent="best"
         body="Live online O Level and A Level classes, taught by the teachers on this page."
-        secondary={{ label: 'Browse courses', href: '/courses' }}
       />
 
       <LazyFacultyOverlay member={active} onClose={requestClose} />
