@@ -13,12 +13,12 @@ const TABS: { id: Audience; label: string }[] = [
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <span className="mt-3 flex items-center gap-1.5" role="img" aria-label={`${rating} out of 5`}>
+    <span className="mt-2 flex items-center gap-1.5 sm:mt-3" role="img" aria-label={`${rating} out of 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
           aria-hidden
-          className={`h-5 w-5 ${n <= Math.round(rating) ? 'fill-crimson text-crimson drop-shadow-[0_0_8px_rgba(237,41,71,0.55)]' : 'text-white/25'}`}
+          className={`h-4 w-4 sm:h-5 sm:w-5 ${n <= Math.round(rating) ? 'fill-crimson text-crimson drop-shadow-[0_0_8px_rgba(237,41,71,0.55)]' : 'text-white/25'}`}
         />
       ))}
     </span>
@@ -60,7 +60,7 @@ export function Testimonials() {
     'group grid h-11 w-11 place-items-center rounded-full border border-crimson/35 bg-white/60 text-crimson backdrop-blur-md transition-[transform,box-shadow,border-color,background-color] duration-300 hover:scale-105 hover:border-crimson hover:bg-crimson/10 hover:shadow-[0_0_24px_-4px_rgba(237,41,71,0.6)] dark:bg-white/[0.03]';
 
   return (
-    <section className="section-y" aria-labelledby="testimonials-title">
+    <section id="results" className="section-y scroll-mt-24" aria-labelledby="testimonials-title">
       <div className="container-x">
         <Reveal className="flex flex-col items-center text-center">
           <span className="flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-crimson">
@@ -121,7 +121,7 @@ export function Testimonials() {
                   <div
                     key={i}
                     aria-hidden={!on}
-                    className={`flex flex-col px-6 pt-10 transition-opacity duration-500 ease-premium [grid-area:1/1] sm:px-14 sm:pt-14 ${
+                    className={`flex flex-col px-5 pt-7 transition-opacity duration-500 ease-premium [grid-area:1/1] sm:px-14 sm:pt-14 ${
                       on ? 'opacity-100' : 'pointer-events-none invisible opacity-0'
                     }`}
                   >
@@ -131,33 +131,31 @@ export function Testimonials() {
                       {item.grade ? ` · Grade ${item.grade}` : ''}
                     </span>
                   </div>
-                  <blockquote className="mx-auto mt-7 max-w-2xl text-center text-[1.3rem] font-light leading-snug text-white [text-wrap:pretty] sm:text-[1.75rem]">
+                  <blockquote className="mx-auto mt-5 max-w-2xl text-center text-[1.0625rem] font-light leading-snug sm:mt-7 text-white [text-wrap:pretty] sm:text-[1.75rem]">
                     <span className="text-crimson/80">“</span>
                     {item.quote}
                     <span className="text-crimson/80">”</span>
                   </blockquote>
-                  <figcaption className="mt-8 text-center">
-                    <span className="block font-display text-xl font-bold uppercase tracking-[-0.01em] sm:text-2xl">{item.name}</span>
+                  <figcaption className="mt-5 text-center sm:mt-8">
+                    <span className="block font-display text-lg font-bold uppercase tracking-[-0.01em] sm:text-2xl">{item.name}</span>
                     <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-[0.22em] text-white/55">{item.role}</span>
                   </figcaption>
                   {item.rating !== undefined && (
-                    <div className="mt-8 flex flex-col items-center">
-                      <span className="font-display text-6xl font-bold tracking-[-0.04em]">{item.rating.toFixed(1)}</span>
+                    <div className="mt-5 flex flex-col items-center sm:mt-8">
+                      <span className="font-display text-[2.75rem] font-bold leading-none tracking-[-0.04em] sm:text-6xl">{item.rating.toFixed(1)}</span>
                       <Stars rating={item.rating} />
                     </div>
                   )}
-                  <div className="h-11 shrink-0" />
+                  <div className="h-7 shrink-0 sm:h-11" />
                   {item.scores?.length ? (
-                    <dl className="-mx-6 mt-auto grid grid-cols-2 border-t border-white/10 sm:-mx-14 sm:grid-cols-4">
+                    <dl className="-mx-5 mt-auto grid grid-cols-4 border-t border-white/10 sm:-mx-14">
                       {item.scores.map((s, i) => (
                         <div
                           key={s.label}
-                          className={`px-3 py-5 text-center sm:py-6 ${i % 2 === 0 ? 'border-r border-white/10' : ''} ${i < 2 ? 'border-b border-white/10 sm:border-b-0' : ''} ${
-                            i === 1 ? 'sm:border-r' : ''
-                          }`}
+                          className={`px-1 py-4 text-center sm:px-3 sm:py-6 ${i < 3 ? 'border-r border-white/10' : ''}`}
                         >
-                          <dt className="text-[0.625rem] uppercase tracking-[0.22em] text-white/50">{s.label}</dt>
-                          <dd className="mt-2 font-display text-2xl font-bold tracking-[-0.02em]">{s.value.toFixed(1)}</dd>
+                          <dt className="text-[0.5625rem] uppercase tracking-[0.12em] text-white/50 sm:text-[0.625rem] sm:tracking-[0.22em]">{s.label}</dt>
+                          <dd className="mt-1.5 font-display text-lg font-bold tracking-[-0.02em] sm:mt-2 sm:text-2xl">{s.value.toFixed(1)}</dd>
                         </div>
                       ))}
                     </dl>

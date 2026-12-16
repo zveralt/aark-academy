@@ -21,7 +21,7 @@ export const demoProofStats: ProofStat[] = [
 const sc = (teaching: number, prep: number, comms: number, overall: number) => [
   { label: 'Teaching', value: teaching },
   { label: 'Exam prep', value: prep },
-  { label: 'Communication', value: comms },
+  { label: 'Support', value: comms },
   { label: 'Overall', value: overall },
 ];
 
