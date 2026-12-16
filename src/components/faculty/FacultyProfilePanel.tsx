@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyMember } from '@/data/faculty';
+import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyLevel, type FacultyMember } from '@/data/faculty';
 import { applyHref, courseFor } from '@/data/courses';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
@@ -29,6 +29,22 @@ function useCountUp(target: number, durationMs = 1400, start = true) {
   return value;
 }
 
+/**
+ * Short labels so the course buttons and Apply now fit on one line (the subject is in the header):
+ * one course → "View course"; otherwise "O Level course" / "A Level course", or the subject name
+ * when a teacher has two courses at the same level.
+ */
+function courseButtons(taught: { level: FacultyLevel; subject: string }[]) {
+  const courses = taught
+    .map(({ level, subject }) => ({ level, subject, course: courseFor(level, subject) }))
+    .filter((c) => c.course);
+  const perLevel = (level: FacultyLevel) => courses.filter((c) => c.level === level).length;
+  return courses.map(({ level, subject, course }) => ({
+    href: course!.href,
+    label: courses.length === 1 ? 'View course' : perLevel(level) > 1 ? subject : `${LEVEL_LABEL[level]} course`,
+  }));
+}
+
 export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProps) {
   const reduce = useReducedMotion();
   const profile = resolveFacultyProfile(member.id, {
@@ -37,6 +53,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
     levels: member.levels.map((l) => `${l}-Level`),
   });
   const taught = teacherCourses(member);
+  const courseLinks = courseButtons(taught);
   const yearsTarget = profile.years ?? 0;
   const credTarget = profile.credentials?.length ?? 0;
   const years = useCountUp(yearsTarget, 1100, Boolean(profile.years));
@@ -172,24 +189,20 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.42, duration: 0.35 }}
-              className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start"
+              className="mt-6 flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-nowrap min-[480px]:justify-start min-[480px]:gap-2.5"
             >
-              {taught.map(({ level, subject }) => {
-                const course = courseFor(level, subject);
-                if (!course) return null;
-                return (
-                  <Link
-                    key={course.href}
-                    to={`${course.href}?teacher=${member.slug}`}
-                    className="hover-red inline-flex min-h-10 items-center rounded-full border border-crimson-600/30 bg-crimson-50 px-4 text-[0.8125rem] font-semibold text-crimson-700 dark:border-crimson-400/30 dark:bg-crimson-500/10 dark:text-crimson-200"
-                  >
-                    {LEVEL_LABEL[level]} {subject} course
-                  </Link>
-                );
-              })}
+              {courseLinks.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  to={`${href}?teacher=${member.slug}`}
+                  className="hover-red inline-flex items-center justify-center whitespace-nowrap rounded-full border border-crimson-600/30 bg-crimson-50 px-[18px] py-2.5 text-[14px] font-semibold leading-tight text-crimson-700 dark:border-crimson-400/30 dark:bg-crimson-500/10 dark:text-crimson-200"
+                >
+                  {label}
+                </Link>
+              ))}
               <Link
                 to={applyHref({ level: taught[0]?.level, subject: taught[0]?.subject, teacher: member.slug })}
-                className="btn-red inline-flex min-h-10 items-center rounded-full px-5 text-[0.8125rem] font-semibold shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)]"
+                className="btn-red inline-flex items-center justify-center whitespace-nowrap rounded-full px-[18px] py-2.5 text-[14px] font-semibold leading-tight shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)]"
               >
                 Apply now
               </Link>
