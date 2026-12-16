@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyMember } from '@/data/faculty';
+import { LEVEL_LABEL, subjectLabel as labelFor, teacherCourses, type FacultyLevel, type FacultyMember } from '@/data/faculty';
 import { applyHref, courseFor } from '@/data/courses';
 import { resolveFacultyProfile } from '@/data/facultyProfiles';
 import { PortraitPlaceholder } from './PortraitPlaceholder';
@@ -29,6 +29,26 @@ function useCountUp(target: number, durationMs = 1400, start = true) {
   return value;
 }
 
+/**
+ * Short labels so the course buttons and Apply now fit on one line (the subject is in the header):
+ * one course → "View course"; otherwise one button per level: "O Level course" / "A Level course",
+ * or "O Level courses" (→ that level's course list) when a teacher has several at the same level.
+ */
+function courseButtons(taught: { level: FacultyLevel; subject: string }[]) {
+  const courses = taught.flatMap(({ level, subject }) => {
+    const course = courseFor(level, subject);
+    return course ? [{ level, href: course.href }] : [];
+  });
+  if (courses.length === 1) return [{ href: courses[0].href, label: 'View course', teacherParam: true }];
+  const levels = [...new Set(courses.map((c) => c.level))];
+  return levels.map((level) => {
+    const atLevel = courses.filter((c) => c.level === level);
+    return atLevel.length === 1
+      ? { href: atLevel[0].href, label: `${LEVEL_LABEL[level]} course`, teacherParam: true }
+      : { href: `/courses?level=${level === 'O' ? 'o-level' : 'a-level'}`, label: `${LEVEL_LABEL[level]} courses`, teacherParam: false };
+  });
+}
+
 export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProps) {
   const reduce = useReducedMotion();
   const profile = resolveFacultyProfile(member.id, {
@@ -37,6 +57,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
     levels: member.levels.map((l) => `${l}-Level`),
   });
   const taught = teacherCourses(member);
+  const courseLinks = courseButtons(taught);
   const yearsTarget = profile.years ?? 0;
   const credTarget = profile.credentials?.length ?? 0;
   const years = useCountUp(yearsTarget, 1100, Boolean(profile.years));
@@ -173,24 +194,20 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.42, duration: 0.35 }}
-              className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start"
+              className="mt-6 flex w-full flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-nowrap min-[480px]:justify-start min-[480px]:gap-2.5 md:max-lg:gap-2"
             >
-              {taught.map(({ level, subject }) => {
-                const course = courseFor(level, subject);
-                if (!course) return null;
-                return (
-                  <Link
-                    key={course.href}
-                    to={`${course.href}?teacher=${member.slug}`}
-                    className="hover-red inline-flex min-h-10 items-center rounded-full border border-crimson-600/30 bg-crimson-50 px-4 text-[0.8125rem] font-semibold text-crimson-700 dark:border-crimson-400/30 dark:bg-crimson-500/10 dark:text-crimson-200"
-                  >
-                    {LEVEL_LABEL[level]} {subject} course
-                  </Link>
-                );
-              })}
+              {courseLinks.map(({ href, label, teacherParam }) => (
+                <Link
+                  key={href}
+                  to={teacherParam ? `${href}?teacher=${member.slug}` : href}
+                  className="hover-red inline-flex items-center justify-center whitespace-nowrap rounded-full border border-crimson-600/30 bg-crimson-50 px-[18px] py-2.5 md:max-lg:px-2.5 text-[14px] font-semibold leading-tight text-crimson-700 dark:border-crimson-400/30 dark:bg-crimson-500/10 dark:text-crimson-200"
+                >
+                  {label}
+                </Link>
+              ))}
               <Link
                 to={applyHref({ level: taught[0]?.level, subject: taught[0]?.subject, teacher: member.slug })}
-                className="btn-red inline-flex min-h-10 items-center rounded-full px-5 text-[0.8125rem] font-semibold shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)]"
+                className="btn-red inline-flex items-center justify-center whitespace-nowrap rounded-full px-[18px] py-2.5 md:max-lg:px-2.5 text-[14px] font-semibold leading-tight shadow-[0_10px_24px_-12px_rgba(237,41,71,0.7)]"
               >
                 Apply now
               </Link>
