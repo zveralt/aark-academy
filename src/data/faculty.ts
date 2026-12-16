@@ -617,7 +617,15 @@ export function filterFacultyGroups(subject: string, query: string, level: Facul
         return true;
       }),
     }))
-    .filter((group) => group.members.length > 0);
+    .filter((group) => group.members.length > 0)
+    // Teachers with no subject recorded (Kamran Ghulam) continue the grid above them,
+    // right after its last card (Bilal Zindani), instead of starting a row of their own.
+    .reduce<FacultyGroup[]>((out, group) => {
+      const prev = out[out.length - 1];
+      if (!group.heading && prev) out[out.length - 1] = { ...prev, members: [...prev.members, ...group.members] };
+      else out.push(group);
+      return out;
+    }, []);
 }
 
 /** Subject chips in subject order. */

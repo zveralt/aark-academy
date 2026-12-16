@@ -16,6 +16,11 @@ describe('faculty groups', () => {
     expect(facultyGroups[2]!.members.map((m) => m.id)).toEqual(['kamran-ghulam']);
   });
 
+  it('shows Kamran Ghulam right after Bilal Zindani on the faculty page', () => {
+    const last = filterFacultyGroups('', '').at(-1)!.members.map((m) => m.id);
+    expect(last.slice(-2)).toEqual(['bilal-zindani', 'kamran-ghulam']);
+  });
+
   it('lists every teacher once overall, and both-level teachers in both groups', () => {
     expect(new Set(facultyMembers.map((m) => m.id)).size).toBe(facultyMembers.length);
     expect(facultyMembers).toHaveLength(49);
