@@ -1,6 +1,6 @@
-import { getRetellApiKey } from './config';
-import { openCall } from './adapter';
-import { RetellError } from './errors';
+import { getRetellApiKey } from './config.js';
+import { openCall } from './adapter.js';
+import { RetellError } from './errors.js';
 
 const RELAYED = new Set(['transcript_snapshot', 'transcript_updated', 'call_ended']);
 /** Close a little before the function's time limit; EventSource reconnects and Retell replays a snapshot. */

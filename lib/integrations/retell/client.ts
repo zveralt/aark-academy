@@ -1,5 +1,5 @@
-import { getRetellApiKey } from './config';
-import { RetellError } from './errors';
+import { getRetellApiKey } from './config.js';
+import { RetellError } from './errors.js';
 
 const baseUrl = 'https://api.retellai.com';
 
