@@ -477,8 +477,18 @@ const roster: FacultyMember[] = [
   placeholder('kashif-anees', 'Kashif Anees', ['Physics'], ['A']),
   // Added from the March 2026 flyer; photo to follow.
   placeholder('anila-chaudhary', 'Anila Chaudhary', ['Chemistry'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('ali-siddiqui', 'Ali Siddiqui', ['Chemistry'], ['O', 'A']),
+  {
+    id: 'ali-siddiqui',
+    slug: 'ali-siddiqui',
+    name: 'Ali Siddiqui',
+    image: cutout('Ali Siddiqui-34.png'),
+    sourceImage: '/faculty/Ali Siddiqui.png',
+    subjects: ['Chemistry'],
+    levels: ['O', 'A'],
+    objectPosition: '50% 50%',
+    portrait: { scale: 1, offsetX: 0, offsetY: 0, mirrored: false },
+    frame: { scale: 1.475, x: '6.4%', y: '48.6%' },
+  },
   // Added from the March 2026 flyer; photo to follow.
   placeholder('ghulam-nabi', 'Ghulam Nabi', ['Accounting'], ['O', 'A']),
   // Added from the March 2026 flyer; photo to follow.
@@ -498,8 +508,18 @@ const roster: FacultyMember[] = [
   },
   // Added from the March 2026 flyer; photo to follow.
   placeholder('bilal-hassan', 'Bilal Hassan', ['Psychology'], ['A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('bilal-zindani', 'Bilal Zindani', ['Law'], ['A']),
+  {
+    id: 'bilal-zindani',
+    slug: 'bilal-zindani',
+    name: 'Bilal Zindani',
+    image: cutout('Bilal Zindani.png'),
+    sourceImage: '/faculty/Bilal Zindani.png',
+    subjects: ['Law'],
+    levels: ['A'],
+    objectPosition: '50% 50%',
+    portrait: { scale: 1, offsetX: 0, offsetY: 0, mirrored: false },
+    frame: { scale: 1.198, x: '1.4%', y: '17.7%' },
+  },
 ];
 
 /** Display order of subjects on /faculty, /courses and the lead form. */
