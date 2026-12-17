@@ -1064,9 +1064,19 @@
 @keyframes pv-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes pv-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(1deg); } }
 
-/* Featured testimonial: dark contrast card (same in light and dark mode). */
+/* Featured testimonial: the CTA band's warm white and red blush in light mode, dark contrast card in dark mode. */
 @layer components {
   .quote-feature {
+    border: 1px solid rgba(237, 41, 71, 0.2);
+    background-color: #fffafa;
+    background-image:
+      radial-gradient(ellipse 70% 55% at 0% 100%, rgba(237, 41, 71, 0.16), transparent 68%),
+      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(237, 41, 71, 0.15), transparent 66%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 40px 90px -52px rgba(180, 20, 48, 0.45);
+  }
+  .dark .quote-feature {
     border: 1px solid rgba(255, 255, 255, 0.09);
     background-color: #0a0a0c;
     background-image:
