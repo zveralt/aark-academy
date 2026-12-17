@@ -7,6 +7,12 @@ import { howToJoin, type JoinArt } from '@/data/howToJoin';
 
 const { steps } = howToJoin;
 const N = steps.length;
+/** lg and up: four columns, driven by hover. Below it: one column, driven by scroll. */
+const DESKTOP = '(min-width: 1024px)';
+/** Below lg, a step turns on when its marker passes this fraction of the screen height. */
+const SCROLL_LINE = 0.62;
+/** Markers are 2.75rem tall; the line runs between their centres. */
+const MARKER_HALF = 22;
 
 const delay = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
@@ -102,7 +108,8 @@ export function HowToJoin() {
   const { ref: sectionRef, visible } = useReveal<HTMLElement>({ threshold: 0.15 });
   const listRef = useRef<HTMLOListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-  /** Pointer hover wins; otherwise the last tapped/clicked/focused step; otherwise none. */
+  const fillRef = useRef<HTMLSpanElement>(null);
+  /** Mouse hover wins; otherwise the step reached by scrolling (below lg) or last clicked/focused. */
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   /** Bumped each time a step becomes active so its art replays (hover feedback). */
@@ -127,8 +134,55 @@ export function HowToJoin() {
     setPlays((p) => p.map((n, i) => (i === active ? n + 1 : n)));
   }, [active, reduce]);
 
+  /** Vertical line fill, 0 to 1. Written straight to the element so scrolling never re-renders for it. */
+  const fillTo = (amount: number) => {
+    if (fillRef.current) fillRef.current.style.transform = `scaleY(${Math.min(1, Math.max(0, amount)).toFixed(4)})`;
+  };
+
+  // Below lg the journey follows the scroll: the line grows with it and each step lights up in turn.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !lastTop) return;
+    const desktop = window.matchMedia(DESKTOP);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (desktop.matches) return;
+      const reached = window.innerHeight * SCROLL_LINE - list.getBoundingClientRect().top - MARKER_HALF;
+      fillTo(reached / lastTop);
+      let step: number | null = null;
+      itemRefs.current.forEach((item, i) => {
+        if (item && item.offsetTop <= reached) step = i;
+      });
+      setSelected(step);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onLayoutChange = () => {
+      setHovered(null);
+      setSelected(null);
+      queue();
+    };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    desktop.addEventListener('change', onLayoutChange);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      desktop.removeEventListener('change', onLayoutChange);
+    };
+  }, [lastTop]);
+
+  // A tap or keyboard focus still jumps to a step; below lg the next scroll takes over again.
+  const select = (i: number) => {
+    setSelected(i);
+    if (lastTop) fillTo((itemRefs.current[i]?.offsetTop ?? 0) / lastTop);
+  };
+
   const fillH = active === null ? 0 : active / (N - 1);
-  const fillV = active === null || !lastTop ? 0 : (itemRefs.current[active]?.offsetTop ?? 0) / lastTop;
 
   return (
     <section
@@ -150,7 +204,7 @@ export function HowToJoin() {
 
         <ol
           ref={listRef}
-          onMouseLeave={() => setHovered(null)}
+          onPointerLeave={() => setHovered(null)}
           className="relative mt-14 grid grid-cols-1 gap-8 lg:mt-20 lg:grid-cols-4 lg:gap-8"
         >
           {/* Track + fill. Vertical on mobile (marker to marker), horizontal on desktop. */}
@@ -160,9 +214,10 @@ export function HowToJoin() {
             style={{ height: lastTop }}
           />
           <span
+            ref={fillRef}
             aria-hidden
-            className="absolute left-[1.375rem] top-[1.375rem] w-px origin-top bg-crimson-600 transition-transform duration-500 ease-premium dark:bg-crimson-400 lg:hidden"
-            style={{ height: lastTop, transform: `scaleY(${fillV})` }}
+            className="absolute left-[1.375rem] top-[1.375rem] w-px origin-top scale-y-0 bg-crimson-600 transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-crimson-400 lg:hidden"
+            style={{ height: lastTop }}
           />
           <span aria-hidden className="absolute left-[1.375rem] right-[calc((100%-6rem)/4-1.375rem)] top-[1.375rem] hidden h-px bg-charcoal-900/15 dark:bg-white/15 lg:block" />
           <span
@@ -180,7 +235,8 @@ export function HowToJoin() {
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
-                onMouseEnter={() => setHovered(i)}
+                // Mouse on the desktop layout only: a tap also fires "enter" and would hold its step forever.
+                onPointerEnter={(e) => e.pointerType === 'mouse' && window.matchMedia(DESKTOP).matches && setHovered(i)}
                 className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 lg:grid-cols-1 lg:gap-y-6"
               >
                 {/* Marker on the line */}
@@ -221,8 +277,8 @@ export function HowToJoin() {
                     {/* The whole card is the target; this button gives keyboard/touch users the same "hover". */}
                     <button
                       type="button"
-                      onClick={() => setSelected(i)}
-                      onFocus={() => setSelected(i)}
+                      onClick={() => select(i)}
+                      onFocus={() => select(i)}
                       aria-current={current ? 'step' : undefined}
                       className="text-left outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-crimson focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-offwhite dark:focus-visible:after:ring-offset-charcoal-900"
                     >

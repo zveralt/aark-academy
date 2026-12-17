@@ -248,12 +248,15 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                         aria-expanded={isOpen}
                         aria-controls={subId}
                         aria-label={`${link.label} submenu`}
-                        className={iconBtn}
+                        // 44px tap area around a 32px circle, so the circle keeps clear of the row lines.
+                        className="group -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-full"
                       >
-                        <ChevronDown
-                          aria-hidden
-                          className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? 'rotate-180' : ''}`}
-                        />
+                        <span className="grid h-8 w-8 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-800 transition-colors duration-300 group-hover:border-crimson/50 group-hover:text-crimson dark:border-white/15 dark:text-white">
+                          <ChevronDown
+                            aria-hidden
+                            className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? 'rotate-180' : ''}`}
+                          />
+                        </span>
                       </button>
                     )}
                   </div>
