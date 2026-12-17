@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { startTransition, useEffect, useRef, useState, useCallback } from 'react';
 import { isHydrating } from '@/lib/hydration';
 
 type Theme = 'light' | 'dark';
@@ -25,7 +25,8 @@ export function useTheme() {
       synced.current = true;
       const actual = getInitialTheme();
       if (actual !== theme) {
-        setTheme(actual);
+        // A transition, so it waits for the page's Suspense boundary to finish hydrating (React error #421).
+        startTransition(() => setTheme(actual));
         return;
       }
     }
