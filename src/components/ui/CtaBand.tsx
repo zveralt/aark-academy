@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/ui/Reveal';
@@ -49,15 +49,16 @@ function Accented({ text, accent }: { text: string; accent: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <span className="text-crimson">{text.slice(i, i + accent.length)}</span>
+      <span className="text-crimson-600 dark:text-crimson">{text.slice(i, i + accent.length)}</span>
       {text.slice(i + accent.length)}
     </>
   );
 }
 
 /**
- * The one CTA band used across the site: a near-black contrast card, same in light and dark mode.
- * CSS gradients only (no images). Styles: `.cta-band*` in index.css.
+ * The one CTA band used across the site: warm white with a red blush in light mode, near-black with a
+ * red glow in dark mode. The headline is sized from its length and the room it has (`--chars`), and on
+ * desktop the button shares the headline's row. CSS gradients only. Styles: `.cta-band*` in index.css.
  */
 export function CtaBand({
   eyebrow,
@@ -72,31 +73,37 @@ export function CtaBand({
 }: CtaBandProps) {
   const headingId = `${id ?? eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-cta`;
   const band = (
-    <Reveal className="cta-band relative isolate overflow-hidden rounded-[1.5rem] text-white">
-      <div className="grid items-center gap-7 px-6 py-10 sm:px-12 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-16 lg:py-14">
-        <div className="lg:col-span-8">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-crimson/45 px-3 py-1">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-crimson shadow-[0_0_10px_rgba(237,41,71,0.8)]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-crimson max-[380px]:tracking-[0.08em]">{eyebrow}</span>
+    <Reveal className="cta-band relative isolate overflow-hidden rounded-[1.5rem] text-charcoal-900 dark:text-white">
+      <div className="px-6 py-9 sm:px-12 sm:py-12 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12 lg:px-16 lg:py-14">
+        <div className="mb-5 lg:col-span-2">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-crimson/35 bg-white/60 px-3 py-1 dark:border-crimson/45 dark:bg-transparent">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-crimson shadow-[0_0_10px_rgba(237,41,71,0.8)]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-crimson-700 dark:text-crimson max-[380px]:tracking-[0.08em]">{eyebrow}</span>
           </span>
-          <h2
-            id={headingId}
-            className="mt-5 max-w-3xl font-condensed text-[clamp(1.75rem,7vw,2.25rem)] uppercase leading-[1.05] tracking-[0.01em] text-white sm:text-[clamp(2rem,4vw,3.25rem)]"
-          >
-            <Accented text={headline} accent={accent} />
-          </h2>
-          {body && <p className="mt-4 max-w-[55ch] text-[0.9375rem] leading-relaxed text-white/60 sm:text-[1rem]">{body}</p>}
         </div>
 
-        <div className="flex flex-col items-stretch gap-3 lg:col-span-4 lg:items-center">
-          <CtaAnchor link={primary} className="cta-band-btn group">
+        <div className="cta-band-fit lg:col-start-1 lg:row-start-2 lg:self-center">
+          <h2 id={headingId} className="cta-band-title font-condensed uppercase" style={{ '--chars': headline.length } as CSSProperties}>
+            <Accented text={headline} accent={accent} />
+          </h2>
+        </div>
+
+        {body && (
+          <p className="mt-4 max-w-[55ch] text-[0.9375rem] leading-relaxed text-charcoal-600 [text-wrap:pretty] dark:text-white/60 sm:text-[1rem] lg:col-start-1 lg:row-start-3">
+            {body}
+          </p>
+        )}
+
+        {/* Stacked on phones, side by side on tablets; on desktop each sits in its own grid row. */}
+        <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-7 lg:contents">
+          <CtaAnchor link={primary} className="cta-band-btn group lg:col-start-2 lg:row-start-2 lg:self-center">
             {primary.label}
             <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </CtaAnchor>
           {secondary && (
             <CtaAnchor
               link={secondary}
-              className="group inline-flex min-h-11 items-center justify-center gap-1.5 text-[0.8125rem] font-medium text-white/50 transition-colors duration-300 hover:text-white"
+              className="group inline-flex min-h-11 items-center justify-center gap-1.5 text-[0.8125rem] font-medium text-charcoal-600 transition-colors duration-300 hover:text-crimson-700 dark:text-white/60 dark:hover:text-white lg:col-start-2 lg:row-start-3 lg:mt-2 lg:self-start"
             >
               {secondary.label}
               <ArrowUpRight aria-hidden className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
