@@ -1176,6 +1176,32 @@
   }
 }
 
+/* Parent dashboard preview (ParentDashboard.tsx): the CTA band's warm white and blush, near-black in dark mode. */
+@layer components {
+  .pd-panel {
+    border: 1px solid rgba(237, 41, 71, 0.2);
+    background-color: #fffafa;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 40px 90px -50px rgba(180, 20, 48, 0.45);
+  }
+  .pd-panel-light {
+    background:
+      radial-gradient(420px 260px at 100% 0%, rgb(237 41 71 / 0.17), transparent 70%),
+      radial-gradient(460px 320px at 0% 100%, rgb(237 41 71 / 0.14), transparent 70%);
+  }
+  .dark .pd-panel {
+    border-color: rgb(255 255 255 / 0.1);
+    background-color: theme('colors.charcoal.950');
+    box-shadow: 0 40px 100px -45px rgba(237, 41, 71, 0.6);
+  }
+  .dark .pd-panel-light {
+    background:
+      radial-gradient(420px 260px at 100% 0%, rgb(237 41 71 / 0.22), transparent 70%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.06), transparent 45%);
+  }
+}
+
 /* Course level card (Syllabus explorer) and the white pill that sits on it. Starts at the AA-safe
    Aark red so white text stays readable, and deepens to wine. */
 @layer components {

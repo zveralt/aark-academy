@@ -11,6 +11,7 @@ const PathwayFinder = lazy(() => import('@/components/sections/PathwayFinder').t
 const MayJune2027Campaign = lazy(() => import('@/components/sections/MayJune2027Campaign').then((m) => ({ default: m.MayJune2027Campaign })));
 const LearningEcosystem = lazy(() => import('@/components/sections/LearningEcosystem').then((m) => ({ default: m.LearningEcosystem })));
 const Faculty = lazy(() => import('@/components/sections/Faculty').then((m) => ({ default: m.Faculty })));
+const ParentDashboard = lazy(() => import('@/components/sections/ParentDashboard').then((m) => ({ default: m.ParentDashboard })));
 const HowToJoin = lazy(() => import('@/components/sections/HowToJoin').then((m) => ({ default: m.HowToJoin })));
 const FeesTimetable = lazy(() => import('@/components/sections/FeesTimetable').then((m) => ({ default: m.FeesTimetable })));
 const Register = lazy(() => import('@/components/sections/Register').then((m) => ({ default: m.Register })));
@@ -26,6 +27,7 @@ const H = {
   MayJune2027Campaign: [727, 640] as [number, number],
   LearningEcosystem: [1109, 881] as [number, number],
   Faculty: [1734, 1535] as [number, number],
+  ParentDashboard: [1675, 1120] as [number, number],
   HowToJoin: [1882, 983] as [number, number],
   FeesTimetable: [1139, 872] as [number, number],
   Register: [1685, 1334] as [number, number],
@@ -46,6 +48,7 @@ export function HomePage() {
       <LazySection component={LearningEcosystem} height={H.LearningEcosystem} />
       <LazySection component={Faculty} height={H.Faculty} />
       <LazySection component={Testimonials} height={H.Testimonials} />
+      <LazySection component={ParentDashboard} height={H.ParentDashboard} />
       <LazySection component={HowToJoin} height={H.HowToJoin} />
       <LazySection component={FeesTimetable} height={H.FeesTimetable} />
       <LazySection component={Register} height={H.Register} />

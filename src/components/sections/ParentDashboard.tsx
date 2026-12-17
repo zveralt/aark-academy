@@ -85,7 +85,7 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
     return () => ro.disconnect();
   }, []);
 
-  if (n === 0) return <p className="py-6 text-center text-[0.875rem] text-white/70">No test scores yet.</p>;
+  if (n === 0) return <p className="py-6 text-center text-[0.875rem] text-charcoal-600 dark:text-white/70">No test scores yet.</p>;
 
   const narrow = W < 400;
   const H = W >= 480 ? 190 : 160;
@@ -124,9 +124,9 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className={`pd-chart h-auto w-full ${on ? 'is-on' : ''}`}>
           {[50, 75, 100].map((g) => (
             <g key={g}>
-              <line x1={left} x2={W} y1={y(g)} y2={y(g)} className="stroke-white/10" strokeDasharray="3 4" />
+              <line x1={left} x2={W} y1={y(g)} y2={y(g)} className="stroke-charcoal-900/10 dark:stroke-white/10" strokeDasharray="3 4" />
               {!narrow && (
-                <text x={left - 6} y={y(g) + 5} textAnchor="end" className="fill-white/60 text-[13px]">
+                <text x={left - 6} y={y(g) + 5} textAnchor="end" className="fill-charcoal-600 dark:fill-white/60 text-[13px]">
                   {g}
                 </text>
               )}
@@ -144,7 +144,7 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
                   height={top + plotH - y(s)}
                   rx="4"
                   className={`pd-bar transition-colors duration-200 ${
-                    isLast ? 'fill-crimson-500' : active === i ? 'fill-white/45' : 'fill-white/20'
+                    isLast ? 'fill-crimson-500' : active === i ? 'fill-crimson/50 dark:fill-white/45' : 'fill-crimson/25 dark:fill-white/20'
                   }`}
                   style={{ '--i': i } as CSSProperties}
                 />
@@ -152,12 +152,12 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
                   x={x + barW / 2}
                   y={y(s) - 6}
                   textAnchor="middle"
-                  className={`pd-label text-[13px] ${isLast ? 'fill-white font-bold' : 'fill-white/75 font-medium'}`}
+                  className={`pd-label text-[13px] ${isLast ? 'fill-charcoal-900 dark:fill-white font-bold' : 'fill-charcoal-700 dark:fill-white/75 font-medium'}`}
                   style={{ '--i': i } as CSSProperties}
                 >
                   {s}
                 </text>
-                <text x={x + barW / 2} y={H - 6} textAnchor="middle" className="fill-white/70 text-[14px]">
+                <text x={x + barW / 2} y={H - 6} textAnchor="middle" className="fill-charcoal-600 dark:fill-white/70 text-[14px]">
                   W{i + 1}
                 </text>
               </g>
@@ -190,7 +190,7 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
         {active !== null && (
           <div
             aria-hidden
-            className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-white/15 bg-charcoal-900 px-2.5 py-1.5 text-[0.75rem] text-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.7)]"
+            className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-crimson/25 dark:border-white/15 bg-white dark:bg-charcoal-900 px-2.5 py-1.5 text-[0.75rem] text-charcoal-900 dark:text-white shadow-[0_12px_30px_-12px_rgba(120,20,40,0.35)] dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.7)]"
             style={{
               left: pct(left + (active + 0.5) * slot, W),
               top: pct(y(scores[active]), H),
@@ -199,7 +199,7 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
           >
             <span className="font-semibold">Week {active + 1}</span> · {scores[active]}%
             {tip !== null && (
-              <span className={tip > 0 ? 'ml-1.5 text-crimson-200' : 'ml-1.5 text-white/70'}>
+              <span className={tip > 0 ? 'ml-1.5 text-crimson-700 dark:text-crimson-200' : 'ml-1.5 text-charcoal-600 dark:text-white/70'}>
                 {tip > 0 ? `▲ ${tip}` : tip < 0 ? `▼ ${Math.abs(tip)}` : '— 0'} pts
               </span>
             )}
@@ -235,9 +235,9 @@ function ScoreChart({ scores, on }: { scores: number[]; on: boolean }) {
 
 function Tile({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="relative flex min-w-0 flex-col overflow-clip rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-4">
-      <span aria-hidden className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-      <p className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/60">{label}</p>
+    <div className="relative flex min-w-0 flex-col overflow-clip rounded-2xl border border-crimson/15 dark:border-white/10 bg-gradient-to-b from-white dark:from-white/[0.07] to-white/60 dark:to-white/[0.02] p-4">
+      <span aria-hidden className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-crimson/30 dark:via-white/25 to-transparent" />
+      <p className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-charcoal-600 dark:text-white/60">{label}</p>
       {children}
     </div>
   );
@@ -251,7 +251,7 @@ function Ring({ value, on, reduce }: { value: number; on: boolean; reduce: boole
   return (
     <span className="relative mt-2 inline-grid h-16 w-16 place-items-center">
       <svg viewBox="0 0 56 56" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-        <circle cx="28" cy="28" r={r} fill="none" strokeWidth="5" className="stroke-white/10" />
+        <circle cx="28" cy="28" r={r} fill="none" strokeWidth="5" className="stroke-charcoal-900/10 dark:stroke-white/10" />
         <circle
           cx="28"
           cy="28"
@@ -355,7 +355,7 @@ export function ParentDashboard() {
             </Reveal>
           </div>
 
-          {/* Mockup — sample data, always labelled "Demo". Dark panel in both themes (reads as a product screen). */}
+          {/* Mockup — sample data, always labelled "Demo". Styles: `.pd-panel` in index.css. */}
           {d && (
           <Reveal className="lg:col-span-7" delay={120}>
             <div
@@ -373,38 +373,34 @@ export function ParentDashboard() {
                 ref={cardRef}
                 role="group"
                 aria-label="Demo parent dashboard with sample data for a fictional student"
-                className="pd-card relative overflow-clip rounded-[1.75rem] [contain:layout_paint] border border-white/10 bg-charcoal-950 p-4 text-white shadow-[0_40px_100px_-45px_rgba(237,41,71,0.6)] sm:p-6"
+                className="pd-card relative overflow-clip rounded-[1.75rem] [contain:layout_paint] pd-panel p-4 text-charcoal-900 dark:text-white sm:p-6"
               >
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'radial-gradient(420px 260px at 100% 0%, rgb(237 41 71 / 0.22), transparent 70%), linear-gradient(135deg, rgb(255 255 255 / 0.06), transparent 45%)',
-                  }}
+                  className="pd-panel-light pointer-events-none absolute inset-0"
                 />
 
                 <div className="relative">
                   {/* Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson-500 to-crimson-700 font-display text-lg font-bold shadow-[0_8px_20px_-8px_rgba(237,41,71,0.8)]">
+                      <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson-500 to-crimson-700 font-display text-lg font-bold text-white shadow-[0_8px_20px_-8px_rgba(237,41,71,0.8)]">
                         {d.studentName.charAt(0)}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate font-display text-[1.0625rem] font-semibold leading-tight sm:text-lg">{d.studentName}</p>
-                        <p className="mt-0.5 truncate text-[0.8125rem] text-white/60">
+                        <p className="mt-0.5 truncate text-[0.8125rem] text-charcoal-600 dark:text-white/60">
                           {d.level} · {d.batch}
                           <span className="hidden sm:inline"> · Parent view</span>
                         </p>
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1.5">
-                      <span className="rounded-full border border-crimson-400/60 bg-crimson-500/10 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-crimson-200">
+                      <span className="rounded-full border border-crimson-400/60 bg-crimson-500/10 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-crimson-700 dark:text-crimson-200">
                         Demo<span className="hidden sm:inline"> · sample student</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.75rem] text-white/60">
-                        <span aria-hidden className="pd-pulse relative h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.75rem] text-charcoal-600 dark:text-white/60">
+                        <span aria-hidden className="pd-pulse relative h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
                         Updated today
                       </span>
                     </div>
@@ -412,10 +408,10 @@ export function ParentDashboard() {
 
                   {data.demoStudents.length > 1 && (
                     <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                      <span className="text-[0.75rem] text-white/60" id="pd-student-label">
+                      <span className="text-[0.75rem] text-charcoal-600 dark:text-white/60" id="pd-student-label">
                         Sample student
                       </span>
-                      <div role="group" aria-labelledby="pd-student-label" className="grid grid-flow-col auto-cols-fr rounded-full border border-white/10 bg-white/[0.04] p-1 sm:inline-grid">
+                      <div role="group" aria-labelledby="pd-student-label" className="grid grid-flow-col auto-cols-fr rounded-full border border-crimson/15 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-1 sm:inline-grid">
                         {data.demoStudents.map((s, i) => (
                           <button
                             key={s.id}
@@ -423,7 +419,7 @@ export function ParentDashboard() {
                             aria-pressed={i === idx}
                             onClick={() => setIdx(i)}
                             className={`min-h-10 rounded-full px-4 text-[0.8125rem] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 ${
-                              i === idx ? 'bg-white text-charcoal-950' : 'text-white/75 hover:text-white'
+                              i === idx ? 'bg-crimson-600 text-white dark:bg-white dark:text-charcoal-950' : 'text-charcoal-700 dark:text-white/75 hover:text-charcoal-900 dark:hover:text-white'
                             }`}
                           >
                             {s.studentName}
@@ -448,9 +444,9 @@ export function ParentDashboard() {
                         <p className="mt-3 font-display text-[1.875rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2rem]">
                           <CountUp value={avg} on={on} reduce={reduce} suffix="%" />
                         </p>
-                        <p className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-3 text-[0.75rem] text-white/60">
+                        <p className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-3 text-[0.75rem] text-charcoal-600 dark:text-white/60">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums ${trend >= 0 ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/10 text-white'}`}
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold tabular-nums ${trend >= 0 ? 'bg-emerald-600/10 dark:bg-emerald-400/15 text-emerald-700 dark:text-emerald-300' : 'bg-charcoal-900/10 dark:bg-white/10 text-charcoal-900 dark:text-white'}`}
                           >
                             <span aria-hidden>{trend >= 0 ? '▲' : '▼'}</span>
                             <span className="sr-only">{trend >= 0 ? 'Up' : 'Down'}</span>
@@ -464,10 +460,10 @@ export function ParentDashboard() {
                       <Tile label="Homework">
                         <p className="mb-3 mt-3 font-display text-[1.875rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2rem]">
                           {d.homework.done}
-                          <span className="text-white/45">/{d.homework.set}</span>
+                          <span className="text-charcoal-600 dark:text-white/45">/{d.homework.set}</span>
                         </p>
                         <div
-                          className="mt-auto h-1.5 overflow-hidden rounded-full bg-white/10"
+                          className="mt-auto h-1.5 overflow-hidden rounded-full bg-charcoal-900/10 dark:bg-white/10"
                           role="progressbar"
                           aria-label="Homework completed"
                           aria-valuemin={0}
@@ -476,14 +472,14 @@ export function ParentDashboard() {
                         >
                           <div className="pd-hw h-full w-full origin-left rounded-full bg-crimson-500" style={{ transform: `scaleX(${on ? hwPct / 100 : 0})` }} />
                         </div>
-                        <p className="mt-2 text-[0.75rem] text-white/60">{hwPct}% completed</p>
+                        <p className="mt-2 text-[0.75rem] text-charcoal-600 dark:text-white/60">{hwPct}% completed</p>
                       </Tile>
                     )}
                   </div>
 
                   {has(w.chart) && (
-                    <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
-                      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white/70">Weekly tests · last 8 weeks</p>
+                    <div className="mt-3 rounded-2xl border border-crimson/15 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] p-3 sm:p-4">
+                      <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-charcoal-600 dark:text-white/70">Weekly tests · last 8 weeks</p>
                       <div className="mt-2">
                         <ScoreChart key={d.id} scores={scores} on={on} />
                       </div>
@@ -491,38 +487,38 @@ export function ParentDashboard() {
                   )}
 
                   {has(w.teacherNote) && (
-                    <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
-                      <p className="flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white/70">
+                    <div className="mt-3 rounded-2xl border border-crimson/15 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] p-3 sm:p-4">
+                      <p className="flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-charcoal-600 dark:text-white/70">
                         <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden /> Teacher note
                       </p>
                       <div className="mt-3 flex items-center gap-2.5">
-                        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[0.6875rem] font-bold tracking-wide">
+                        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-charcoal-900/10 dark:bg-white/10 text-[0.6875rem] font-bold tracking-wide">
                           {d.teacher.initials}
                         </span>
-                        <p className="min-w-0 text-[0.8125rem] text-white/60">
-                          <span className="font-semibold text-white">{d.teacher.name}</span> · {d.teacher.when}
+                        <p className="min-w-0 text-[0.8125rem] text-charcoal-600 dark:text-white/60">
+                          <span className="font-semibold text-charcoal-900 dark:text-white">{d.teacher.name}</span> · {d.teacher.when}
                         </p>
                       </div>
-                      <p className="mt-2.5 rounded-2xl rounded-tl-md bg-white/[0.07] px-4 py-3 text-[0.9375rem] leading-relaxed text-white/90 sm:ml-[2.625rem]">
+                      <p className="mt-2.5 rounded-2xl rounded-tl-md bg-crimson/[0.07] dark:bg-white/[0.07] px-4 py-3 text-[0.9375rem] leading-relaxed text-charcoal-800 dark:text-white/90 sm:ml-[2.625rem]">
                         {d.teacher.note}
                       </p>
                     </div>
                   )}
 
                   {has(w.nextClass) && (
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-2xl border border-dashed border-white/25 px-4 py-3 text-[0.875rem]">
-                      <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-crimson-300">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-2xl border border-dashed border-crimson/35 dark:border-white/25 px-4 py-3 text-[0.875rem]">
+                      <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-crimson-700 dark:text-crimson-300">
                         <CalendarClock className="h-3.5 w-3.5" aria-hidden /> Next class
                       </span>
                       <span className="font-semibold">
                         {d.nextClass.day} · {d.nextClass.time}
                       </span>
-                      <span className="text-white/75">{d.nextClass.location}</span>
-                      <span className="text-white/75">{d.nextClass.topic}</span>
+                      <span className="text-charcoal-700 dark:text-white/75">{d.nextClass.location}</span>
+                      <span className="text-charcoal-700 dark:text-white/75">{d.nextClass.topic}</span>
                     </div>
                   )}
 
-                  <p className="mt-4 text-[0.75rem] text-white/60">Sample data for illustration — not a real student.</p>
+                  <p className="mt-4 text-[0.75rem] text-charcoal-600 dark:text-white/60">Sample data for illustration — not a real student.</p>
                 </div>
               </div>
             </div>
