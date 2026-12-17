@@ -100,7 +100,7 @@ export function FeesTimetable() {
                   aria-controls={panelId}
                   tabIndex={i === levelIndex ? 0 : -1}
                   onClick={() => selectLevel(i)}
-                  className={`hover-red min-h-11 shrink-0 whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-semibold ${focusRing} ${
+                  className={`hover-red min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-[0.875rem] font-semibold sm:px-5 sm:text-[0.9375rem] ${focusRing} ${
                     i === levelIndex
                       ? 'bg-crimson-600 text-white'
                       : 'text-charcoal-700 dark:text-charcoal-200'

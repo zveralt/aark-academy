@@ -23,11 +23,17 @@ const SUBMENUS: Record<string, NavLink[]> = {
   '/faculty': facultyLinks,
 };
 
+/** Phone menu: no Past Papers, and submenus hold O Level and A Level only. */
+const MOBILE_LINKS = navLinks.filter((l) => l.href !== '/past-papers');
+const mobileSubmenu = (href: string) => SUBMENUS[href]?.filter((l) => /^[OA] Level/.test(l.label));
+
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const hasAccount = useHasAccount();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState<string | null>(null);
+  /** Phone menu: the expanded submenu (none by default). */
+  const [expanded, setExpanded] = useState<string | null>(null);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -56,6 +62,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, [pathname, hash]);
 
   useEffect(() => {
+    if (!open) setExpanded(null);
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
@@ -72,16 +79,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[60] pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 ease-premium ${
+      className={`fixed inset-x-0 top-0 z-[60] pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${
         open
           ? 'border-b border-charcoal-900/[0.07] bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900'
           : scrolled
-          ? 'border-b border-charcoal-900/[0.07] bg-offwhite/95 dark:border-white/[0.06] dark:bg-charcoal-900/95 lg:bg-offwhite/80 lg:backdrop-blur-xl lg:backdrop-saturate-150 lg:dark:bg-charcoal-900/80'
+          ? 'border-b border-charcoal-900/[0.07] site-header-solid bg-offwhite dark:border-white/[0.06] dark:bg-charcoal-900 lg:bg-offwhite/85 lg:backdrop-blur-xl lg:backdrop-saturate-150 lg:dark:bg-charcoal-900/85'
           : 'border-b border-transparent'
       }`}
     >
       <div aria-hidden className="h-[2px] bg-crimson" />
-      <nav className="container-x flex h-[4.75rem] items-center justify-between gap-3 sm:h-[5.25rem] sm:gap-6 lg:h-[5.75rem]">
+      {/* While the phone menu is open, the bar and panel carry their own background: the dim layer below
+          (z -10) paints over the header's. */}
+      <nav className={`container-x flex h-[4.75rem] items-center justify-between gap-3 sm:h-[5.25rem] sm:gap-6 lg:h-[5.75rem] ${open ? 'bg-offwhite dark:bg-charcoal-900' : ''}`}>
         <Logo className="h-12 sm:h-14 lg:h-16" />
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -217,37 +226,63 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
         }`}
       >
-        <div className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain">
+        <div className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto bg-offwhite dark:bg-charcoal-900 overscroll-contain">
           <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/[0.06]">
-            {navLinks.map((link, i) => (
-              <li key={link.href}>
-                <Link
-                  to={link.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-4 border-b border-charcoal-900/[0.07] py-3.5 font-display text-[1.375rem] sm:py-4 sm:text-2xl font-semibold tracking-tight text-charcoal-900 transition-colors hover:text-crimson dark:border-white/[0.06] dark:text-white"
-                >
-                  <span className="inline-flex w-6 shrink-0 items-center text-xs font-medium tabular-nums leading-none text-charcoal-400">
-                    0{i + 1}
-                  </span>
-                  <span className="leading-none">{link.label}</span>
-                </Link>
-                {SUBMENUS[link.href] && (
-                  <ul className="mb-2 space-y-1 pb-4">
-                    {SUBMENUS[link.href]!.slice(1).map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          to={item.href}
-                          onClick={() => setOpen(false)}
-                          className="block min-h-11 py-2.5 pl-10 text-[0.9375rem] leading-none text-charcoal-500 transition-colors hover:text-crimson dark:text-charcoal-400"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
+            {MOBILE_LINKS.map((link) => {
+              const submenu = mobileSubmenu(link.href);
+              const isOpen = expanded === link.href;
+              const subId = `mobile-sub-${link.href.slice(1)}`;
+              return (
+                <li key={link.href} className="border-b border-charcoal-900/[0.07] dark:border-white/[0.06]">
+                  <div className="flex items-center justify-between gap-3">
+                    <Link
+                      to={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-14 flex-1 items-center font-display text-[1.375rem] font-semibold leading-none tracking-tight text-charcoal-900 transition-colors duration-300 hover:text-crimson dark:text-white sm:text-2xl"
+                    >
+                      {link.label}
+                    </Link>
+                    {submenu && (
+                      <button
+                        type="button"
+                        onClick={() => setExpanded(isOpen ? null : link.href)}
+                        aria-expanded={isOpen}
+                        aria-controls={subId}
+                        aria-label={`${link.label} submenu`}
+                        className={iconBtn}
+                      >
+                        <ChevronDown
+                          aria-hidden
+                          className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${isOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    )}
+                  </div>
+                  {submenu && (
+                    <div
+                      id={subId}
+                      className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] ${
+                        isOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <ul className="min-h-0 overflow-hidden">
+                        {submenu.map((item) => (
+                          <li key={item.href} className="last:pb-3">
+                            <Link
+                              to={item.href}
+                              onClick={() => setOpen(false)}
+                              className="flex min-h-11 items-center text-[1rem] leading-none text-charcoal-600 transition-colors duration-300 hover:text-crimson dark:text-charcoal-300"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
             <li className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button href={SIGNUP_HREF} className="w-full sm:w-auto">
                 Apply now

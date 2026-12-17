@@ -3,10 +3,10 @@
  * Edit RULES to change recommendations: the first rule whose `when` returns true wins.
  */
 
-export type LevelAnswer = 'pre' | 'o-level' | 'igcse' | 'post-o' | 'a-level';
+export type LevelAnswer = 'pre' | 'o2' | 'o3' | 'a-level';
 export type SessionAnswer = 'mj2027' | 'on2027' | 'other';
 export type GoalAnswer = 'improve' | 'retake' | 'fresh';
-export type PathwayId = 'o-level' | 'igcse' | 'as-a-level' | 'subject-specific';
+export type PathwayId = 'o-level' | 'o2' | 'o3' | 'as-a-level' | 'subject-specific';
 
 export type QuizAnswers = {
   level: LevelAnswer;
@@ -17,9 +17,8 @@ export type QuizAnswers = {
 
 export const LEVEL_OPTIONS: { value: LevelAnswer; label: string }[] = [
   { value: 'pre', label: 'Class 8 or below' },
-  { value: 'o-level', label: 'Class 9–10 · O Level track' },
-  { value: 'igcse', label: 'Grade 9–10 · IGCSE track' },
-  { value: 'post-o', label: 'Finished O Level / IGCSE' },
+  { value: 'o2', label: 'Class 10 · O2 (O Level / IGCSE / GCSE)' },
+  { value: 'o3', label: 'Class 11 · O3 (O Level / IGCSE / GCSE)' },
   { value: 'a-level', label: 'Currently in AS & A Level' },
 ];
 
@@ -52,12 +51,26 @@ export const GOAL_OPTIONS: { value: GoalAnswer; label: string }[] = [
   { value: 'fresh', label: 'Start fresh' },
 ];
 
-export const PATHWAYS: Record<PathwayId, { title: string; href: string }> = {
-  'o-level': { title: 'O Level', href: '/courses?level=o-level' },
-  igcse: { title: 'IGCSE', href: '/courses?level=igcse' },
-  'as-a-level': { title: 'AS & A Level', href: '/courses?level=a-level' },
-  'subject-specific': { title: 'Subject-specific programme', href: '/courses' },
+export const PATHWAYS: Record<PathwayId, { title: string }> = {
+  'o-level': { title: 'O Level' },
+  o2: { title: 'O Level · O2' },
+  o3: { title: 'O Level · O3' },
+  'as-a-level': { title: 'AS & A Level (AS / A2)' },
+  'subject-specific': { title: 'Subject-specific programme' },
 };
+
+/** Catalogue level behind each answer: pre-selects the level on /courses and on the enquiry form. */
+const COURSE_LEVEL: Record<LevelAnswer, 'o-level' | 'a-level'> = {
+  pre: 'o-level',
+  o2: 'o-level',
+  o3: 'o-level',
+  'a-level': 'a-level',
+};
+/** How each level reads inside a sentence. */
+const LEVEL_NAME: Record<LevelAnswer, string> = { pre: 'O Level', o2: 'O2', o3: 'O3', 'a-level': 'AS / A2' };
+
+/** The course list for the student's level. */
+export const coursesHref = (answers: QuizAnswers) => `/courses?level=${COURSE_LEVEL[answers.level]}`;
 
 type Rule = { when: (a: QuizAnswers) => boolean; pathway: PathwayId; reason: (a: QuizAnswers) => string };
 
@@ -68,25 +81,27 @@ export const RULES: Rule[] = [
   {
     when: (a) => (a.goal === 'retake' || a.goal === 'improve') && a.subjects.length > 0 && a.subjects.length <= 2,
     pathway: 'subject-specific',
-    reason: (a) => `You want to ${a.goal === 'retake' ? 'retake' : 'raise your grade in'} ${list(a.subjects)}, so focused tuition in just ${a.subjects.length === 1 ? 'that subject' : 'those subjects'} fits best.`,
+    reason: (a) => `You want to ${a.goal === 'retake' ? 'retake' : 'raise your grade in'} ${list(a.subjects)}, so focused ${LEVEL_NAME[a.level]} tuition in just ${a.subjects.length === 1 ? 'that subject' : 'those subjects'} fits best.`,
   },
   {
-    when: (a) => a.level === 'post-o' || a.level === 'a-level',
+    when: (a) => a.level === 'a-level',
     pathway: 'as-a-level',
-    reason: () => 'You have finished O Level / IGCSE or are already at that stage, so AS & A Level is your next step.',
+    reason: () => 'You are already in AS & A Level, so this pathway covers your AS and A2 subjects.',
   },
   {
-    when: (a) => a.level === 'igcse',
-    pathway: 'igcse',
-    reason: () => 'You are on the IGCSE track, so the IGCSE pathway keeps you on the same syllabus.',
+    when: (a) => a.level === 'o2',
+    pathway: 'o2',
+    reason: () => 'You are in Class 10, so O2 is your level. O Level classes also prepare students for IGCSE.',
+  },
+  {
+    when: (a) => a.level === 'o3',
+    pathway: 'o3',
+    reason: () => 'You are in Class 11, so O3 is your level. O Level classes also prepare students for IGCSE.',
   },
   {
     when: () => true,
     pathway: 'o-level',
-    reason: (a) =>
-      a.level === 'pre'
-        ? 'O Level gives you a structured Cambridge foundation before your exam years.'
-        : 'You are on the O Level track, so the O Level pathway matches your syllabus.',
+    reason: () => 'O Level gives you a structured Cambridge foundation before your exam years.',
   },
 ];
 
@@ -95,22 +110,9 @@ export function recommendPathway(answers: QuizAnswers): { pathway: PathwayId; re
   return { pathway: rule.pathway, reason: rule.reason(answers) };
 }
 
-/** Query params for the Apply link, e.g. /contact?topic=admissions&pathway=igcse&... */
-export function answersToParams(answers: QuizAnswers, pathway: PathwayId) {
-  return new URLSearchParams({
-    topic: 'admissions',
-    pathway,
-    level: answers.level,
-    session: answers.session,
-    subjects: answers.subjects.join(','),
-    goal: answers.goal,
-  });
-}
-
-/** Link to the homepage registration form, pre-filled from the quiz (level, subjects, session). */
 /** "Apply now" from the quiz: the /contact lead form, with the answers written into the message. */
 export function registerHref(answers: QuizAnswers, pathway: PathwayId) {
-  const q = new URLSearchParams({ topic: 'programs', pathway, level: answers.level, session: answers.session });
+  const q = new URLSearchParams({ topic: 'programs', pathway, level: COURSE_LEVEL[answers.level], class: answers.level, session: answers.session });
   if (answers.subjects.length) q.set('subjects', answers.subjects.join(','));
   if (answers.goal) q.set('goal', answers.goal);
   return `/contact?${q.toString()}#inquiry`;
@@ -125,7 +127,7 @@ export function summaryFromParams(params: URLSearchParams) {
   if (!pathway || !PATHWAYS[pathway]) return '';
   const lines = [
     `Pathway finder suggestion: ${PATHWAYS[pathway].title}`,
-    labelOf(LEVEL_OPTIONS, params.get('level')) && `Current level: ${labelOf(LEVEL_OPTIONS, params.get('level'))}`,
+    labelOf(LEVEL_OPTIONS, params.get('class')) && `Current level: ${labelOf(LEVEL_OPTIONS, params.get('class'))}`,
     labelOf(SESSION_OPTIONS, params.get('session')) && `Target session: ${labelOf(SESSION_OPTIONS, params.get('session'))}`,
     params.get('subjects') && `Subjects: ${params.get('subjects')!.split(',').join(', ')}`,
     labelOf(GOAL_OPTIONS, params.get('goal')) && `Goal: ${labelOf(GOAL_OPTIONS, params.get('goal'))}`,

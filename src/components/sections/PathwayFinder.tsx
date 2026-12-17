@@ -8,6 +8,7 @@ import {
   PATHWAYS,
   SESSION_OPTIONS,
   SUBJECT_OPTIONS,
+  coursesHref,
   registerHref,
   recommendPathway,
   type PathwayId,
@@ -28,7 +29,8 @@ const STEPS = [
 /** Typographic emblem shown on the result card. */
 const MARKS: Record<PathwayId, string> = {
   'o-level': 'O',
-  igcse: 'IG',
+  o2: 'O2',
+  o3: 'O3',
   'as-a-level': 'A',
   'subject-specific': 'S',
 };
@@ -353,8 +355,8 @@ export function PathwayFinder() {
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button href={applyHref}>Apply now</Button>
-                      <Button href={PATHWAYS[result.pathway].href} variant="inverse">
-                        {result.pathway === 'subject-specific' ? 'Browse all courses' : `See ${PATHWAYS[result.pathway].title} courses`}
+                      <Button href={coursesHref(answers)} variant="inverse">
+                        See {answers.level === 'a-level' ? 'A Level' : 'O Level'} courses
                       </Button>
                     </div>
 

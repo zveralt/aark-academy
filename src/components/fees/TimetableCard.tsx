@@ -298,7 +298,7 @@ function BatchStartLine({ id }: { id: string }) {
         <span className="font-semibold text-crimson-700 dark:text-crimson-300">
           {formatBatchDate(start.date)}
           {seats}
-          {start.sample && <SampleChip className="ml-2 align-middle" />}
+          {start.sample && <> <SampleChip className="align-middle" /></>}
         </span>
       ) : (
         <Placeholder inline>[date]</Placeholder>

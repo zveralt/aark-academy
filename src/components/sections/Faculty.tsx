@@ -4,7 +4,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { FacultyCard } from '@/components/faculty/FacultyCard';
 import { LazyFacultyOverlay } from '@/components/faculty/LazyFacultyOverlay';
 import { Button } from '@/components/ui/Button';
-import { ApplyBand } from '@/components/sections/ApplyBand';
+import { CtaBand } from '@/components/ui/CtaBand';
+import { applyHref } from '@/data/courses';
 import { Reveal } from '@/components/ui/Reveal';
 import { featuredFaculty, type FacultyMember } from '@/data/faculty';
 import { useHistoryOverlay } from '@/hooks/useHistoryOverlay';
@@ -81,7 +82,13 @@ export function Faculty() {
         </Reveal>
       </div>
 
-      <ApplyBand className="mt-14 sm:mt-20" title="Learn with these teachers" body="Pick a course and your preferred teacher. Admissions will confirm fees, class times and your place." />
+      <CtaBand
+        className="mt-14 sm:mt-20"
+        eyebrow="Choose your teacher"
+        headline="Learn with these teachers."
+        accent="teachers"
+        primary={{ label: 'Apply now', href: applyHref() }}
+        body="Pick a course and your preferred teacher. Admissions will confirm fees, class times and your place." />
 
       <LazyFacultyOverlay member={active} onClose={requestClose} />
     </section>

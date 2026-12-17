@@ -2,7 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type K
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Atom, Calculator, ChevronDown, Cpu, Dna, FileText, FlaskConical, Languages, Search, Sparkles, TrendingUp, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { ApplyBand } from '@/components/sections/ApplyBand';
+import { CtaBand } from '@/components/ui/CtaBand';
+import { applyHref } from '@/data/courses';
 import { Reveal } from '@/components/ui/Reveal';
 import { programs } from '@/data/content';
 import { subjectSpecificSlug, syllabus, type LevelSyllabus, type SubjectTheme, type SyllabusSubject, type SyllabusTopic } from '@/data/syllabus';
@@ -601,26 +602,26 @@ export function SyllabusExplorer() {
           {/* Programme summary — the content of the old pathway card for this level. */}
           {program && (
             <div key={`${level.id}-${subject.id}`} className="syl-in lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-              <div className="rounded-2xl bg-gradient-to-b from-crimson/60 via-white/10 to-white/[0.04] p-px shadow-[0_24px_60px_-24px_rgba(10,14,20,0.6)]">
-              <div className="overflow-hidden rounded-[calc(1rem-1px)] bg-[linear-gradient(135deg,#7a162c,#93152e_55%,#b41430)] text-white">
+              <div className="rounded-2xl bg-gradient-to-b from-white/30 via-white/10 to-white/[0.04] p-px shadow-[0_24px_60px_-24px_rgba(10,14,20,0.6)]">
+              <div className="overflow-hidden level-card rounded-[calc(1rem-1px)] text-white">
                 <div className="relative aspect-[16/9]">
                   <PathwayArt theme={subject.theme} />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent dark:from-charcoal-800" />
-                  <p className="absolute bottom-4 left-5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-crimson-300">{program.tag}</p>
+                  <p className="absolute bottom-4 left-5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-white">{program.tag}</p>
                 </div>
                 <div className="p-5 sm:p-6">
                   <h3 className="font-display text-2xl font-bold tracking-tight">
                     {level.label} <span className="text-white/50">·</span> {subject.name}
                   </h3>
-                  {subject.code && <p className="mt-1 font-mono text-[0.8125rem] text-white/70">Syllabus {subject.code}</p>}
+                  {subject.code && <p className="mt-1 font-mono text-[0.8125rem] text-white">Syllabus {subject.code}</p>}
                   {stats.length > 0 && (
                     <dl
-                      className="mt-4 grid divide-x divide-white/10 rounded-xl border border-white/10 bg-white/[0.03] py-3 text-center"
+                      className="mt-4 grid divide-x divide-white/25 rounded-xl border border-white/25 bg-white/10 py-3 text-center"
                       style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
                     >
                       {stats.map(([name, n]) => (
                         <div key={name} className="flex flex-col-reverse px-2">
-                          <dt className="mt-0.5 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/70">{name}</dt>
+                          <dt className="mt-0.5 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white">{name}</dt>
                           <dd className="font-display text-2xl font-bold tabular-nums text-white">
                             <CountUp value={n} />
                           </dd>
@@ -628,10 +629,10 @@ export function SyllabusExplorer() {
                       ))}
                     </dl>
                   )}
-                  <p className="mt-4 text-[0.9375rem] leading-7 text-white/85">{describe(level, subject)}</p>
+                  <p className="mt-4 text-[0.9375rem] leading-7 text-white">{describe(level, subject)}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {program.focus.map((f) => (
-                      <li key={f} className="rounded-full border border-white/20 bg-white/[0.03] px-3 py-1 text-[0.8125rem] font-medium text-white/90">
+                      <li key={f} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.8125rem] font-medium text-white">
                         {f}
                       </li>
                     ))}
@@ -639,13 +640,14 @@ export function SyllabusExplorer() {
                   <div className="mt-6 flex flex-col gap-3">
                     <Button
                       href={joinHref(level, subject)}
-                      className="w-full shadow-[0_10px_30px_-10px_rgba(237,41,71,0.75)] transition-shadow hover:shadow-[0_14px_40px_-8px_rgba(237,41,71,0.9)]"
+                      variant="white"
+                      className="w-full"
                     >
                       Join this level
                     </Button>
                     <Link
                       to={program.href}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full text-[0.875rem] font-medium text-white/90 underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full text-[0.875rem] font-medium text-white underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white"
                     >
                       Explore pathway <ArrowUpRight className="h-4 w-4" aria-hidden />
                     </Link>
@@ -866,7 +868,13 @@ export function SyllabusExplorer() {
           </div>
         )}
       </div>
-      <ApplyBand className="mt-14 sm:mt-20" title="Found your subject?" body="Apply for O Level or A Level classes and choose your teacher. Admissions will confirm fees and class times." />
+      <CtaBand
+        className="mt-14 sm:mt-20"
+        eyebrow="O Level · AS &amp; A Level"
+        headline="Found your subject?"
+        accent="subject"
+        primary={{ label: 'Apply now', href: applyHref() }}
+        body="Apply for O Level or A Level classes and choose your teacher. Admissions will confirm fees and class times." />
     </section>
   );
 }

@@ -202,7 +202,7 @@ export function Footer() {
         className="footer-watermark pointer-events-none select-none overflow-hidden whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-charcoal-900/[0.04] dark:text-white/[0.04]"
       />
 
-      <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 py-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
+      <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
         <p suppressHydrationWarning>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
         <button

@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'inverse';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'inverse' | 'white';
 
 type ButtonProps = {
   children: ReactNode;
@@ -27,6 +27,8 @@ const variants: Record<Variant, string> = {
     'hover-red border border-charcoal-900/15 bg-white text-charcoal-900 dark:border-white/15 dark:bg-charcoal-900 dark:text-white',
   inverse:
     'hover-red border border-white/20 text-white',
+  /** On red or wine surfaces: solid white pill, Aark red text. */
+  white: 'btn-white',
   ghost:
     'px-0 pl-0 pr-0 text-charcoal-900 hover:text-crimson dark:text-white dark:hover:text-crimson-300',
 };

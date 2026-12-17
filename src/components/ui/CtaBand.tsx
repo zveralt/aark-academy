@@ -77,7 +77,7 @@ export function CtaBand({
         <div className="lg:col-span-8">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-crimson/45 px-3 py-1">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-crimson shadow-[0_0_10px_rgba(237,41,71,0.8)]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-crimson">{eyebrow}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-crimson max-[380px]:tracking-[0.08em]">{eyebrow}</span>
           </span>
           <h2
             id={headingId}
