@@ -79,9 +79,9 @@ function Group({ legend, name, error, children, hint }: { legend: string; name: 
 function PassRow({ label, value }: { label: string; value: ReactNode }) {
   const empty = value === '' || value === undefined || (Array.isArray(value) && value.length === 0);
   return (
-    <div className="flex items-baseline justify-between gap-4 border-t border-white/10 py-3 first:border-t-0">
-      <dt className="shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-white/65">{label}</dt>
-      <dd className={`text-right text-[0.9375rem] font-medium transition-colors duration-300 ${empty ? 'text-white/45' : 'text-white'}`}>
+    <div className="flex items-baseline justify-between gap-4 border-t border-charcoal-900/10 py-3 first:border-t-0 dark:border-white/10">
+      <dt className="shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-charcoal-600 dark:text-white/65">{label}</dt>
+      <dd className={`text-right text-[0.9375rem] font-medium transition-colors duration-300 ${empty ? 'text-charcoal-500 dark:text-white/45' : 'text-charcoal-900 dark:text-white'}`}>
         {empty ? '—' : value}
       </dd>
     </div>
@@ -285,19 +285,19 @@ export function Register() {
           {/* Admission pass: first on mobile (above the form), right column on desktop. */}
           <aside aria-label="Admission pass preview" className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
             <div className="lg:sticky lg:top-28">
-              <div className="relative overflow-hidden rounded-[1.5rem] border border-crimson-400/20 bg-[linear-gradient(135deg,#7A1027_0%,#3A0F18_45%,#0b0b0c_100%)] p-6 text-white shadow-[0_40px_80px_-50px_rgba(237,41,71,0.55),0_0_0_1px_rgba(237,41,71,0.06)] sm:p-7">
-                {/* Deep red glow in the top-left, fading into the near-black. */}
-                <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-crimson/25 blur-3xl" />
+              <div className="relative overflow-hidden admission-pass rounded-[1.5rem] p-6 text-charcoal-900 dark:text-white sm:p-7">
+                {/* Red glow in the top-left, fading into the card. */}
+                <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-crimson/15 blur-3xl dark:bg-crimson/25" />
                 <div className="relative flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-crimson-300">Aark Academy</p>
+                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-crimson-700 dark:text-crimson-300">Aark Academy</p>
                     <p className="mt-1 font-display text-2xl font-bold tracking-tight">Admission pass</p>
-                    <p className="mt-1 text-[0.875rem] text-white/70">{labelOf(copy.sessions, draft.session) || 'Session to be chosen'}</p>
+                    <p className="mt-1 text-[0.875rem] text-charcoal-600 dark:text-white/70">{labelOf(copy.sessions, draft.session) || 'Session to be chosen'}</p>
                   </div>
                   <span
                     key={status === 'sent' ? 'sent' : ready ? 'ready' : 'draft'}
                     className={`pass-stamp shrink-0 rounded-lg border-2 px-3 py-1 text-[0.8125rem] font-bold uppercase tracking-[0.16em] ${
-                      status === 'sent' || ready ? 'border-crimson-400 text-crimson-300' : 'border-white/30 text-white/55'
+                      status === 'sent' || ready ? 'border-crimson-600 text-crimson-700 dark:border-crimson-400 dark:text-crimson-300' : 'border-charcoal-900/25 text-charcoal-600 dark:border-white/30 dark:text-white/55'
                     }`}
                   >
                     {status === 'sent' ? 'Created' : ready ? 'Ready' : 'Draft'}
@@ -308,7 +308,7 @@ export function Register() {
                 </p>
 
                 {/* Perforation */}
-                <div aria-hidden className="relative -mx-7 my-5 border-t border-dashed border-white/15" />
+                <div aria-hidden className="relative -mx-6 my-5 border-t border-dashed sm:-mx-7 border-crimson/35 dark:border-white/15" />
 
                 <dl className="relative">
                   <PassRow label="Name" value={draft.name.trim()} />
@@ -320,7 +320,7 @@ export function Register() {
                       draft.subjects.length ? (
                         <span className="flex flex-wrap justify-end gap-1.5">
                           {draft.subjects.map((s) => (
-                            <span key={s} className="rounded-full bg-white/10 px-2.5 py-0.5 text-[0.8125rem]">
+                            <span key={s} className="rounded-full bg-crimson/10 px-2.5 py-0.5 text-[0.8125rem] text-crimson-800 dark:bg-white/10 dark:text-white">
                               {s}
                             </span>
                           ))}

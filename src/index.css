@@ -1146,6 +1146,26 @@
   }
 }
 
+/* Admission pass (Register.tsx): the same warm white and red blush as the CTA band, wine to near-black in dark mode. */
+@layer components {
+  .admission-pass {
+    border: 1px solid rgba(237, 41, 71, 0.22);
+    background-color: #fffafa;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 100% 100%, rgba(237, 41, 71, 0.1), transparent 68%),
+      linear-gradient(135deg, #ffd9de 0%, #fff0f1 34%, #fffafa 68%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 36px 72px -46px rgba(180, 20, 48, 0.45);
+  }
+  .dark .admission-pass {
+    border-color: rgb(255 92 112 / 0.2);
+    background-color: transparent;
+    background-image: linear-gradient(135deg, #7a1027 0%, #3a0f18 45%, #0b0b0c 100%);
+    box-shadow: 0 40px 80px -50px rgba(237, 41, 71, 0.55), 0 0 0 1px rgba(237, 41, 71, 0.06);
+  }
+}
+
 /* Course level card (Syllabus explorer) and the white pill that sits on it. Starts at the AA-safe
    Aark red so white text stays readable, and deepens to wine. */
 @layer components {
