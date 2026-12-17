@@ -139,9 +139,8 @@ export function Footer() {
       <div className="container-x pt-20 lg:pt-24">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 pb-16 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.45fr] lg:gap-x-10 lg:pb-20">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Link to="/" aria-label="Aark Academy home" className="inline-flex">
-              <Logo className="h-12" />
-            </Link>
+            {/* Logo is itself a link: wrapping it in another one breaks hydration of the prerendered page. */}
+            <Logo className="h-12" />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-charcoal-500 dark:text-charcoal-400">
               Karachi’s top O &amp; A Level teachers, live online.
             </p>

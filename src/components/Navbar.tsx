@@ -23,8 +23,7 @@ const SUBMENUS: Record<string, NavLink[]> = {
   '/faculty': facultyLinks,
 };
 
-/** Phone menu: no Past Papers, and submenus hold O Level and A Level only. */
-const MOBILE_LINKS = navLinks.filter((l) => l.href !== '/past-papers');
+/** Phone menu submenus hold O Level and A Level only. */
 const mobileSubmenu = (href: string) => SUBMENUS[href]?.filter((l) => /^[OA] Level/.test(l.label));
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
@@ -228,7 +227,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       >
         <div className="max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto bg-offwhite dark:bg-charcoal-900 overscroll-contain">
           <ul className="container-x flex flex-col border-t border-charcoal-900/[0.07] pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/[0.06]">
-            {MOBILE_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const submenu = mobileSubmenu(link.href);
               const isOpen = expanded === link.href;
               const subId = `mobile-sub-${link.href.slice(1)}`;
