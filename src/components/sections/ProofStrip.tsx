@@ -105,9 +105,6 @@ function StatCard({ stat }: { stat: ProofStat }) {
       {!stat.placeholder && (
         <>
           <span aria-hidden className="stat-card-shadow pointer-events-none absolute inset-0 rounded-[inherit]" />
-          <span aria-hidden className="stat-card-glow pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-            <span className="stat-card-light" />
-          </span>
           <span aria-hidden className="stat-card-ring pointer-events-none absolute -inset-px overflow-hidden rounded-[inherit]">
             <span className="stat-card-light" />
           </span>
@@ -117,15 +114,18 @@ function StatCard({ stat }: { stat: ProofStat }) {
       {stat.sample && <SampleChip className="relative z-[1] mb-2 sm:mb-2.5" />}
       {stat.placeholder && <PlaceholderChip className="absolute -top-2 right-2 !px-1.5 !text-[0.5625rem] sm:right-3" />}
       <dd className="stat-num relative z-[1] !block w-fit origin-left font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] tabular-nums text-charcoal-900 dark:text-white sm:text-[2rem]">
-        <span className="stat-num-base">{shown}</span>
-        <span aria-hidden className="stat-num-warm absolute inset-0">
-          {shown}
-        </span>
+        {shown}
       </dd>
       <dt className="relative z-[1] mt-1.5 text-[0.6875rem] leading-snug text-charcoal-600 dark:text-charcoal-300 sm:text-[0.8125rem]">
         {stat.label}
         <span aria-hidden className="stat-line mt-1.5 block h-[2px] w-10 rounded-full bg-crimson" />
       </dt>
+      {/* Above the content, so the one light falls on the number and text as it does on the card. */}
+      {!stat.placeholder && (
+        <span aria-hidden className="stat-card-glow pointer-events-none absolute inset-0 z-[2] overflow-hidden rounded-[inherit]">
+          <span className="stat-card-light" />
+        </span>
+      )}
     </div>
   );
 }

@@ -1299,7 +1299,7 @@
   .tutor-call-dot i { animation: none !important; height: 10px; }
 }
 
-/* ---------- Hero stat cards: lift, soft red shadow, cursor-lit glow and border, warm number ----------
+/* ---------- Hero stat cards: lift, soft red shadow, cursor-lit glow and border ----------
    Eases in over 500ms and out over 700ms. Only transform and opacity change; the light is a fixed-size
    circle that ProofStrip.tsx glides after the cursor (--sx / --sy). */
 .stat-card {
@@ -1311,8 +1311,7 @@
 }
 .stat-card-shadow,
 .stat-card-glow,
-.stat-card-ring,
-.stat-num-warm {
+.stat-card-ring {
   opacity: 0;
   transition: opacity var(--stat-t) var(--stat-ease);
 }
@@ -1350,15 +1349,6 @@
 .stat-num {
   display: inline-block;
 }
-.stat-num-warm {
-  background: linear-gradient(100deg, #fff 20%, #ff6b81 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-html:not(.dark) .stat-num-warm {
-  background-image: linear-gradient(100deg, #101418 15%, #d81e3c 100%);
-}
 .stat-line {
   transform: scaleX(0);
   transform-origin: left;
@@ -1380,8 +1370,7 @@ html:not(.dark) .stat-num-warm {
   }
   .stat-card-live:hover .stat-card-shadow,
   .stat-card-live:hover .stat-card-glow,
-  .stat-card-live:hover .stat-card-ring,
-  .stat-card-live:hover .stat-num-warm { opacity: 1; }
+  .stat-card-live:hover .stat-card-ring { opacity: 1; }
   .stat-card-live:hover .stat-line { transform: scaleX(1); }
 }
 /* Touch: no hover, a gentle press instead. */
