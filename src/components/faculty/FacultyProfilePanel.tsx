@@ -74,6 +74,7 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
     <motion.div
       key={member.id}
       role="dialog"
+      data-faculty-popup
       aria-modal="true"
       aria-labelledby={`faculty-profile-title-${member.id}`}
       initial={enter?.initial}
@@ -182,8 +183,8 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
               />
               <StatTile
                 label="Papers"
-                display={profile.focus || '—'}
-                caption={levelsLabel || 'Cambridge pathway'}
+                display={profile.focus?.replace(' / ', '\u00a0/ ') || '—'}
+                caption={levelsLabel.replace(' · ', '\u00a0· ') || 'Cambridge pathway'}
                 delay={0.34}
               />
             </div>
@@ -240,12 +241,12 @@ function StatTile({
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="min-w-0 overflow-hidden rounded-2xl border border-charcoal-900/8 bg-offwhite/80 px-2.5 py-3 text-center dark:border-white/10 dark:bg-charcoal-950/60 sm:px-3.5 sm:py-4 md:text-left"
+      className="min-w-0 overflow-hidden rounded-2xl border border-charcoal-900/8 bg-offwhite/80 px-1.5 py-3 text-center min-[400px]:px-2.5 dark:border-white/10 dark:bg-charcoal-950/60 sm:px-3.5 sm:py-4 md:text-left"
     >
       <div className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-crimson">{label}</div>
       <div className="mt-1.5 flex min-w-0 items-baseline justify-center gap-0.5 md:justify-start">
         {display ? (
-          <span className="font-display block truncate text-xl font-bold leading-none tracking-tight text-charcoal-900 sm:text-2xl dark:text-white">
+          <span className="font-display block min-w-0 text-balance text-xl font-bold leading-[1.1] tracking-tight text-charcoal-900 sm:text-2xl dark:text-white">
             {display}
           </span>
         ) : (
@@ -267,7 +268,7 @@ function StatTile({
           />
         </div>
       )}
-      <p className="mt-1.5 truncate text-[0.75rem] leading-snug text-charcoal-400 sm:text-[0.75rem] dark:text-charcoal-400">
+      <p className="mt-1.5 text-balance text-[0.75rem] leading-snug text-charcoal-400 sm:text-[0.75rem] dark:text-charcoal-400">
         {caption}
       </p>
     </motion.div>

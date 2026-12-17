@@ -42,8 +42,9 @@ export function FloatingActions() {
   const tucked = useReadingDown(pathname);
   if (HIDE_ALL.has(pathname)) return null;
 
+  // Hidden while a teacher popup is open: they would cover its buttons.
   // Phones: the buttons slip away while reading down, so they don't sit on top of content.
-  const corner = `pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 transition-[transform,opacity,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] sm:bottom-6 ${
+  const corner = `pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 transition-[transform,opacity,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] sm:bottom-6 [body:has([data-faculty-popup])_&]:invisible [body:has([data-faculty-popup])_&]:opacity-0 ${
     tucked ? 'max-sm:invisible max-sm:translate-y-6 max-sm:opacity-0' : ''
   }`;
 
