@@ -42,28 +42,75 @@ function useCountUp(value: string, ref: React.RefObject<HTMLElement>) {
   return shown;
 }
 
+/**
+ * The light inside a card glides after the cursor instead of jumping to it. Runs only while it is
+ * catching up, and writes two CSS variables that move a layer with transform.
+ */
+function useCursorLight(ref: React.RefObject<HTMLElement>) {
+  const light = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, last: 0, leftAt: -Infinity });
+  useEffect(() => {
+    const l = light.current;
+    return () => cancelAnimationFrame(l.raf);
+  }, []);
+
+  const tick = (now: number) => {
+    const l = light.current;
+    // Time-based easing, so the glide is the same on 60Hz and 144Hz screens.
+    const k = 1 - Math.exp(-Math.min(now - l.last, 64) / 110);
+    l.last = now;
+    l.x += (l.tx - l.x) * k;
+    l.y += (l.ty - l.y) * k;
+    const settled = Math.abs(l.tx - l.x) < 0.3 && Math.abs(l.ty - l.y) < 0.3;
+    ref.current?.style.setProperty('--sx', `${l.x.toFixed(1)}px`);
+    ref.current?.style.setProperty('--sy', `${l.y.toFixed(1)}px`);
+    l.raf = settled ? 0 : requestAnimationFrame(tick);
+  };
+  const aim = (e: PointerEvent<HTMLElement>, entering: boolean) => {
+    if (e.pointerType === 'touch') return;
+    const l = light.current;
+    const r = e.currentTarget.getBoundingClientRect();
+    l.tx = e.clientX - r.left;
+    l.ty = e.clientY - r.top;
+    // Start under the cursor once the last hover has faded out; before that, glide from where it was.
+    if (entering && performance.now() - l.leftAt > 600) {
+      l.x = l.tx;
+      l.y = l.ty;
+    }
+    if (!l.raf) {
+      l.last = performance.now();
+      l.raf = requestAnimationFrame(tick);
+    }
+  };
+  return {
+    onPointerEnter: (e: PointerEvent<HTMLElement>) => aim(e, true),
+    onPointerMove: (e: PointerEvent<HTMLElement>) => aim(e, false),
+    onPointerLeave: () => {
+      light.current.leftAt = performance.now();
+    },
+  };
+}
+
 function StatCard({ stat }: { stat: ProofStat }) {
   const ref = useRef<HTMLDivElement>(null);
   const shown = useCountUp(stat.value, ref);
-  // Cursor-lit glow inside the card (mouse/pen only; touch gets the press state instead).
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`);
-  };
+  const light = useCursorLight(ref);
   return (
     <div
       ref={ref}
-      onPointerMove={stat.placeholder ? undefined : onMove}
+      {...(stat.placeholder ? undefined : light)}
       className={`stat-card group relative min-w-0 rounded-xl bg-white/80 px-2.5 py-3 dark:bg-charcoal-800/70 sm:rounded-2xl sm:px-4 sm:py-4 ${
         stat.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'stat-card-live border border-charcoal-900/10 dark:border-white/10'
       }`}
     >
       {!stat.placeholder && (
         <>
-          <span aria-hidden className="stat-card-glow pointer-events-none absolute inset-0 rounded-[inherit]" />
-          <span aria-hidden className="stat-card-ring pointer-events-none absolute -inset-px rounded-[inherit]" />
+          <span aria-hidden className="stat-card-shadow pointer-events-none absolute inset-0 rounded-[inherit]" />
+          <span aria-hidden className="stat-card-glow pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            <span className="stat-card-light" />
+          </span>
+          <span aria-hidden className="stat-card-ring pointer-events-none absolute -inset-px overflow-hidden rounded-[inherit]">
+            <span className="stat-card-light" />
+          </span>
         </>
       )}
       {/* Own line above the number, so the pill can never sit on top of it at any card width. */}
