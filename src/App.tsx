@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { FloatingActions } from '@/components/FloatingActions';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/sections/Footer';
@@ -88,6 +89,7 @@ export default function App() {
         <Footer />
       </div>
       <FloatingActions />
+      <Analytics />
     </div>
   );
 }
