@@ -1299,37 +1299,62 @@
   .tutor-call-dot i { animation: none !important; height: 10px; }
 }
 
-/* ---------- Hero stat cards: lift, warm border, cursor-lit glow, red number, growing line ---------- */
+/* ---------- Hero stat cards: lift, soft red shadow, cursor-lit glow and border, warm number ----------
+   Eases in over 500ms and out over 700ms. Only transform and opacity change; the light is a fixed-size
+   circle that ProofStrip.tsx glides after the cursor (--sx / --sy). */
 .stat-card {
   --sx: 50%;
-  --sy: 50%;
-  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+  --sy: 0px;
+  --stat-t: 700ms;
+  --stat-ease: cubic-bezier(.16, 1, .3, 1);
+  transition: transform var(--stat-t) var(--stat-ease);
 }
-.stat-card-glow {
-  background: radial-gradient(160px circle at var(--sx) var(--sy), rgb(237 41 71 / 0.14), rgb(237 41 71 / 0.04) 45%, transparent 70%);
+.stat-card-shadow,
+.stat-card-glow,
+.stat-card-ring,
+.stat-num-warm {
   opacity: 0;
-  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
+  transition: opacity var(--stat-t) var(--stat-ease);
 }
-.dark .stat-card-glow {
-  background: radial-gradient(170px circle at var(--sx) var(--sy), rgb(237 41 71 / 0.2), rgb(237 41 71 / 0.06) 45%, transparent 72%);
+.stat-card-shadow {
+  box-shadow: 0 22px 44px -22px rgb(237 41 71 / 0.4), 0 8px 18px -12px rgb(16 20 24 / 0.22);
 }
-/* The warm border: a 1px Aark red ring at ~35% that fades in over the card's own border. */
+.dark .stat-card-shadow {
+  box-shadow: 0 24px 50px -20px rgb(237 41 71 / 0.5), 0 10px 22px -12px rgb(0 0 0 / 0.6);
+}
+.stat-card-light {
+  position: absolute;
+  left: -160px;
+  top: -160px;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  transform: translate3d(var(--sx), var(--sy), 0);
+  background: radial-gradient(circle closest-side, rgb(237 41 71 / 0.16), rgb(237 41 71 / 0.06) 45%, transparent);
+}
+.dark .stat-card-light {
+  background: radial-gradient(circle closest-side, rgb(237 41 71 / 0.26), rgb(237 41 71 / 0.09) 45%, transparent);
+}
+/* 1px border: an even red tint plus the same light, brightest next to the cursor. */
 .stat-card-ring {
-  border: 1px solid rgb(237 41 71 / 0.35);
-  opacity: 0;
-  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
+  padding: 1px;
+  background: rgb(237 41 71 / 0.28);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.stat-card-ring .stat-card-light,
+.dark .stat-card-ring .stat-card-light {
+  background: radial-gradient(circle closest-side, rgb(255 92 112 / 0.95), rgb(237 41 71 / 0.4) 45%, transparent);
 }
 .stat-num {
   display: inline-block;
-  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
 }
 .stat-num-warm {
   background: linear-gradient(100deg, #fff 20%, #ff6b81 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0;
-  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1);
 }
 html:not(.dark) .stat-num-warm {
   background-image: linear-gradient(100deg, #101418 15%, #d81e3c 100%);
@@ -1337,24 +1362,38 @@ html:not(.dark) .stat-num-warm {
 .stat-line {
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+  transition: transform var(--stat-t) var(--stat-ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .stat-card-live:hover { transform: translateY(-3px); }
+  .stat-card-live:hover {
+    --stat-t: 500ms;
+    transform: translateY(-4px);
+  }
+  /* Covers the gap the lift opens under the card, so the hover can't flicker at the bottom edge. */
+  .stat-card-live:hover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 6px;
+  }
+  .stat-card-live:hover .stat-card-shadow,
   .stat-card-live:hover .stat-card-glow,
   .stat-card-live:hover .stat-card-ring,
   .stat-card-live:hover .stat-num-warm { opacity: 1; }
-  .stat-card-live:hover .stat-num { transform: scale(1.02); }
   .stat-card-live:hover .stat-line { transform: scaleX(1); }
 }
 /* Touch: no hover, a gentle press instead. */
 @media (hover: none) {
-  .stat-card-live:active { transform: scale(0.98); }
+  .stat-card-live:active {
+    --stat-t: 300ms;
+    transform: scale(0.98);
+  }
   .stat-card-live:active .stat-card-ring { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stat-card,
-  .stat-num,
   .stat-line { transition: none; }
   .stat-card-live:hover,
   .stat-card-live:active { transform: none; }
@@ -1371,11 +1410,11 @@ html:not(.dark) .stat-num-warm {
   visibility: visible;
 }
 .feature-slide[data-state='active'][data-animate] {
-  animation: feature-in 300ms cubic-bezier(.16, 1, .3, 1) 120ms both;
+  animation: feature-in 700ms cubic-bezier(.16, 1, .3, 1) 160ms both;
 }
 .feature-slide[data-state='leaving'] {
   pointer-events: none;
-  animation: feature-out 300ms cubic-bezier(.16, 1, .3, 1) both;
+  animation: feature-out 450ms cubic-bezier(.16, 1, .3, 1) both;
 }
 @keyframes feature-in {
   from { opacity: 0; transform: translateX(calc(var(--dir) * 24px)); }

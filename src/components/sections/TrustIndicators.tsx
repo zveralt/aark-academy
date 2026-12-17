@@ -34,14 +34,14 @@ type Show = { active: number; leaving: number | null; dir: 1 | -1; turn: number 
 
 /**
  * The 01–04 strip as a slideshow: one large slide at a time inside one box, crossfade + slight
- * slide, and a 4-segment progress bar that drives auto-advance (pauses on hover, keyboard focus
- * and off screen). Arrows, swipe and arrow keys work everywhere. Every slide sits in the same
- * grid cell, so the height never changes.
+ * slide, and a 4-segment progress bar that drives auto-advance. It keeps moving under the mouse and
+ * after clicks; it waits only while fully off screen or while someone is tabbing through it.
+ * Arrows, swipe and arrow keys work everywhere. Every slide sits in the same grid cell, so the
+ * height never changes.
  */
 export function TrustIndicators() {
   const [{ active, leaving, dir, turn }, setShow] = useState<Show>({ active: 0, leaving: null, dir: 1, turn: 0 });
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [tabbing, setTabbing] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
   const [reduced, setReduced] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function TrustIndicators() {
   }, []);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry!.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry!.isIntersecting));
     if (boxRef.current) io.observe(boxRef.current);
     return () => io.disconnect();
   }, []);
@@ -72,7 +72,6 @@ export function TrustIndicators() {
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    setFocused(true);
     step(e.key === 'ArrowRight' ? 1 : -1);
   };
   const onPointerDown = (e: PointerEvent) => {
@@ -86,19 +85,17 @@ export function TrustIndicators() {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - start.y)) step(dx < 0 ? 1 : -1);
   };
 
-  const paused = hovered || focused || !onScreen;
+  const paused = tabbing || !onScreen;
 
   return (
     <section aria-roledescription="carousel" aria-label="Aark at a glance" className="container-x py-10 sm:py-12 lg:py-14">
       <div
         ref={boxRef}
         className="overflow-hidden rounded-[1.5rem] border border-charcoal-900/10 bg-white/80 p-6 dark:border-white/10 dark:bg-charcoal-800/50 sm:p-10 lg:px-14 lg:py-12"
-        // Mouse only: a tap also fires "enter" on phones and would leave the slideshow paused.
-        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
-        // Keyboard focus only: clicking an arrow must not leave the slideshow paused.
-        onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
-        onBlur={() => setFocused(false)}
+        // Tab key only (its keyup lands on the newly focused control): clicks, arrow keys and switching
+        // browser tabs also move focus, and must not leave the slideshow stopped.
+        onKeyUp={(e) => e.key === 'Tab' && !e.ctrlKey && !e.altKey && !e.metaKey && setTabbing(true)}
+        onBlur={() => setTabbing(false)}
       >
         <div
           tabIndex={0}
