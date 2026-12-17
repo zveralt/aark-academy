@@ -392,7 +392,7 @@ export function Register() {
                   </h3>
 
                   {/* Honeypot — hidden from people, filled by bots. */}
-                  <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+                  <label className="sr-only" aria-hidden>
                     Company
                     <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
                   </label>

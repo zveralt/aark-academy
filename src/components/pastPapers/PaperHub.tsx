@@ -70,7 +70,7 @@ function SubjectChips({ level, value, onChange }: { level: HubLevelId; value: st
       role="radiogroup"
       aria-labelledby="hub-subject-label"
       onKeyDown={onKey}
-      className="syl-chips -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
+      className="syl-chips relative -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
     >
       {subjects.map((s, i) => {
         const Icon = SUBJECT_ICONS[s.theme];

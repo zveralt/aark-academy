@@ -100,7 +100,7 @@ export function Testimonials() {
         )}
 
         <Reveal className="relative mx-auto mt-9 max-w-3xl">
-          <div aria-hidden className="pointer-events-none absolute -inset-16 -z-10 bg-[radial-gradient(ellipse_at_50%_60%,rgba(237,41,71,0.28),transparent_62%)] blur-2xl" />
+          <div aria-hidden className="pointer-events-none absolute -inset-x-4 -inset-y-16 -z-10 sm:-inset-x-8 lg:-inset-x-16 bg-[radial-gradient(ellipse_at_50%_60%,rgba(237,41,71,0.28),transparent_62%)] blur-2xl" />
           <figure
             tabIndex={0}
             onKeyDown={onKey}

@@ -56,7 +56,7 @@ function StatCard({ stat }: { stat: ProofStat }) {
     <div
       ref={ref}
       onPointerMove={stat.placeholder ? undefined : onMove}
-      className={`stat-card group relative rounded-xl bg-white/80 px-2.5 py-3 dark:bg-charcoal-800/70 sm:rounded-2xl sm:px-4 sm:py-4 ${
+      className={`stat-card group relative min-w-0 rounded-xl bg-white/80 px-2.5 py-3 dark:bg-charcoal-800/70 sm:rounded-2xl sm:px-4 sm:py-4 ${
         stat.placeholder ? 'border-2 border-dashed border-crimson-600/70' : 'stat-card-live border border-charcoal-900/10 dark:border-white/10'
       }`}
     >
@@ -66,9 +66,10 @@ function StatCard({ stat }: { stat: ProofStat }) {
           <span aria-hidden className="stat-card-ring pointer-events-none absolute -inset-px rounded-[inherit]" />
         </>
       )}
-      {stat.sample && <SampleChip className="absolute right-2 top-2 z-[2] sm:right-3 sm:top-3" />}
+      {/* Own line above the number, so the pill can never sit on top of it at any card width. */}
+      {stat.sample && <SampleChip className="relative z-[1] mb-2 sm:mb-2.5" />}
       {stat.placeholder && <PlaceholderChip className="absolute -top-2 right-2 !px-1.5 !text-[0.5625rem] sm:right-3" />}
-      <dd className="stat-num relative z-[1] origin-left font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] tabular-nums text-charcoal-900 dark:text-white sm:text-[2rem]">
+      <dd className="stat-num relative z-[1] !block w-fit origin-left font-display text-[1.25rem] font-bold leading-none tracking-[-0.03em] tabular-nums text-charcoal-900 dark:text-white sm:text-[2rem]">
         <span className="stat-num-base">{shown}</span>
         <span aria-hidden className="stat-num-warm absolute inset-0">
           {shown}

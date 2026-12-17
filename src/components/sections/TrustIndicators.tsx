@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 
 const slides = [
   {
@@ -26,15 +26,25 @@ const slides = [
 /** Time each slide stays up; the active progress segment fills over exactly this long. */
 const SLIDE_MS = 4500;
 
+const arrowCls =
+  'hover-red grid h-11 w-11 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-800 dark:border-white/15 dark:text-white';
+
+/** `turn` changes on every move, so the progress fill always restarts from empty. */
+type Show = { active: number; leaving: number | null; dir: 1 | -1; turn: number };
+
 /**
- * The 01–04 strip as a slideshow: one large slide at a time, crossfade + slight slide, a
- * 4-segment progress bar that drives auto-advance (pauses on hover/focus), arrows on desktop,
- * swipe on touch, arrow keys. Every slide sits in the same grid cell, so the height never changes.
+ * The 01–04 strip as a slideshow: one large slide at a time inside one box, crossfade + slight
+ * slide, and a 4-segment progress bar that drives auto-advance (pauses on hover, keyboard focus
+ * and off screen). Arrows, swipe and arrow keys work everywhere. Every slide sits in the same
+ * grid cell, so the height never changes.
  */
 export function TrustIndicators() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [{ active, leaving, dir, turn }, setShow] = useState<Show>({ active: 0, leaving: null, dir: 1, turn: 0 });
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -45,18 +55,25 @@ export function TrustIndicators() {
     return () => query.removeEventListener('change', update);
   }, []);
 
-  const go = useCallback((index: number) => setActive((index + slides.length) % slides.length), []);
-  const next = useCallback(() => setActive((i) => (i + 1) % slides.length), []);
-  const prev = useCallback(() => setActive((i) => (i - 1 + slides.length) % slides.length), []);
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry!.isIntersecting), { threshold: 0.35 });
+    if (boxRef.current) io.observe(boxRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  const step = useCallback(
+    (by: 1 | -1) =>
+      setShow((s) => ({ active: (s.active + by + slides.length) % slides.length, leaving: s.active, dir: by, turn: s.turn + 1 })),
+    [],
+  );
+  const go = (index: number) =>
+    setShow((s) => (index === s.active ? s : { active: index, leaving: s.active, dir: index > s.active ? 1 : -1, turn: s.turn + 1 }));
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      next();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      prev();
-    }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    setFocused(true);
+    step(e.key === 'ArrowRight' ? 1 : -1);
   };
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === 'touch') swipe.current = { x: e.clientX, y: e.clientY };
@@ -66,34 +83,34 @@ export function TrustIndicators() {
     swipe.current = null;
     if (!start) return;
     const dx = e.clientX - start.x;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - start.y)) (dx < 0 ? next : prev)();
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - start.y)) step(dx < 0 ? 1 : -1);
   };
 
-  const autoplay = !reduced;
+  const paused = hovered || focused || !onScreen;
 
   return (
-    <section
-      aria-roledescription="carousel"
-      aria-label="Aark at a glance"
-      className="overflow-x-clip bg-white/70 dark:bg-charcoal-800/40"
-    >
+    <section aria-roledescription="carousel" aria-label="Aark at a glance" className="container-x py-10 sm:py-12 lg:py-14">
       <div
-        className="container-x py-10 sm:py-12 lg:py-14"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
-        }}
+        ref={boxRef}
+        className="overflow-hidden rounded-[1.5rem] border border-charcoal-900/10 bg-white/80 p-6 dark:border-white/10 dark:bg-charcoal-800/50 sm:p-10 lg:px-14 lg:py-12"
+        // Mouse only: a tap also fires "enter" on phones and would leave the slideshow paused.
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        // Keyboard focus only: clicking an arrow must not leave the slideshow paused.
+        onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+        onBlur={() => setFocused(false)}
       >
         <div
           tabIndex={0}
+          role="group"
+          aria-label="Slides, use the left and right arrow keys"
           onKeyDown={onKeyDown}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onPointerCancel={() => (swipe.current = null)}
-          aria-live={autoplay && !paused ? 'off' : 'polite'}
-          className="feature-slides relative grid touch-pan-y select-none rounded-2xl outline-none"
+          aria-live={reduced || paused ? 'polite' : 'off'}
+          style={{ '--dir': dir } as CSSProperties}
+          className="feature-slides grid min-h-[17rem] touch-pan-y select-none rounded-2xl outline-none sm:min-h-[13rem]"
         >
           {slides.map((slide, i) => (
             <div
@@ -102,14 +119,15 @@ export function TrustIndicators() {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${slides.length}: ${slide.title}`}
               aria-hidden={i !== active}
-              data-state={i === active ? 'active' : i < active ? 'before' : 'after'}
-              className="feature-slide col-start-1 row-start-1 grid items-center gap-x-10 gap-y-3 sm:grid-cols-[auto_1fr]"
+              data-state={i === active ? 'active' : i === leaving ? 'leaving' : 'idle'}
+              data-animate={leaving === null ? undefined : ''}
+              className="feature-slide col-start-1 row-start-1 grid min-w-0 content-center items-center gap-x-10 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-14"
             >
-              <span aria-hidden className="feature-numeral font-display font-bold leading-[0.85] tracking-[-0.04em]">
+              <span aria-hidden className="feature-numeral font-display font-bold leading-none tracking-[-0.04em] tabular-nums">
                 0{i + 1}
               </span>
               <div className="min-w-0">
-                <p className="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-[2.5rem] lg:text-[3rem]">
+                <p className="font-display text-[1.625rem] font-semibold leading-tight tracking-[-0.03em] text-charcoal-900 dark:text-white sm:text-[2.25rem] lg:text-[2.75rem]">
                   {slide.title}
                 </p>
                 <p className="mt-2 text-[1rem] font-semibold text-crimson-700 dark:text-crimson-300 sm:text-[1.125rem]">{slide.sub}</p>
@@ -121,7 +139,7 @@ export function TrustIndicators() {
           ))}
         </div>
 
-        <div className="mt-8 flex items-center gap-4">
+        <div className="mt-6 flex items-center gap-4 sm:mt-8">
           <div className="grid flex-1 grid-cols-4 gap-2" role="group" aria-label="Choose a slide">
             {slides.map((slide, i) => (
               <button
@@ -130,38 +148,29 @@ export function TrustIndicators() {
                 onClick={() => go(i)}
                 aria-label={`Show ${i + 1}: ${slide.title}`}
                 aria-current={i === active ? 'true' : undefined}
-                className="group relative flex h-6 items-center"
+                className="group flex h-11 items-center rounded-lg"
               >
                 <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-charcoal-900/10 transition-colors duration-300 group-hover:bg-charcoal-900/20 dark:bg-white/10 dark:group-hover:bg-white/20">
+                  {i < active && <span className="feature-progress is-full absolute inset-0 rounded-full bg-crimson" />}
                   {i === active && (
                     <span
-                      key={`${active}-${autoplay}`}
-                      className={`feature-progress absolute inset-0 origin-left rounded-full bg-crimson ${autoplay ? '' : 'is-static'}`}
+                      key={turn}
+                      className={`feature-progress absolute inset-0 origin-left rounded-full bg-crimson ${reduced ? 'is-full' : ''}`}
                       style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }}
-                      onAnimationEnd={autoplay ? next : undefined}
+                      onAnimationEnd={reduced ? undefined : () => step(1)}
                     />
                   )}
                 </span>
               </button>
             ))}
           </div>
-          <div className="hidden gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous slide"
-              className="hover-red grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-800 dark:border-white/15 dark:text-white"
-            >
+          <div className="flex gap-2">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous slide" className={arrowCls}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next slide"
-              className="hover-red grid h-10 w-10 place-items-center rounded-full border border-charcoal-900/15 text-charcoal-800 dark:border-white/15 dark:text-white"
-            >
+            <button type="button" onClick={() => step(1)} aria-label="Next slide" className={arrowCls}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                 <path d="m9 18 6-6-6-6" />
               </svg>

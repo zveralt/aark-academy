@@ -113,7 +113,7 @@ export function InquiryForm() {
 
   return (
     <form id="inquiry" onSubmit={onSubmit} noValidate className="relative rounded-[1.25rem] border border-charcoal-900/10 bg-white px-6 py-8 dark:border-white/10 dark:bg-charcoal-800/60 sm:px-10 sm:py-10">
-      <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label className="sr-only" aria-hidden="true">
         Company
         <input tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} />
       </label>
