@@ -131,15 +131,13 @@ export function FacultyProfilePanel({ member, onClose }: FacultyProfilePanelProp
                 <PortraitPlaceholder name={member.name} />
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              {profile.years ? (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
-                  {profile.years} yrs · Aark
-                </div>
-              ) : (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#ff5c63,#ED2947_55%,#b41430)] px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_8px_20px_-10px_rgba(237,41,71,0.7)] md:left-3 md:translate-x-0">
-                  Aark Faculty
-                </div>
-              )}
+              {/* w-max: with left-1/2 alone the pill may only use half the photo's width, so it wraps. */}
+              <div
+                data-faculty-badge
+                className="absolute bottom-3 left-1/2 w-max -translate-x-1/2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,#7A1027,#9B1B30)] px-3.5 py-1.5 text-[12px] font-semibold uppercase leading-4 tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_16px_-6px_rgba(0,0,0,0.45)] max-[479px]:px-3 max-[479px]:text-[10.5px] max-[479px]:tracking-[0.12em]"
+              >
+                {profile.years ? `${profile.years} yrs · Aark` : 'Aark Faculty'}
+              </div>
             </div>
           </motion.div>
 
