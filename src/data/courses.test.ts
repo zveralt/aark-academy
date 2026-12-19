@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { applyHref, courses, courseSubjects, findCourse } from './courses';
 
 describe('courses', () => {
-  it('derives 15 O Level and 13 A Level courses from the faculty', () => {
+  it('derives 14 O Level and 13 A Level courses from the faculty', () => {
     expect(courses.filter((c) => c.level === 'O').map((c) => c.subject)).toEqual([
       'Islamiyat', 'Pakistan Studies', 'Urdu', 'English', 'Mathematics', 'Additional Mathematics', 'Computer Science',
-      'Physics', 'Chemistry', 'Biology', 'Accounting', 'Business Studies', 'Economics', 'Sociology', 'Environmental Management',
+      'Physics', 'Chemistry', 'Biology', 'Accounting', 'Business Studies', 'Economics', 'Sociology',
     ]);
     expect(courses.filter((c) => c.level === 'A').map((c) => c.subject)).toEqual([
       'Urdu', 'English', 'Mathematics', 'Computer Science', 'Physics', 'Chemistry', 'Biology', 'Accounting',
       'Business Studies', 'Economics', 'Sociology', 'Psychology', 'Law',
     ]);
     expect(courses.every((c) => c.teachers.length > 0)).toBe(true);
-    expect(courseSubjects).toHaveLength(17);
+    expect(courseSubjects).toHaveLength(16);
   });
 
   it('uses flyer fees, keeping the O2 per-subject fees', () => {

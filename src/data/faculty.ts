@@ -296,18 +296,6 @@ const roster: FacultyMember[] = [
     frame: { scale: 1.366, x: '0.8%', y: '27.5%' },
   },
   {
-    // Photo to follow: the card shows his initials until `image` is set.
-    id: 'mahad-aamir',
-    slug: 'mahad-aamir',
-    name: 'Mahad Aamir',
-    image: null,
-    subjects: ['Physics'],
-    levels: ['A'],
-    objectPosition: '50% 50%',
-    portrait: { scale: 1, offsetX: 0, offsetY: 0, mirrored: false },
-    frame: { scale: 1.25, x: '0%', y: '25%' },
-  },
-  {
     id: 'm-ali-khan',
     slug: 'm-ali-khan',
     name: 'M. Ali Khan',
@@ -464,19 +452,7 @@ const roster: FacultyMember[] = [
     frame: { scale: 1.261, x: '-0.1%', y: '25.5%' },
   },
   // Added from the March 2026 flyer; photo to follow.
-  placeholder('saad-rafique', 'Saad Rafique', ['Islamiyat'], ['O']),
-  // Added from the March 2026 flyer; photo to follow.
   placeholder('nusrat-sarfaraz', 'Nusrat Sarfaraz', ['Urdu'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('beenish-ramzan', 'Beenish Ramzan', ['English'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('usman-panwala', 'Usman Panwala', ['Computer Science'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('amir-anjum', 'Amir Anjum', ['Physics'], ['A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('kashif-anees', 'Kashif Anees', ['Physics'], ['A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('anila-chaudhary', 'Anila Chaudhary', ['Chemistry'], ['O', 'A']),
   {
     id: 'ali-siddiqui',
     slug: 'ali-siddiqui',
@@ -489,25 +465,6 @@ const roster: FacultyMember[] = [
     portrait: { scale: 1, offsetX: 0, offsetY: 0, mirrored: false },
     frame: { scale: 1.475, x: '6.4%', y: '48.6%' },
   },
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('ghulam-nabi', 'Ghulam Nabi', ['Accounting'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('ameer-hamza', 'Ameer Hamza', ['Accounting'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('kamran-abdul-salam', 'Kamran Abdul Salam', ['Business Studies'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('nafay-wasti', 'Nafay Wasti', ['Business Studies'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('muhammad-haseeb-arif', 'Muhammad Haseeb Arif', ['Economics'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('farooq-parekh', 'Farooq Parekh', ['Sociology'], ['O', 'A']),
-  // Added from the March 2026 flyer; photo to follow.
-  {
-    ...placeholder('sahar-jabeen', 'Sahar Jabeen', ['Sociology', 'Environmental Management'], ['O', 'A']),
-    subjectLevels: { 'Environmental Management': ['O'] },
-  },
-  // Added from the March 2026 flyer; photo to follow.
-  placeholder('bilal-hassan', 'Bilal Hassan', ['Psychology'], ['A']),
   {
     id: 'bilal-zindani',
     slug: 'bilal-zindani',
