@@ -202,7 +202,20 @@ export function Footer() {
       />
 
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-charcoal-900/10 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 caption text-charcoal-500 dark:border-white/10 dark:text-charcoal-400 sm:flex-row sm:items-center">
-        <p suppressHydrationWarning>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
+        <div className="space-y-1">
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Aark Academy. All rights reserved.</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://istiqeme.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline-offset-2 transition-colors hover:text-charcoal-900 hover:underline dark:hover:text-white"
+            >
+              Istiqeme Technologies
+            </a>
+          </p>
+        </div>
         <p>Education Without Boundaries · Crafted for students across Pakistan.</p>
         <button
           type="button"
